@@ -4,93 +4,89 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三角関数タイムアタック | Math Visual</title>
 <style>
+:root{color-scheme:dark;--ink:#f1f4ff;--muted:#adb3d0;--edge:#414663;--lime:#d7ff72;--aqua:#7ce9dd;--panel:#161929;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:#091923;color:#edf7f6;font:16px/1.65 system-ui,sans-serif}
-main,header,footer{width:min(100% - 32px,960px);margin:auto}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding:20px 0;border-bottom:1px solid #33505b;letter-spacing:.08em}
-a{color:inherit}header a,footer a{text-decoration:none}
-h1{font-size:clamp(26px,5vw,48px);letter-spacing:-.05em;line-height:1.2;margin:28px 0 20px}
-h2,p{margin:0 0 14px}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-article,figure{margin:0;border:1px solid #39545f;border-radius:20px;padding:clamp(16px,3vw,32px)}
-article{background:#f5f4eb;color:#152e36}
-figure{background:radial-gradient(ellipse at center,#163b46,#102731);color:#bbd4d9}
-figcaption,.status{font:600 13px/1.6 system-ui;letter-spacing:.07em}
-svg{display:block;width:min(100%,370px);margin:auto;height:auto}svg text{fill:#edf7f6;font:16px Georgia}
-fieldset{border:0;padding:0;margin:22px 0}legend{font-weight:bold;margin-bottom:6px}
-label{display:inline-block;margin-right:12px;cursor:pointer}input{accent-color:#116458}
-button{font:inherit;font-weight:700;cursor:pointer;color:inherit;border:1px solid #8da69e;border-radius:10px;padding:10px 16px;background:transparent}
-button:focus-visible,a:focus-visible{outline:3px solid #d88121;outline-offset:3px}
-.primary{width:100%;background:#105f54;border:0;color:white;margin-top:16px}
-#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#choices button{min-height:65px;background:white;font:24px Georgia,serif}
-#choices .right{background:#c6ebd6;border:2px solid #177454}
-#choices .wrong{background:#fae0d7;border:2px dashed #ae5134}
-#formula{
-  font:clamp(34px,5vw,48px)/1.2 Georgia,serif;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:.25em;
-  min-height:2.55em;
-  margin:20px 0;
-  padding:.32em .25em;
-  border:1px solid #90aaa2;
-  border-radius:10px;
-}
-#formula:focus{outline:none;border-color:#196f62;box-shadow:inset 0 0 0 1px #196f62}
-.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;font-size:.83em;line-height:1.05}
-.frac span:first-child{border-bottom:1px solid;padding:0 .12em .08em}.frac span+span{padding-top:.06em}
-progress{width:100%;accent-color:#117968;height:8px}#feedback{margin-top:16px}
-footer{padding:22px 0;color:#b4c8cc;font-size:13px}
-[hidden]{display:none!important}
-@media(max-width:660px){.layout{grid-template-columns:1fr}figure svg{width:min(100%,255px)}h1{margin:18px 0}fieldset{margin:12px 0}}
-article{position:relative}
-#reward{position:absolute;top:-15px;right:16px;z-index:2;pointer-events:none;border-radius:20px;color:#102c30;background:#ffd571;font-weight:800;box-shadow:0 3px 12px #081e2833}
-#reward:not(:empty){padding:3px 14px}
-
-svg .ratio{font:bold 18px Georgia;fill:#ffdd95;paint-order:stroke;stroke:#15323b;stroke-width:4px}
-#choices button{position:relative;padding-inline:26px}
-#choices kbd{position:absolute;top:5px;left:7px;color:#48605a;font:600 12px/1.5 system-ui}
-#clock{font-variant-numeric:tabular-nums}
-
-article:has(#result:not([hidden])){grid-column:1/-1;padding:0;overflow:hidden;background:#102b35;color:#f2f7ef}
-.podium{text-align:center;position:relative;isolation:isolate;overflow:hidden;padding:28px 16px 20px;background:radial-gradient(ellipse at 50% 30%,#3e625b,transparent 64%),#17353e;border-bottom:1px solid #496369}
-#medal{margin:0 auto 10px;display:grid;place-content:center;width:88px;height:88px;border:4px double #ffe29c;outline:1px solid #cbac6f;outline-offset:4px;border-radius:50%;background:#253e40;color:#ffdd91;font:bold 46px/1 Georgia}
-#medal small{font:700 10px system-ui;letter-spacing:.2em}
-#summary{margin:8px 0 0;font-size:clamp(22px,4vw,34px)}
-#finalScore{font:700 clamp(42px,8vw,72px)/1.2 Georgia;color:#ffdf96;font-variant-numeric:tabular-nums}
-#finalScore small{font:600 16px system-ui}
-.receipt{max-width:650px;margin:auto;padding:20px}
-#stats{font-variant-numeric:tabular-nums}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 78% 20%,#30264c 0,transparent 55%),linear-gradient(130deg,#101422,#0c101b 70%);font:16px/1.65 system-ui,sans-serif}
+header,main,footer{width:min(calc(100% - 40px),1060px);margin:auto}
+header,footer,.row,.controls-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:16px 0;border-bottom:1px solid var(--edge);font-size:14px}
+header a,footer a{text-decoration:none}a{color:inherit}
+h1{margin:24px 0 22px;font-size:clamp(28px,4.8vw,54px);line-height:1.15;letter-spacing:-.055em}
+h1 span{color:var(--lime)}h2,p,figure{margin:0}
+.layout{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;align-items:start}
+article,figure,#review{min-width:0;border:1px solid var(--edge);border-radius:16px;background:var(--panel)}
+article,figure{position:relative;padding:clamp(18px,3vw,32px)}
+article{background:linear-gradient(130deg,#222639,#171a2a 65%);border-top:3px solid var(--lime)}
+figure,#review{background:radial-gradient(ellipse at 50% 46%,#243349,#161a2c 68%);border-top:3px solid #a99aff}
+figcaption,.status,#guide,.caption{color:var(--muted)}figcaption strong{color:var(--ink)}
+#angle{color:var(--aqua);font-size:22px}
+svg{display:block;width:min(100%,356px);height:auto;margin:4px auto}
+svg text{fill:var(--ink);font:italic 15px Georgia,serif}
+math{font-family:"STIX Two Math","Cambria Math",math;math-style:normal}
+.ratio-label{color:#ffe2a1;text-align:center;font-size:18px}
+#guide{border-top:1px solid var(--edge);padding-top:14px;font-size:15px;line-height:1.85}
+#setup h2{font-size:clamp(23px,3vw,32px)}#setup>p{color:var(--muted)}
+fieldset{margin:20px 0 16px;border:0;padding:0}legend{font-weight:700;margin-bottom:6px}
+.mode-picker{display:flex;gap:4px;padding:4px;background:#0d101d;border-radius:10px}
+.mode-picker label{flex:1;text-align:center;position:relative;border-radius:7px;padding:7px 0;color:var(--muted)}
+.mode-picker input{position:absolute;opacity:0}
+.mode-picker label:has(:checked){background:#383353;color:#f3eaff;box-shadow:inset 0 0 0 1px #9183c4}
+.mode-picker label:has(:focus-visible){outline:2px solid var(--lime)}
+label,button{cursor:pointer}input{accent-color:var(--lime)}#ratioOption{margin-left:16px;color:var(--muted)}#ratioOption:has(:disabled){opacity:.6}
+#setup .guide-link{font-size:14px;margin:16px 0 0;color:var(--aqua);text-underline-offset:4px}
+button{color:var(--ink);font:inherit;font-weight:700;border:1px solid var(--edge);background:#23263b;border-radius:9px;padding:9px 14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+button:not(:disabled):hover{border-color:#aaa0d5}
+.primary{width:100%;margin-top:16px;background:var(--lime);color:#1d2911;border:0;padding:13px;box-shadow:0 3px 0 #84994a}
+.primary:hover{filter:brightness(1.06)}
+#sound{font-size:13px;padding:5px 10px;color:var(--muted)}#sound[aria-pressed=true]{color:var(--lime)}
+.status{font-size:13px}.row.status{font:600 16px var(--mono);color:var(--ink)}
+#points{color:var(--lime)}#clock{color:var(--aqua);font-variant-numeric:tabular-nums}
+#segments{display:flex;gap:4px;margin:12px 0 0}
+#segments i{flex:1;height:5px;border-radius:3px;background:#3c4057}
+#segments .current{background:#ae9aff}#segments .hit{background:var(--lime)}#segments .miss{background:#ff938a}
+#formula{display:flex;align-items:center;justify-content:center;gap:.24em;min-height:2.6em;padding:.32em .2em;margin:18px 0 12px;border:1px solid #495070;border-radius:12px;background:linear-gradient(135deg,#23263d,#161a2b);font:clamp(34px,4.8vw,54px)/1.2 Georgia,serif}
+#formula:focus,#summary:focus{outline:none}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+#choices button{position:relative;min-height:72px;padding:9px 24px;background:#272a40;font-size:23px}
+#choices kbd{position:absolute;left:8px;top:7px;font:12px var(--mono);color:#bbc1dd}
+#choices .right{background:#2a412c;border:2px solid var(--lime)}#choices .wrong{background:#452d36;border:2px dashed #ff938a}
+#feedback:not(:empty){margin-top:16px}#feedback strong{color:#ffcb9c}
+#reward{display:block;color:var(--lime);font-weight:800;min-height:1.7em;text-align:right;font-variant-numeric:tabular-nums}
+.controls-head{margin-top:8px}.controls-head .status{font-size:12px}
+article:has(#play:not([hidden])):has(~figure[hidden]){grid-column:1/-1;width:min(100%,700px);justify-self:center}
+article:has(#result:not([hidden])){grid-column:1/-1;padding:0;overflow:hidden}
+.podium{text-align:center;position:relative;isolation:isolate;overflow:hidden;padding:30px 16px 18px;background:radial-gradient(ellipse at 50% 40%,#49405c,transparent 60%),#1c2033;border-bottom:1px solid var(--edge)}
+#medal{width:95px;height:100px;display:grid;align-content:center;margin:0 auto 8px;background:linear-gradient(145deg,#e6ffaa,#91a767 42%,#384736 43%,#26322c);clip-path:polygon(50% 0,97% 23%,97% 73%,50% 100%,3% 73%,3% 23%);color:white;font:italic 800 52px/1 system-ui;text-shadow:0 2px 8px #25302b}
+#medal small{font:800 10px var(--mono);letter-spacing:.15em;color:#101c13}
+#summary{font-size:clamp(22px,3vw,30px)}#finalScore{color:var(--lime);font:700 clamp(48px,7vw,78px)/1.15 var(--mono);letter-spacing:-.08em}#finalScore small{font:600 18px var(--mono);letter-spacing:0}
+.receipt{max-width:790px;margin:auto;padding:22px}.receipt p{margin:5px 0 12px}.receipt p:nth-child(3),#reviewHint{font-size:14px;color:var(--muted)}
 #track{display:flex;gap:4px;list-style:none;padding:0;margin:8px 0 14px}
-#track li{flex:1;text-align:center;border-radius:5px;background:#204a46;color:#b6f0cf;font-weight:bold}
-#track li.miss{background:#51383b;color:#ffd1be}
-#track small{display:block;font:11px/1.6 system-ui}
-.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.result-actions .primary{width:auto;margin:0;background:#ffda88;color:#213036}
+#track li{flex:1;text-align:center;border-radius:6px;background:#2c3b30;color:var(--lime);font-weight:bold}
+#track li.miss{background:#412c36;color:#ffc0a9}#track small{display:block;font:12px/1.6 var(--mono)}
+#track button{width:100%;background:transparent;padding:0;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:underline}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.result-actions .primary{width:auto;margin:0}
 .spark{position:absolute;top:-10px;width:6px;height:12px;z-index:-1;animation:fall 1.5s ease-in both}
-@keyframes fall{to{transform:translate(20px,340px) rotate(220deg);opacity:0}}
-@media(prefers-reduced-motion:no-preference){#result:not([hidden]) #medal{animation:award .42s ease-out}@keyframes award{from{transform:scale(.6) rotate(-12deg);opacity:0}}}
-#track button{width:100%;padding:0;border:1px solid currentColor;color:inherit;text-decoration:underline}
-#review{width:min(92vw,470px);max-height:90dvh;overflow:auto;background:#14313b;color:#fff;border:1px solid #719294;border-radius:16px;padding:22px}
-#review::backdrop{background:#061218cc}
-#review svg{max-width:245px}
-#ratioOption{margin-left:1.3em}#ratioOption:has(:disabled){color:#636a68;cursor:default}
-#previewNotice{text-align:center;padding:32px 12px}
-math{font-family:"STIX Two Math","Cambria Math",math;math-style:normal}.ratio-label{text-align:center;color:#ffdd95;font-size:18px}</style>
-<header><a href="../index.html">← Math Visual</a><span>数学Ⅱ ／ 三角関数</span></header>
-<main><h1>三角関数タイムアタック</h1>
-<div class="layout"><article><output id="reward" aria-live="polite"></output>
+@keyframes fall{to{transform:translate(30px,350px) rotate(220deg);opacity:0}}
+@media(prefers-reduced-motion:no-preference){#result:not([hidden]) #medal{animation:award .46s ease-out}@keyframes award{from{transform:scale(.7) translateY(-12px);opacity:.2}}}
+#review{color:var(--ink);width:min(92vw,470px);max-height:90dvh;overflow:auto;padding:24px}#review::backdrop{background:#090b18cc}
+#review svg{max-width:245px}#review form{margin-top:12px}
+footer{color:var(--muted);font-size:13px;padding:20px 0}
+#previewNotice{text-align:center;padding:48px 12px}
+[hidden]{display:none!important}
+@media(max-width:700px){header,main,footer{width:min(calc(100% - 24px),580px)}header{padding:10px 0}.layout{grid-template-columns:1fr;gap:12px}h1{margin:16px 0}figure svg{width:min(100%,260px)}.receipt{padding:15px}.controls-head{flex-wrap:wrap;gap:2px}#reward{margin-left:auto}#track{flex-wrap:wrap}#track li{min-width:15%}}
+</style>
+<header><a href="../index.html">← Math Visual</a><button id="sound" type="button" aria-pressed="false">♪ 効果音 OFF</button></header>
+<main><h1>三角関数<span>タイムアタック</span></h1>
+<div class="layout"><article>
 <section id="setup"><h2>単位円に挑む10問</h2><p>30°・45°・60°の直角三角形を見つけよう。辺の比で大きさを決めたら、象限で符号をつける。正解すると、すぐ次の問題へ！</p>
-<fieldset><legend>角度の表示</legend><label><input type="radio" name="mode" value="deg" checked>度数法</label><label><input type="radio" name="mode" value="rad">弧度法</label><label><input type="radio" name="mode" value="mix">ランダム</label></fieldset>
+<fieldset><legend>角度の表示</legend><div class="mode-picker"><label><input type="radio" name="mode" value="deg" checked>度数法</label><label><input type="radio" name="mode" value="rad">弧度法</label><label><input type="radio" name="mode" value="mix">ランダム</label></div></fieldset>
 <label><input type="checkbox" id="hint" checked>解答中も単位円を見る</label><br>
 <label id="ratioOption"><input type="checkbox" id="ratios" checked>図に数値を表示する（横・縦は向きも表示）</label>
-<p style="margin:16px 0 0"><a href="trig-circle-guide.html">まずは図で理解する → 円と辺の比のアニメ解説</a></p>
+<p class="guide-link"><a href="trig-circle-guide.html">まずは図で理解する → 円と辺の比のアニメ解説</a></p>
 <button class="primary" id="start">10問に挑戦 →</button></section>
-<section id="play" hidden><div class="row status"><span id="step"></span><span id="clock"></span><span id="points"></span></div><progress id="meter" value="0" max="10"></progress>
-<h2 id="formula" tabindex="-1"></h2><p class="status">数字キー・テンキーの 1〜4 でも解答できます。</p><div id="choices"></div><div id="feedback" aria-live="polite"></div><button class="primary" id="next" hidden>次の問題へ（Enter）</button></section>
+<section id="play" hidden><div class="row status"><span id="step"></span><span id="clock"></span><span id="points"></span></div><div id="segments" aria-hidden="true"></div>
+<h2 id="formula" tabindex="-1"></h2><div class="controls-head"><p class="status">数字キー・テンキーの 1〜4 で解答</p><output id="reward" aria-live="polite"></output></div><div id="choices"></div><div id="feedback" aria-live="polite"></div><button class="primary" id="next" hidden>次の問題へ（Enter）</button></section>
 <section id="result" hidden>
 <div class="podium"><div id="sparks" aria-hidden="true"></div><div id="medal"><small>RANK</small><span id="rank"></span></div>
 <h2 tabindex="-1" id="summary"></h2><div id="finalScore"></div></div>
@@ -153,6 +149,10 @@ function shuffle(items){
   for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
   return copy;
 }
+const dialTicks=Array.from({length:72},(_,i)=>{
+  const major=i%6===0;
+  return '<path transform="rotate('+i*5+')" d="M0 -117v-'+(major?6:2)+'" stroke="'+(major?'#9e92cb':'#59637f')+'"/>';
+}).join('');
 function draw(q){
   const {a,fn,label}=q, t=a*Math.PI/180, x=110*Math.cos(t), y=-110*Math.sin(t);
   const line=(x1,y1,x2,y2,style)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+style+'/>';
@@ -175,7 +175,7 @@ function draw(q){
       ($('ratios').checked ? tag(x/2,sy<0?19:-8,adj)+tag(x+sx*20,y/2+5,opp)+tag(x/2-sx*14,y/2+sy*8,h) : '');
     tip='基準角 '+refLabel(q)+'。'+($('ratios').checked?'辺の長さの比は '+(ref===45?'1：1：√2':'1：√3：2')+'。図の − は、原点から見て左向き・下向きであることを示す。':'')+fn+' は '+guides[fn]+'。';
   }
-  $('circle').innerHTML='<g stroke="#31505a" stroke-width=".7">'+grid+'</g><circle r="110" fill="none" stroke="#87acae" stroke-width="2"/><g stroke="#a6c0c5">'+line(-126,0,126,0,'')+line(0,-126,0,126,'')+'</g><text x="132" y="6">x</text><text x="-4" y="-131">y</text>'+triangle+'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff4cc"/>';
+  $('circle').innerHTML=dialTicks+'<g stroke="#31505a" stroke-width=".7">'+grid+'</g><circle r="110" fill="none" stroke="#87acae" stroke-width="2"/><g stroke="#a6c0c5">'+line(-126,0,126,0,'')+line(0,-126,0,126,'')+'</g><text x="132" y="6">x</text><text x="-4" y="-131">y</text>'+triangle+'<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#ffdc94" opacity=".5"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff4cc"/>';
   $('circle').setAttribute('aria-label',a+'度。'+tip+(axis || !$('ratios').checked?'':' 横の成分 '+sides(a)[0]+'、縦の成分 '+sides(a)[1]+'、斜辺の長さ '+sides(a)[2]));
   $('angle').innerHTML=math(label);
   $('guide').innerHTML=prose(tip);
@@ -199,6 +199,7 @@ function begin(items){
   streak=0;best=0;$('reward').textContent='';
   clearInterval(clockTimer);clockTimer=setInterval(updateClock,100);
   deck=items;index=0;score=0;misses=[];totalMs=0;
+  $('segments').replaceChildren(...items.map(()=>document.createElement('i')));
   $('setup').hidden=true;$('result').hidden=true;$('play').hidden=false;show();
 }
 function show(){
@@ -206,7 +207,7 @@ function show(){
   const q=deck[index], answer=value(q.fn,q.a);
   locked=false;$('next').hidden=true;$('feedback').textContent='';
   $('step').textContent='第 '+(index+1)+' 問 ／ '+deck.length;$('points').textContent=score+' pt';
-  $('meter').max=deck.length;$('meter').value=index;
+  $('segments').children[index].className='current';
   $('formula').innerHTML='<span>'+expr(q.fn)+'</span> <span>'+math(q.label)+'</span>';$('formula').focus();
   draw(q);$('panel').hidden=!$('hint').checked;
   const opposite=answer.startsWith('−')?answer.slice(1):'−'+answer;
@@ -224,6 +225,37 @@ function show(){
   });
   started=performance.now();
 }
+let audio=null;
+$('sound').onclick=async()=>{
+  if($('sound').getAttribute('aria-pressed')==='true'){
+    $('sound').setAttribute('aria-pressed','false');
+    $('sound').textContent='♪ 効果音 OFF';
+    return;
+  }
+  try{
+    const Context=window.AudioContext||window.webkitAudioContext;
+    audio=audio||new Context();
+    await audio.resume();
+    $('sound').setAttribute('aria-pressed','true');
+    $('sound').textContent='♪ 効果音 ON';
+    chime([523,784]);
+  }catch{
+    $('sound').textContent='効果音を利用できません';
+  }
+};
+function chime(notes){
+  if(!audio||audio.state!=='running'||$('sound').getAttribute('aria-pressed')!=='true')return;
+  notes.forEach((frequency,i)=>{
+    const time=audio.currentTime+i*.072;
+    const oscillator=audio.createOscillator(),gain=audio.createGain();
+    oscillator.frequency.value=frequency;
+    gain.gain.setValueAtTime(.0001,time);
+    gain.gain.exponentialRampToValueAtTime(.055,time+.009);
+    gain.gain.exponentialRampToValueAtTime(.0001,time+.16);
+    oscillator.connect(gain);gain.connect(audio.destination);
+    oscillator.start(time);oscillator.stop(time+.17);
+  });
+}
 function respond(v){
   if(locked)return;locked=true;
   const duration=performance.now()-started;totalMs+=duration;
@@ -231,12 +263,15 @@ function respond(v){
   updateClock();
   if(ok)score+=Math.max(60,120-6*Math.floor(duration/1000));else{score-=100;misses.push(q)}
   for(const b of $('choices').children){b.disabled=true;if(b.dataset.value===answer)b.className='right';else if(b.dataset.value===v)b.className='wrong'}
-  $('points').textContent=score+' pt';$('meter').value=index+1;
+  $('points').textContent=score+' pt';$('segments').children[index].className=ok?'hit':'miss';
   if(ok){
     streak++;best=Math.max(best,streak);
+    const pitch=440*Math.pow(2,Math.min(streak-1,9)/12);
+    chime([pitch,pitch*1.5]);
     const gain=Math.max(60,120-6*Math.floor(duration/1000));
     $('reward').textContent=(streak===1?'✦ 正解！':'★ '+streak+'連続！')+'　+'+gain;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      $('segments').children[index].animate([{boxShadow:'0 0 14px #d7ff72',transform:'scaleY(1.8)'},{boxShadow:'0 0 0 transparent',transform:'scaleY(1)'}],{duration:400});
       $('reward').animate([{transform:'scale(.8)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:320});
     }
     setTimeout(advance,220);
@@ -268,6 +303,7 @@ function advance(){
   $('reward').textContent='';
   const correct=deck.length-misses.length;
   const rate=correct/deck.length;
+  chime(rate===1?[523,659,784,1047]:[523,659,784]);
   $('rank').textContent=correct===10 && totalMs<=30000?'S':rate>=0.8?'A':rate>=0.6?'B':'C';
   $('summary').textContent=rate===1?'全問正解！':deck.length+'問完走！';
   $('finalScore').innerHTML=score+' <small>pt</small>';
@@ -347,3 +383,4 @@ if(new URLSearchParams(location.search).get('unit')==='rad')document.querySelect
 setup();
 </script>
 </html>
+
