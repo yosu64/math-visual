@@ -1,33 +1,97 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>円を描いて、三角比を求めよう | Math Visual</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#163139;font:16px/1.7 system-ui,sans-serif}main,header,footer{width:min(100% - 32px,1080px);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:14px;border-bottom:1px solid #c5c9bb}a{color:#175d54}h1{font-size:clamp(27px,5vw,54px);letter-spacing:-.06em;line-height:1.2;margin:28px 0 10px}p{margin:8px 0 20px}.studio{display:grid;grid-template-columns:1.15fr 1fr;border-radius:20px;overflow:hidden;border:1px solid #bfcbc0;background:#fffcf4}figure{margin:0;padding:16px;background:radial-gradient(ellipse,#194551,#0d2530);color:#e9f5ed}figcaption{display:flex;justify-content:space-between}svg{width:100%;display:block;max-height:410px}svg text{font:16px Georgia;fill:#f7f2de;paint-order:stroke;stroke:#173641;stroke-width:4px}.notes{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column}h2{font-size:clamp(21px,3vw,30px);line-height:1.4;margin:12px 0 4px}.steps{display:flex;gap:6px}.steps button{flex:1;padding:6px 0;font-size:13px}.steps [aria-current=step],.angles [aria-pressed=true]{background:#175e53;color:white}.controls{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}button,.cta{border:1px solid #9bab9e;border-radius:8px;color:inherit;background:#fffdf7;padding:9px 13px;font:inherit;cursor:pointer}button:disabled{opacity:.45}.cta{display:inline-block;color:white;background:#115c50;text-decoration:none;padding:12px 22px}button:focus-visible,a:focus-visible{outline:3px solid #cd842a;outline-offset:2px}.angles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 22px}.angles button{min-width:52px}.work{padding:20px 0}.math{font:22px/1.65 Georgia,serif}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;font-size:.85em;line-height:1.12}.frac span:first-child{border-bottom:1px solid}.eq{padding:5px 0;border-bottom:1px solid #d7ded0}footer{margin-top:16px}@media(max-width:720px){.studio{grid-template-columns:1fr}svg{max-height:300px}.notes{min-height:230px}}
-math,#reading,.angles button{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
-.diagram-label{display:grid;place-items:center;height:100%;color:#fff4da;font-size:17px;text-shadow:0 1px 3px #132c34}
-.equations{border-collapse:collapse;width:100%;font-size:clamp(16px,1.55vw,22px)}
-.equations tr{border-bottom:1px solid #d7ded0}
-.equations td,.equations th{padding:9px 2px;white-space:nowrap;text-align:center}
-.equations td math{math-style:normal}
-.equations th{font-size:12px;text-align:left;font-weight:500}
-@media(max-width:480px),(min-width:721px) and (max-width:950px){.equations th{font-size:12px}.notes{padding-inline:12px}.equations{font-size:16px}}
-#units{display:inline-flex;gap:3px;margin-top:8px;padding:3px;background:#10252c;border:1px solid #688583;border-radius:10px}#units button{background:transparent;color:#ebf5ee;border:0;padding:5px 11px;font-size:15px}#units button[aria-pressed=true]{background:#ffda89;color:#172d32;font-weight:bold}
-#reading{display:grid;place-items:center;min-height:2.7em;font-size:24px}
-main math{math-style:normal}#intro math,#body p math{font-size:1.2em}.angles button math{font-size:clamp(22px,2vw,28px)}.angles button{min-height:64px}.equations td math{font-size:1.1em}
-/* Keep numerator and denominator at the reading size, including on WebKit. */
-main mfrac > mrow{font-size:1em;math-depth:0}
-.angles{gap:10px}
-.angles button:has(mfrac){min-width:70px;min-height:76px;padding:8px 13px}
-.angles button math:has(mfrac),#reading math:has(mfrac){font-size:30px}
-#intro math:has(mfrac),#body p math:has(mfrac),#tour math:has(mfrac){font-size:24px}
-#title math:has(mfrac){font-size:30px}
-.equations td math:has(mfrac){font-size:clamp(22px,2.2vw,28px)}
-.notes{min-width:0}#body{overflow-x:auto}
-.unit-links{margin:8px 0 12px}.unit-links a{display:inline-block;padding:3px 5px;text-underline-offset:3px}.unit-links [aria-current="true"]{font-weight:700}</style>
+:root {
+  color-scheme: dark;
+  --ink: #f1f4ff;
+  --muted: #adb3d0;
+  --edge: #414663;
+  --lime: #d7ff72;
+  --aqua: #7ce9dd;
+  --violet: #a99aff;
+  --panel: #161929;
+  --math: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 16px/1.65 system-ui, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 78% 20%, #30264c 0, transparent 55%), linear-gradient(130deg, #101422, #0c101b 70%);
+}
+header, main, footer { width: min(calc(100% - 40px), 1060px); margin: auto }
+header, footer, figcaption, .work-head { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+header { padding: 16px 0; border-bottom: 1px solid var(--edge); font-size: 14px }
+header a { color: inherit; text-decoration: none }
+header a:hover { text-decoration: underline }
+footer { flex-wrap: wrap; color: var(--muted); padding: 20px 0; font-size: 13px }
+h1 { margin: 24px 0 12px; font-size: clamp(28px, 4.8vw, 54px); line-height: 1.15; letter-spacing: -.055em }
+h1 span { color: var(--lime); display: inline-block }
+h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.4; letter-spacing: -.03em }
+.unit-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px }
+.unit-links a { color: var(--muted); text-underline-offset: 4px }
+.unit-links a[aria-current="true"] { color: var(--aqua); font-weight: 700 }
+#intro { color: var(--muted); margin: 10px 0 20px }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px }
+figure, .notes, .work { min-width: 0; margin: 0; border: 1px solid var(--edge); border-radius: 16px; padding: clamp(18px, 2.6vw, 30px) }
+figure { border-top: 3px solid var(--violet); background: radial-gradient(ellipse at 50% 46%, #243349, #161a2c 68%) }
+.notes { display: flex; flex-direction: column; border-top: 3px solid var(--lime); background: linear-gradient(130deg, #222639, #171a2a 65%) }
+#reading { display: grid; place-items: center; min-height: 2.7em; font: 24px/1 var(--math); color: var(--aqua) }
+#board { display: block; width: 100%; max-width: 470px; height: auto; margin: 4px auto 0 }
+.diagram-label { display: grid; place-items: center; height: 100%; color: #ffe2a1; font-size: 17px; text-shadow: 0 1px 3px #161a2c }
+button, .cta { border: 1px solid var(--edge); border-radius: 9px; padding: 9px 14px; font: inherit; font-weight: 700; color: var(--ink); background: #23263b; cursor: pointer }
+button:disabled { opacity: .45; cursor: default }
+button:not(:disabled):hover { border-color: #aaa0d5 }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px }
+#units, .steps { display: flex; gap: 4px; padding: 4px; background: #0d101d; border-radius: 10px }
+#units { width: fit-content; max-width: 100% }
+#units button, .steps button { padding: 7px 10px; border-radius: 7px; font-size: 14px; background: transparent; border: 1px solid transparent; color: var(--muted) }
+.steps button { flex: 1; padding-inline: 3px }
+#units [aria-pressed=true], .steps [aria-current=step] { background: #383353; color: #f3eaff; border-color: #9183c4 }
+#title { margin: 20px 0 4px }
+#body { overflow-x: auto }
+#body p { margin: 8px 0 14px; line-height: 1.85 }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px }
+#play { color: var(--aqua) }
+.work { margin-top: 16px; background: var(--panel) }
+.work-head { flex-wrap: wrap }
+.angles { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin: 18px 0 22px }
+.angles button { min-width: 0; min-height: 58px; padding: 8px 3px; background: #272a40 }
+.angles button:has(mfrac) { min-height: 70px }
+.angles [aria-pressed=true] { color: var(--lime); border-color: var(--lime); box-shadow: inset 0 0 0 1px var(--lime); background: #2c3b30 }
+.cta { display: inline-block; text-decoration: none; color: #1d2911; background: var(--lime); border: 0; padding: 12px 20px; box-shadow: 0 3px 0 #84994a }
+.cta:hover { filter: brightness(1.06) }
+.equations { border-collapse: collapse; width: 100%; font-size: clamp(16px, 1.55vw, 22px) }
+.equations tr { border-bottom: 1px solid var(--edge) }
+.equations td, .equations th { padding: 9px 2px; white-space: nowrap; text-align: center }
+.equations th { text-align: left; font-size: 12px; font-weight: 500; color: var(--aqua) }
+math { font-family: var(--math); math-style: normal }
+main mfrac > mrow { font-size: 1em; math-depth: 0 }
+#intro math, #body p math { font-size: 1.2em }
+.angles button math { font-size: clamp(22px, 2vw, 28px) }
+.equations td math { font-size: 1.1em }
+.angles button math:has(mfrac), #reading math:has(mfrac), #title math:has(mfrac) { font-size: 30px }
+#intro math:has(mfrac), #body p math:has(mfrac), #tour math:has(mfrac) { font-size: 24px }
+.equations td math:has(mfrac) { font-size: clamp(22px, 2.2vw, 28px) }
+@media (max-width: 850px) {
+  .studio { grid-template-columns: 1fr }
+  #board { max-width: 390px }
+  .angles { grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)) }
+}
+@media (max-width: 540px) {
+  header, main, footer { width: calc(100% - 24px) }
+  figure, .notes, .work { padding: 16px 12px }
+  #board { max-height: 290px }
+  .equations { font-size: 16px }
+  .controls button { padding-inline: 10px }
+}
+</style>
 <header><a href="../index.html">← Math Visual</a><span>数学Ⅱ ／ 三角関数</span></header>
-<main><h1>円を描いて、三角比を求めよう</h1><nav class="unit-links" aria-label="角度表示"><a id="degreeLink" href="?unit=deg">度数法で見る</a> ／ <a id="radianLink" href="?unit=rad">弧度法で見る</a></nav><p id="intro">0°から360°までの値の表を、丸ごと覚える必要はありません。まずは150°。頭の中で半径を回し、見覚えのある直角三角形を探そう。</p>
+<main><h1>円を描いて、<span>三角比を求めよう</span></h1><nav class="unit-links" aria-label="角度表示"><a id="degreeLink" href="?unit=deg">度数法で見る</a><a id="radianLink" href="?unit=rad">弧度法で見る</a></nav><p id="intro">0°から360°までの値の表を、丸ごと覚える必要はありません。まずは150°。頭の中で半径を回し、見覚えのある直角三角形を探そう。</p>
 <div class="studio"><figure><figcaption><strong>原点 O を中心とする円</strong><span id="reading"></span></figcaption><div id="units" role="group" aria-label="角度の表示単位"><button id="degUnit">度数法（°）</button><button id="radUnit">弧度法（rad）</button></div><svg id="board" viewBox="-185 -155 370 310" role="img"></svg></figure>
 <section class="notes"><nav class="steps" aria-label="解説の段階"></nav><h2 id="title"></h2><div id="body"></div><div class="controls"><button id="play">▶ 自動再生</button><button id="back">← 戻る</button><button id="next">次へ →</button></div></section></div>
-<section class="work"><h2>別の角でも試そう</h2><button id="tour">▶ 0°から360°まで通し再生</button><div class="angles"></div><a class="cta" href="trig-value-time-attack.html">ゲームへ進む　10問に挑戦 →</a></section></main><footer>© 2026 shibasaki / Math Visual</footer>
+<section class="work"><div class="work-head"><h2>別の角でも試そう</h2><button id="tour">▶ 0°から360°まで通し再生</button></div><div class="angles"></div><a class="cta" href="trig-value-time-attack.html">ゲームへ進む　10問に挑戦 →</a></section></main><footer><span>© 2026 shibasaki / Math Visual</span><span>更新日 <time datetime="2026-12-02">2026年12月2日</time></span></footer>
 <script>
 const $=id=>document.getElementById(id);
 const angles=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
@@ -94,13 +158,18 @@ function geometry(){
   const y=(a>180&&a<360&&h!=='0'?'−':'')+h;
   return {ref,w,h,r,x,y};
 }
+// Match the five-degree scale around the time-attack dial.
+const dialTicks = Array.from({length: 72}, (_, i) => {
+  const major = i % 6 === 0;
+  return '<path transform="rotate('+i*5+')" d="M0 -117v-'+(major?6:2)+'" stroke="'+(major?'#9e92cb':'#59637f')+'"/>';
+}).join('');
 function diagram(deg){
   shown=deg;
   const rad=deg*Math.PI/180,c=Math.cos(rad),s=-Math.sin(rad),x=112*c,y=112*s;
   const {x:horizontal,y:vertical,r}=geometry();
   const line=(u,v,i,j,color,width=2)=>'<line x1="'+u+'" y1="'+v+'" x2="'+i+'" y2="'+j+'" stroke="'+color+'" stroke-width="'+width+'"/>';
   const tag=(u,v,t)=>'<foreignObject x="'+(u-40)+'" y="'+(v-19)+'" width="80" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diagram-label">'+expr(t)+'</div></foreignObject>';
-  let svg='<defs><marker id="angle-tip" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffcd78"/></marker><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#30515a"/></pattern></defs><rect x="-145" y="-135" width="290" height="270" fill="url(#grid)"/><circle r="112" fill="none" stroke="#86a8ab" stroke-width="2"/>';
+  let svg='<defs><marker id="angle-tip" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffcd78"/></marker><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#30515a"/></pattern></defs><rect x="-145" y="-135" width="290" height="270" fill="url(#grid)"/>'+dialTicks+'<circle r="112" fill="none" stroke="#86a8ab" stroke-width="2"/>';
   svg+=line(-148,0,150,0,'#819d9f')+line(0,-132,0,132,'#819d9f')+tag(159,5,'x')+tag(-9,-136,'y')+tag(-10,18,'O');
   svg+=line(0,0,139,0,'#acc0bd',2);
   if(deg>0){
@@ -111,7 +180,7 @@ function diagram(deg){
     svg+='<polygon points="0,0 '+x+',0 '+x+','+y+'" fill="#73e2c5" fill-opacity=".15"/>'+line(0,0,x,0,'#72dfc4',4)+line(x,0,x,y,'#72dfc4',4);
     svg+=tag(x/2,s<0?21:-9,horizontal)+tag(x+Math.sign(c)*19,y/2+4,vertical)+tag(x/2-Math.sign(c)*16,y/2+Math.sign(s)*9,r);
   }
-  svg+=line(0,0,x,y,'#ffd079',3)+'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff4cf"/>';
+  svg+=line(0,0,x,y,'#ffd079',3)+'<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#ffdc94" opacity=".5"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff4cc"/>';
   if(step>=2&&a%90===0)svg+=tag(x*.88+(x===0?48:0),y*.94+(y>0?22:-13),'P ('+horizontal+', '+vertical+')');
   $('board').innerHTML=svg;$('reading').innerHTML=radMode?angleMarkup(deg):Math.round(deg)+'°';
   $('board').setAttribute('aria-label','右向きの始線から反時計回りに'+(radMode?(deg*Math.PI/180).toFixed(2)+'ラジアン':Math.round(deg)+'度'));
