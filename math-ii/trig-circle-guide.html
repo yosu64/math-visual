@@ -83,7 +83,8 @@ figure::before {
 #mirror[aria-pressed=true] { color: var(--aqua); background: #1a3a44; border-color: #509891 }
 #board { display: block; width: 100%; height: auto; max-height: 474px; margin: 24px auto 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none }
 #board:active { cursor: grabbing }
-#board:focus-visible { outline-offset: -4px }
+#board:focus { outline: none }
+figure:has(#board:focus-visible) { box-shadow: inset 0 0 0 3px var(--aqua) }
 #board text { font: 12px var(--mono); fill: var(--muted); text-anchor: middle; dominant-baseline: central }
 #board .axis { font: italic 14px Georgia,serif; fill: #b5c8dd }
 #board .node { fill: #1f2e45; stroke: #95b1ce; stroke-width: 1.6 }
@@ -93,6 +94,7 @@ figure::before {
 #board .cardinal { font-size: 13px; color: #c2cbe0 }
 #board .cardinal math:has(mfrac) { font-size: 13px }
 #board .inactive { opacity: .26 }
+#board:focus-visible > circle:first-of-type { stroke: var(--aqua); stroke-width: 1.6 }
 #board .marked { stroke-width: 4.4 }
 #hint { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-size: 13px; min-height: 45px; padding: 0 12px 13px; color: #bdc8df }
 #hint .ico { width: 16px; height: 16px; color: var(--aqua) }
@@ -178,8 +180,6 @@ main mfrac > mrow { font-size: 1em; math-depth: 0 }
 @media (prefers-reduced-motion: no-preference) {
   .pulse { transform-origin: center; transform-box: fill-box; animation: pulse 2.7s ease-out infinite }
   @keyframes pulse { 0% { opacity:.7; transform:scale(.65) } 65%,100% { opacity:0; transform:scale(1.9) } }
-  .rise { animation: rise .25s ease-out }
-  @keyframes rise { from { opacity: .25; transform: translateY(5px) } }
 }
 @media (max-width: 1090px) {
   header, main, footer { width: calc(100% - 40px) }
@@ -497,13 +497,15 @@ function draw(deg, withSides) {
   if (triangle) {
     shapes += '<path class="base" d="M0 0H'+x+'" stroke="currentColor" stroke-width="3.5"/>'+
       '<path class="height" d="M'+x+' 0V'+y+'" stroke="currentColor" stroke-width="3.5"/>';
+    // Keep the signed vertical label away from the clock ticks, especially at 30° and 45°.
     const basePosition = Math.abs(x) < 70 ? x*.82 : x*.65;
+    const verticalPosition = Math.abs(x) < 70 ? x+sx*23 : x-sx*20;
     labels += tag(basePosition, -sy*16, expr(horizontal), 'base')+
-      tag(x+sx*(vertical.startsWith('−')?23:17), y*.54, expr(vertical), 'height')+
+      tag(verticalPosition, y*.39, expr(vertical), 'height')+
       tag(x*.63-sx*15, y*.63+sy*14, expr(r), 'radius');
   } else if (withSides) {
     const onY = a === 90 || a === 270;
-    labels += tag(onY?42:x*.72,onY?y*.76:-19,expr('P('+horizontal+','+vertical+')'),'',84);
+    labels += tag(onY?48:x*.64,onY?y*.58:-22,expr('P('+horizontal+','+vertical+')'),'',94);
   }
   shapes += '<path class="radius" d="M0 0L'+x+' '+y+'" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/>'+
     '<circle r="3.4" fill="#fff5da"/>';
@@ -552,7 +554,7 @@ function setUnits(radians) {
   $('directions').innerHTML = [0,90,180,270].map(angle => {
     const [x,y] = point(angle, angle%180===0?169:164);
     return tag(x,y,angleMarkup(angle),'cardinal',50,36);
-  }).join('')+'<text class="axis" x="144" y="11">x</text><text class="axis" x="-11" y="-142">y</text>';
+  }).join('')+'<text class="axis" x="155" y="13">x</text><text class="axis" x="-17" y="-153">y</text>';
   angleButtons.forEach((button,i) => {
     button.innerHTML = angleMarkup(angles[i]);
     button.setAttribute('aria-label',angleName(angles[i]));
@@ -676,8 +678,8 @@ function quiz() {
     const b = document.createElement('button');
     b.textContent = ({'正':'＋ 正','負':'− 負'})[label] || label;
     b.onclick = () => {
-      pause();
       preview = false;
+      pause();
       if (label===answer) {
         earned.add(a);
         drawNodes();
@@ -822,7 +824,13 @@ function shiftAngle(delta) {
 steps.forEach((button,i) => button.onclick=()=>go(i));
 const angleButtons = angles.map(angle => {
   const button = document.createElement('button');
-  button.onclick = () => choose(angle);
+  button.onclick = () => {
+    choose(angle);
+    const studio = document.querySelector('.studio');
+    if (board.getBoundingClientRect().top < -40) {
+      studio.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+    }
+  };
   document.querySelector('.angles').append(button);
   return button;
 });
