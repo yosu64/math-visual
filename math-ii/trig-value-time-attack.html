@@ -270,7 +270,7 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
 #reviewDiagram .dial { width: min(100%,265px,35dvh); margin: 0 auto }
 #reviewLesson { display: inline-block; margin: 14px 0; font-size: 14px; color: var(--aqua); text-decoration: underline; text-underline-offset: 4px }
 #review form { margin: 0 }
-#review .row button { padding: 8px 12px }
+#review form button { padding: 8px 12px }
 #review button:disabled { opacity: .4; cursor: default }
 @media(min-width:761px) and (max-width:960px) {
   #play, #setup { padding: 20px }
@@ -353,7 +353,10 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
   #bestAfter { font-size: 12px; gap: 3px }
   .result-actions .primary { flex-basis: 100%; margin-bottom: 3px }
   #review { padding: 14px }
-  #review .row button { padding: 7px 10px; font-size: 13px }
+  #reviewTitle { font-size: 22px; gap: 5px }
+  #reviewTitle small { font-size: 12px }
+  #review form { gap: 5px }
+  #review form button { padding: 7px 8px; font-size: 13px }
   footer { font-size: 11px; flex-wrap: wrap; gap: 5px }
 }
 @media(max-width:365px) {
@@ -709,7 +712,8 @@ const hints = {full:'ヒントあり（図＋数値）', circle:'ヒントあり
 const mode = () => document.querySelector('[name=mode]:checked').value;
 const hint = () => document.querySelector('[name=hint]:checked').value;
 const recordKey = () => 'math-visual.trig.10.'+mode()+'.'+hint();
-const seconds = ms => (Math.ceil(ms/10)/100).toFixed(2);
+const hundredths = ms => Math.ceil(ms/10);
+const seconds = ms => (hundredths(ms)/100).toFixed(2);
 function readRecord() {
   try {
     const record = JSON.parse(localStorage.getItem(recordKey()));
@@ -725,7 +729,7 @@ function saveRecord(perfect) {
   if (practice) return;
   const old = readRecord();
   const scoreUp = old && score>old.score;
-  const faster = perfect && old && old.time!==null && Math.ceil(totalMs/10)<Math.ceil(old.time/10);
+  const faster = perfect && old && old.time!==null && hundredths(totalMs)<hundredths(old.time);
   const record = {
     score: old ? Math.max(score,old.score) : score,
     time: perfect ? Math.min(totalMs,old?.time ?? Infinity) : old?.time ?? null
@@ -763,6 +767,7 @@ function begin(items, isPractice=false) {
   $('formula').classList.remove('burst');
   $('segments').replaceChildren(...items.map(()=>document.createElement('i')));
   $('previewNotice').hidden=true;
+  $('circle').setAttribute('aria-hidden','false');
   setView('play');
   show();
   clearInterval(clockTimer);
@@ -849,12 +854,15 @@ function respond(selected) {
   locked=true;
   // Discard floating-point noise at exact second and rank boundaries.
   const duration=Math.round((performance.now()-started)*1000)/1000;
+  const previous=hundredths(totalMs);
   totalMs=Math.round((totalMs+duration)*1000)/1000;
+  // Derive each split from the cumulative clock so displayed splits sum to the finish time.
+  const splitMs=10*(hundredths(totalMs)-previous);
   const q=deck[index], answer=value(q.fn,q.a);
   const ok=selected===answer;
   const gain=ok ? Math.max(60,120-6*Math.floor(duration/1000)) : -100;
   score+=gain;
-  results.push({q,selected,duration,ok});
+  results.push({q,selected,splitMs,ok});
   $('segments').children[index].className=ok?'hit':'miss';
   if (ok) {
     streak++;
@@ -914,14 +922,14 @@ function advance() {
   $('target').textContent=goal;
   $('retry').hidden=rate===1;
   $('reviewHint').textContent=rate===1?'○ を選ぶと解説':'× を選んで復習しよう。○ も解説付き。';
-  const longest=Math.max(1,...results.map(r=>r.duration));
-  $('track').replaceChildren(...results.map(({ok,duration},i)=>{
+  const longest=Math.max(1,...results.map(r=>r.splitMs));
+  $('track').replaceChildren(...results.map(({ok,splitMs},i)=>{
     const item=document.createElement('li');
     const button=document.createElement('button');
     if (!ok) button.className='miss';
-    button.innerHTML='<small>'+(i+1)+'</small>'+(ok?'○':'×')+'<small>'+seconds(duration)+'秒</small>';
-    button.style.setProperty('--pace',(86*duration/longest)+'%');
-    button.setAttribute('aria-label','第'+(i+1)+'問 '+(ok?'正解':'不正解')+' '+seconds(duration)+'秒、解説を見る');
+    button.innerHTML='<small>'+(i+1)+'</small>'+(ok?'○':'×')+'<small>'+seconds(splitMs)+'秒</small>';
+    button.style.setProperty('--pace',(86*splitMs/longest)+'%');
+    button.setAttribute('aria-label','第'+(i+1)+'問 '+(ok?'正解':'不正解')+' '+seconds(splitMs)+'秒、解説を見る');
     button.onclick=()=>openReview(i);
     item.append(button);
     return item;
@@ -954,8 +962,8 @@ let reviewIndex=0;
 function openReview(i) {
   if (!results[i]) return;
   reviewIndex=i;
-  const {q,selected,duration,ok}=results[i];
-  $('reviewTitle').innerHTML='<small>第'+(i+1)+'問</small>'+expr(q.fn)+math(q.label)+'<small>'+seconds(duration)+'秒</small>';
+  const {q,selected,splitMs,ok}=results[i];
+  $('reviewTitle').innerHTML='<small>第'+(i+1)+'問</small>'+expr(q.fn)+math(q.label)+'<small>'+seconds(splitMs)+'秒</small>';
   const correct='<span><small>正解</small>'+math(value(q.fn,q.a))+'</span>';
   $('reviewAnswers').innerHTML=ok?correct:'<span class="incorrect"><small>選んだ答え</small>'+math(selected)+'</span>'+correct;
   // The dialog and the game share the same SVG, including its gradient and marker IDs.
@@ -978,6 +986,7 @@ function updatePreview() {
   const rad=mode()==='rad';
   $('learn').href='trig-circle-guide.html?unit='+(rad?'rad':'deg');
   $('previewNotice').hidden=hint()!=='none';
+  $('circle').setAttribute('aria-hidden',String(hint()==='none'));
   $('panelTitle').textContent='ヒントの見本';
   draw({a:60,fn:'sin',label:rad?'π/3':'60°'},hint()==='full');
   const record=readRecord();
