@@ -1,103 +1,405 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1020">
 <title>円を描いて、三角比を求めよう | Math Visual</title>
 <style>
 :root {
   color-scheme: dark;
   --ink: #f1f4ff;
-  --muted: #adb3d0;
-  --edge: #414663;
+  --muted: #b3bad4;
+  --edge: #373d59;
   --lime: #d7ff72;
-  --aqua: #7ce9dd;
-  --violet: #a99aff;
-  --panel: #161929;
-  --math: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+  --aqua: #70eedc;
+  --violet: #b6a3ff;
+  --gold: #ffce78;
+  --math: "STIX Two Math","Cambria Math","Latin Modern Math",math;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 * { box-sizing: border-box }
+[hidden] { display: none !important }
 body {
   margin: 0;
   min-height: 100vh;
   font: 16px/1.65 system-ui, sans-serif;
   color: var(--ink);
-  background: radial-gradient(ellipse at 78% 20%, #30264c 0, transparent 55%), linear-gradient(130deg, #101422, #0c101b 70%);
+  background: radial-gradient(ellipse at 80% 0%, #2a2247, transparent 54%),
+    radial-gradient(ellipse at 0 50%, #15233b, transparent 50%), #0d101d;
 }
-header, main, footer { width: min(calc(100% - 40px), 1060px); margin: auto }
-header, footer, figcaption, .work-head { display: flex; justify-content: space-between; align-items: center; gap: 12px }
-header { padding: 16px 0; border-bottom: 1px solid var(--edge); font-size: 14px }
-header a { color: inherit; text-decoration: none }
-header a:hover { text-decoration: underline }
-footer { flex-wrap: wrap; color: var(--muted); padding: 20px 0; font-size: 13px }
-h1 { margin: 24px 0 12px; font-size: clamp(28px, 4.8vw, 54px); line-height: 1.15; letter-spacing: -.055em }
+header, main, footer { width: min(calc(100% - 64px), 1140px); margin: auto }
+header, footer, .row, .hero, .lesson-nav, .dial-head, .work-head, .intro-game {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+header { padding: 15px 0; border-bottom: 1px solid var(--edge) }
+a { color: inherit; text-decoration: none }
+.brand { display: inline-flex; gap: 10px; align-items: center; font-size: 18px; font-weight: 750; letter-spacing: -.04em }
+.brand svg { height: 32px; width: 32px }
+.crumb { font-size: 13px; padding-left: 18px; margin-left: 7px; color: var(--muted); border-left: 1px solid var(--edge) }
+h1, h2, h3, p, figure { margin: 0 }
+.hero { padding: 25px 0 23px }
+h1 { font-size: clamp(28px, 3.8vw, 46px); letter-spacing: -.055em; line-height: 1.3 }
 h1 span { color: var(--lime); display: inline-block }
-h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.4; letter-spacing: -.03em }
-.unit-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px }
-.unit-links a { color: var(--muted); text-underline-offset: 4px }
-.unit-links a[aria-current="true"] { color: var(--aqua); font-weight: 700 }
-#intro { color: var(--muted); margin: 10px 0 20px }
-.studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px }
-figure, .notes, .work { min-width: 0; margin: 0; border: 1px solid var(--edge); border-radius: 16px; padding: clamp(18px, 2.6vw, 30px) }
-figure { border-top: 3px solid var(--violet); background: radial-gradient(ellipse at 50% 46%, #243349, #161a2c 68%) }
-.notes { display: flex; flex-direction: column; border-top: 3px solid var(--lime); background: linear-gradient(130deg, #222639, #171a2a 65%) }
-#reading { display: grid; place-items: center; min-height: 2.7em; font: 24px/1 var(--math); color: var(--aqua) }
-#board { display: block; width: 100%; max-width: 470px; height: auto; margin: 4px auto 0 }
-.diagram-label { display: grid; place-items: center; height: 100%; color: #ffe2a1; font-size: 17px; text-shadow: 0 1px 3px #161a2c }
-button, .cta { border: 1px solid var(--edge); border-radius: 9px; padding: 9px 14px; font: inherit; font-weight: 700; color: var(--ink); background: #23263b; cursor: pointer }
-button:disabled { opacity: .45; cursor: default }
-button:not(:disabled):hover { border-color: #aaa0d5 }
-button:focus-visible, a:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px }
-#units, .steps { display: flex; gap: 4px; padding: 4px; background: #0d101d; border-radius: 10px }
-#units { width: fit-content; max-width: 100% }
-#units button, .steps button { padding: 7px 10px; border-radius: 7px; font-size: 14px; background: transparent; border: 1px solid transparent; color: var(--muted) }
-.steps button { flex: 1; padding-inline: 3px }
-#units [aria-pressed=true], .steps [aria-current=step] { background: #383353; color: #f3eaff; border-color: #9183c4 }
-#title { margin: 20px 0 4px }
-#body { overflow-x: auto }
-#body p { margin: 8px 0 14px; line-height: 1.85 }
-.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px }
-#play { color: var(--aqua) }
-.work { margin-top: 16px; background: var(--panel) }
-.work-head { flex-wrap: wrap }
-.angles { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin: 18px 0 22px }
-.angles button { min-width: 0; min-height: 58px; padding: 8px 3px; background: #272a40 }
-.angles button:has(mfrac) { min-height: 70px }
-.angles [aria-pressed=true] { color: var(--lime); border-color: var(--lime); box-shadow: inset 0 0 0 1px var(--lime); background: #2c3b30 }
-.cta { display: inline-block; text-decoration: none; color: #1d2911; background: var(--lime); border: 0; padding: 12px 20px; box-shadow: 0 3px 0 #84994a }
-.cta:hover { filter: brightness(1.06) }
-.equations { border-collapse: collapse; width: 100%; font-size: clamp(16px, 1.55vw, 22px) }
-.equations tr { border-bottom: 1px solid var(--edge) }
-.equations td, .equations th { padding: 9px 2px; white-space: nowrap; text-align: center }
-.equations th { text-align: left; font-size: 12px; font-weight: 500; color: var(--aqua) }
+.hero p { margin-top: 7px; font-size: 15px; color: var(--muted) }
+h2 { font-size: clamp(21px, 2.3vw, 28px); letter-spacing: -.035em; line-height: 1.42 }
+button, .action, .units a, select {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+  padding: 10px 15px; min-height: 42px; color: var(--ink); background: #252941;
+  border: 1px solid #484e6b; border-radius: 10px; touch-action: manipulation;
+  transition: background .16s, border-color .16s, transform .16s;
+}
+button:disabled { opacity: .42; cursor: default }
+button:enabled:hover, .action:hover, select:hover, .units a:hover { background-color: #33374f; border-color: var(--violet) }
+button:enabled:active, .action:active { transform: translateY(1px) }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px }
+.ico { flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+header .action { min-height: 38px; padding: 6px 13px; border-color: #626a50; color: var(--lime); background: #242c24 }
+.units, .steps { display: flex; gap: 4px; background: #0e1121; padding: 4px; border-radius: 13px; border: 1px solid #343850 }
+.units { flex-shrink: 0 }
+.units a, .steps button { padding: 7px 14px; min-height: 39px; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 9px }
+.units a[aria-current=true], .steps button[aria-current=step] { color: #f5f1ff; border-color: #8775cb; background: linear-gradient(115deg,#4a3f73,#353252) }
+.studio {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  border-radius: 23px; border: 1px solid #464965; overflow: hidden;
+  background: linear-gradient(115deg,#1c2034,#191c30 78%); box-shadow: 0 22px 60px #05071945;
+}
+figure {
+  position: relative; isolation: isolate; min-width: 0; display: flex; flex-direction: column; justify-content: center;
+  background: radial-gradient(ellipse at 47% 46%,#203857 0%,#16223a 48%,#14192c 81%);
+  border-right: 1px solid var(--edge);
+}
+figure::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(#8ab9ff0d 1px,transparent 1px), linear-gradient(90deg,#8ab9ff0d 1px,transparent 1px);
+  background-size: 28px 28px; background-position: center; mask-image: radial-gradient(ellipse,black,transparent 88%);
+}
+.dial-head { position: absolute; inset: 20px 22px auto; align-items: start; pointer-events: none; z-index: 1 }
+#reading { display: flex; align-items: center; height: 58px; font-size: 43px; color: var(--gold) }
+#reading math:has(mfrac) { font-size: 31px }
+#where { font-size: 13px; color: var(--muted) }
+#mirror { font-size: 13px; color: #d5ddf6; padding: 7px 11px; min-height: 36px; background: #242d4777; pointer-events: auto }
+#mirror[aria-pressed=true] { color: var(--aqua); background: #1a3a44; border-color: #509891 }
+#board { display: block; width: 100%; height: auto; max-height: 474px; margin: 24px auto 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none }
+#board:active { cursor: grabbing }
+#board:focus-visible { outline-offset: -4px }
+#board text { font: 12px var(--mono); fill: var(--muted); text-anchor: middle; dominant-baseline: central }
+#board .axis { font: italic 14px Georgia,serif; fill: #b5c8dd }
+#board .node { fill: #1f2e45; stroke: #95b1ce; stroke-width: 1.6 }
+#board .earned { fill: var(--lime); stroke: var(--lime) }
+#board .diagram-label { font-size: 16.5px; display: grid; place-items: center; height: 100%; text-shadow: 0 1px 3px #0b1022, 0 0 6px #0b1022 }
+#board .ghost { stroke: #afc5fb; stroke-width: 1.6; stroke-dasharray: 4 4; fill: #b8bffc0d }
+#board .cardinal { font-size: 13px; color: #c2cbe0 }
+#board .cardinal math:has(mfrac) { font-size: 13px }
+#board .inactive { opacity: .26 }
+#board .marked { stroke-width: 4.4 }
+#hint { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; font-size: 13px; min-height: 45px; padding: 0 12px 13px; color: #bdc8df }
+#hint .ico { width: 16px; height: 16px; color: var(--aqua) }
+#hint span { font-size: 14px }
+.notes { display: flex; flex-direction: column; min-width: 0; padding: clamp(20px,2.3vw,32px) }
+.steps button { flex: 1; gap: 6px; padding-inline: 3px; font-size: 14px; white-space: nowrap }
+.steps button .ico { width: 16px; height: 16px }
+#lesson { padding-top: 19px }
+#title math { color: var(--gold); margin-inline: .1em }
+#body > p { color: #ced3e6; margin: 8px 0 14px; font-size: 15px; line-height: 1.85 }
+#body strong { color: var(--ink) }
+.measures { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px }
+.measures > div { border: 1px solid var(--edge); background: #111629a1; border-radius: 12px; padding: 12px 4px; text-align: center }
+.measures span { display: flex; gap: 6px; font-size: 13px; align-items: center; justify-content: center; font-weight: 650 }
+.measures .ico { width: 15px; height: 15px }
+.measures math { font-size: 26px; margin: 5px 0 1px }
+.base { color: var(--violet) }
+.height { color: var(--aqua) }
+.radius { color: var(--gold) }
+#quiz { position: relative; border-top: 1px solid var(--edge); padding-top: 15px; margin-top: 18px }
+#quiz .row { gap: 6px; flex-wrap: wrap; margin-bottom: 11px }
+#prompt { font-size: 17px; font-weight: 650; display: flex; gap: 5px; align-items: center }
+#prompt math { font-size: 22px }
+#quizCount { display: inline-flex; gap: 6px; align-items: center; color: var(--lime); font: bold 14px var(--mono) }
+#quizCount .ico { fill: var(--lime); width: 16px }
+#answers { display: flex; gap: 8px }
+#answers button { flex: 1; padding: 7px 1px; min-width: 0; font-size: 15px; gap: 6px }
+#answers button[data-mark=hit] { background: #30452f; color: var(--lime); border-color: var(--lime); opacity: 1 }
+#answers button[data-mark=miss] { background: #472d40; color: #ffb3a3; border-color: #ff958b }
+#feedback { color: var(--muted); margin-top: 9px; font-size: 13px; min-height: 1.7em }
+#feedback[data-result=hit] { color: var(--lime) }
+#feedback[data-result=miss] { color: #ffb9ad }
+#feedback .another { min-height: 28px; padding: 2px 5px; margin-left: 5px; color: var(--aqua); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 3px; font-size: 13px }
+#quiz.finished { border-color: var(--lime) }
+#quiz.finished #quizCount { background: var(--lime); padding: 4px 8px; border-radius: 7px; color: #263520 }
+#quiz.finished #quizCount .ico { fill: currentColor }
+.burst { position: absolute; width: 6px; height: 6px; border-radius: 2px; pointer-events: none; z-index: 5 }
+.lesson-nav { gap: 8px; margin-top: auto; padding-top: 18px }
+#play { margin-right: auto; background: transparent; color: var(--aqua); border: 0; padding-inline: 0 }
+#play:hover { color: white }
+.primary, .primary:enabled:hover, .action.primary:hover { background: var(--lime); color: #1c2810; border-color: transparent; font-weight: 750 }
+.primary:hover { filter: brightness(1.05) }
+.primary .ico { stroke-width: 2.3 }
+.work { margin-top: 16px; border: 1px solid var(--edge); background: #181c2e; border-radius: 18px; padding: 18px 22px 22px }
+.work-head { flex-wrap: wrap; gap: 10px; margin-bottom: 15px }
+.work h2, .intro-game h2 { font-size: 20px }
+.work-head .row { gap: 8px }
+#tour, #speed { font-size: 13px; padding: 6px 10px; min-height: 38px }
+#tour { color: #e1dcff; border-color: #605883; background: #302c49 }
+#speed { font-family: var(--mono) }
+.angles { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 6px }
+.angles button { position: relative; font-size: 20px; font-weight: 400; min-width: 0; padding: 7px 1px; min-height: 50px; background: #252a40; border-color: #3d435e }
+.angles button:has(mfrac) { min-height: 74px }
+.angles button math:has(mfrac) { font-size: 26px }
+.angles [aria-pressed=true], .angles [aria-pressed=true]:enabled:hover { background: var(--lime); color: #192810; border-color: var(--lime) }
+.angles .cleared::after { content: ""; position: absolute; bottom: 4px; width: 5px; height: 5px; background: var(--lime); border-radius: 50% }
+.angles .cleared[aria-pressed=true]::after { background: #34531e }
+.intro-game { background: linear-gradient(110deg,#222839,#24243e 60%,#2c284a); border: 1px solid #454860; border-radius: 18px; margin-top: 16px; padding: 20px 24px }
+.intro-game p { color: var(--muted); font-size: 14px; margin-top: 3px }
+.intro-game .action { gap: 11px; padding: 12px 20px }
+.game-icon { display: grid; place-items: center; border-radius: 16px; background: #d7ff7212; color: var(--lime); width: 54px; height: 54px; flex: none }
+.game-icon .ico { width: 30px; height: 30px }
+footer { padding: 20px 0; color: var(--muted); font-size: 12px }
 math { font-family: var(--math); math-style: normal }
 main mfrac > mrow { font-size: 1em; math-depth: 0 }
-#intro math, #body p math { font-size: 1.2em }
-.angles button math { font-size: clamp(22px, 2vw, 28px) }
+#body p math, #hint math { font-size: 1.2em }
+#body p math:has(mfrac), #title math:has(mfrac), #prompt math:has(mfrac) { font-size: 24px }
+.equations { border-collapse: collapse; width: 100%; font-size: clamp(16px, 1.55vw, 21px) }
+.equations tr { border-bottom: 1px solid var(--edge) }
+.equations td, .equations th { padding: 9px 2px; white-space: nowrap; text-align: center }
+.equations th { font-weight: 500; font-size: 13px; color: var(--aqua); text-align: left }
 .equations td math { font-size: 1.1em }
-.angles button math:has(mfrac), #reading math:has(mfrac), #title math:has(mfrac) { font-size: 30px }
-#intro math:has(mfrac), #body p math:has(mfrac), #tour math:has(mfrac) { font-size: 24px }
-.equations td math:has(mfrac) { font-size: clamp(22px, 2.2vw, 28px) }
-@media (max-width: 850px) {
-  .studio { grid-template-columns: 1fr }
-  #board { max-width: 390px }
-  .angles { grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)) }
+.equations td math:has(mfrac) { font-size: clamp(22px,2.2vw,28px) }
+.equations tr:is(:hover,:focus-within) { background: #a99aff14 }
+.equations tr:focus-visible { outline-offset: -2px }
+.equations .value { color: var(--lime) }
+.cardinals { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; margin: 24px 0 }
+.cardinals button { padding: 9px 2px; flex-direction: column; font-size: 19px }
+.cardinals svg { width: 60px }
+.cardinals button span { color: var(--muted); font-size: 12px }
+.example { margin: 20px 0; padding: 22px 12px; border-radius: 14px; background: #101628a8; text-align: center; color: var(--gold); font-size: 25px }
+#body p.tip { font-size: 13px; color: var(--muted); margin-bottom: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { transform-origin: center; transform-box: fill-box; animation: pulse 2.7s ease-out infinite }
+  @keyframes pulse { 0% { opacity:.7; transform:scale(.65) } 65%,100% { opacity:0; transform:scale(1.9) } }
+  .rise { animation: rise .25s ease-out }
+  @keyframes rise { from { opacity: .25; transform: translateY(5px) } }
 }
-@media (max-width: 540px) {
+@media (max-width: 1090px) {
+  header, main, footer { width: calc(100% - 40px) }
+  .angles { grid-template-columns: repeat(9,minmax(0,1fr)) }
+  .angles button { font-size: 22px }
+  .studio { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) }
+  .steps .ico { display: none }
+  #board { margin-top: 52px }
+  #reading { font-size: 35px }
+}
+@media (max-width: 860px) {
+  .hero { align-items: start; flex-wrap: wrap; gap: 14px; padding: 18px 0 }
+  .hero p { margin-top: 4px }
+  header, main, footer { width: min(calc(100% - 32px),640px) }
+  .studio { grid-template-columns: minmax(0,1fr) }
+  figure { border-right: none; border-bottom: 1px solid var(--edge) }
+  #board { max-height: 394px; margin-top: 28px }
+  .steps .ico { display: block }
+  .dial-head { inset: 12px 16px auto }
+  .angles { grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .notes { padding: 22px }
+  .work { padding: 18px }
+  .intro-game { align-items: stretch; flex-wrap: wrap }
+}
+@media (max-width: 560px) {
   header, main, footer { width: calc(100% - 24px) }
-  figure, .notes, .work { padding: 16px 12px }
-  #board { max-height: 290px }
+  header { padding: 11px 0 }
+  header .action { font-size: 12px; padding-inline: 10px }
+  .brand { font-size: 16px }
+  .brand svg { width: 26px; height: 26px }
+  .crumb, .steps .ico, .wide { display: none }
+  h1 { font-size: clamp(22px,5.75vw,29px) }
+  .hero { padding: 15px 3px; gap: 10px }
+  .hero p { font-size: 13px }
+  .units { width: 100%; padding: 3px }
+  .units a { flex: 1; font-size: 13px; min-height: 34px; padding: 4px }
+  #board { margin-top: 40px; max-height: 345px }
+  #reading { height: 44px; font-size: 30px }
+  #reading math:has(mfrac) { font-size: 23px }
+  #where { font-size: 11px }
+  #mirror { font-size: 12px; padding: 6px 9px }
+  #hint { min-height: 37px; font-size: 12px }
+  .studio { border-radius: 17px }
+  .steps button { font-size: 13px; min-height: 35px; padding: 5px 0 }
+  .notes { padding: 14px }
+  #lesson { padding-top: 13px }
+  #body > p { font-size: 14px }
+  .measures > div { padding: 9px 1px }
+  .measures math { font-size: 23px }
+  #prompt { font-size: 15px }
+  #quizCount { font-size: 12px }
+  #answers button { font-size: 13px }
+  .lesson-nav { gap: 5px; padding-top: 12px }
+  .lesson-nav button { font-size: 13px; padding: 8px; gap: 4px }
+  .lesson-nav .ico { width: 15px }
   .equations { font-size: 16px }
-  .controls button { padding-inline: 10px }
+  .equations td, .equations th { padding-inline: 1px }
+  .equations th { font-size: 12px }
+  .angles { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .work { padding: 14px }
+  .work-head { margin-bottom: 12px }
+  .work h2, .intro-game h2 { font-size: 18px }
+  .intro-game { padding: 18px }
+  .intro-game .action { width: 100% }
+  .game-icon { width: 38px; height: 38px; border-radius: 10px }
+  .game-icon .ico { width: 22px }
+  footer { flex-wrap: wrap; gap: 5px }
+}
+@media (max-width: 370px) {
+  .notes { padding: 12px 9px }
+  .lesson-nav .ico { display: none }
+  .equations td math:has(mfrac) { font-size: 20px }
+  .equations { font-size: 14px }
+  .equations th { font-size: 11px }
 }
 </style>
-<header><a href="../index.html">← Math Visual</a><span>数学Ⅱ ／ 三角関数</span></header>
-<main><h1>円を描いて、<span>三角比を求めよう</span></h1><nav class="unit-links" aria-label="角度表示"><a id="degreeLink" href="?unit=deg">度数法で見る</a><a id="radianLink" href="?unit=rad">弧度法で見る</a></nav><p id="intro">0°から360°までの値の表を、丸ごと覚える必要はありません。まずは150°。頭の中で半径を回し、見覚えのある直角三角形を探そう。</p>
-<div class="studio"><figure><figcaption><strong>原点 O を中心とする円</strong><span id="reading"></span></figcaption><div id="units" role="group" aria-label="角度の表示単位"><button id="degUnit">度数法（°）</button><button id="radUnit">弧度法（rad）</button></div><svg id="board" viewBox="-185 -155 370 310" role="img"></svg></figure>
-<section class="notes"><nav class="steps" aria-label="解説の段階"></nav><h2 id="title"></h2><div id="body"></div><div class="controls"><button id="play">▶ 自動再生</button><button id="back">← 戻る</button><button id="next">次へ →</button></div></section></div>
-<section class="work"><div class="work-head"><h2>別の角でも試そう</h2><button id="tour">▶ 0°から360°まで通し再生</button></div><div class="angles"></div><a class="cta" href="trig-value-time-attack.html">ゲームへ進む　10問に挑戦 →</a></section></main><footer><span>© 2026 shibasaki / Math Visual</span><span>更新日 <time datetime="2026-12-02">2026年12月2日</time></span></footer>
+</head>
+<body>
+<header>
+  <div class="row">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#d7ff72"/>
+        <path d="M4 19Q8 6 12 16T20 16T28 13" stroke="#141a27" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>Math Visual
+    </a>
+    <span class="crumb">数学Ⅱ　／　三角関数</span>
+  </div>
+  <a class="action game-link" href="trig-value-time-attack.html"><span data-icon="time"></span>タイムアタック<span data-icon="right"></span></a>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>円を描いて、<span>三角比を求めよう</span></h1>
+      <p>表を丸暗記しなくていい。円の中に直角三角形を見つけて、辺の比と向きから考えよう。</p>
+    </div>
+    <nav class="units" aria-label="角度の表示単位">
+      <a id="degreeLink" href="?unit=deg">度数法（°）</a>
+      <a id="radianLink" href="?unit=rad">弧度法（rad）</a>
+    </nav>
+  </div>
+  <div class="studio">
+    <figure>
+      <figcaption class="dial-head">
+        <div><div id="reading"></div><div id="where"></div></div>
+        <button id="mirror" aria-pressed="false"><span data-icon="mirror"></span>左右を比較</button>
+      </figcaption>
+      <svg id="board" viewBox="-210 -183 420 366" role="slider" tabindex="0" aria-label="円の角度" aria-valuemin="0" aria-valuemax="360" aria-describedby="hint">
+        <defs>
+          <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="127" y1="0" x2="-127" y2="-60">
+            <stop stop-color="#8c79fb"/><stop offset=".55" stop-color="#74c8ff"/><stop offset="1" stop-color="#72eddb"/>
+          </linearGradient>
+          <radialGradient id="face"><stop stop-color="#243c58"/><stop offset="1" stop-color="#17243b"/></radialGradient>
+          <radialGradient id="light"><stop stop-color="#ffe2a3" stop-opacity=".7"/><stop offset="1" stop-color="#ffbd50" stop-opacity="0"/></radialGradient>
+          <pattern id="grid" width="31.75" height="31.75" patternUnits="userSpaceOnUse">
+            <path d="M31.75 0H0V31.75" fill="none" stroke="#7999bc" stroke-opacity=".29" stroke-width=".8"/>
+          </pattern>
+          <marker id="tip" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="var(--gold)"/>
+          </marker>
+        </defs>
+        <circle r="147" fill="none" stroke="#46567f" stroke-opacity=".55" stroke-width=".8"/>
+        <circle r="127" fill="url(#face)" stroke="#7b95b3" stroke-width="1.3"/>
+        <circle r="127" fill="url(#grid)"/>
+        <g id="scale"></g>
+        <path d="M-150 0H150M0 -150V150" stroke="#97aec7" stroke-width="1.2"/>
+        <path d="M0 0H150" stroke="#c2d1e3" stroke-width="1.6"/>
+        <path id="trail" stroke="url(#sweep)" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <g id="nodes"></g>
+        <g id="directions"></g>
+        <g id="shapes"></g>
+        <g id="labels"></g>
+        <g id="handle">
+          <circle r="21" fill="url(#light)"/>
+          <circle r="11" class="pulse" fill="none" stroke="#ffe4a6"/>
+          <circle r="8.2" fill="#172036" stroke="#ffca72" stroke-width="1.7"/>
+          <circle r="4.5" fill="#fff1c7"/>
+        </g>
+      </svg>
+      <div id="hint"></div>
+    </figure>
+    <section class="notes" aria-label="三角比の解説">
+      <nav class="steps" aria-label="解説の段階">
+        <button data-step="0"><span data-icon="start"></span>始線</button>
+        <button data-step="1"><span data-icon="rotate"></span>回転</button>
+        <button data-step="2"><span data-icon="triangle"></span><span id="kind">辺の比</span></button>
+        <button data-step="3"><span data-icon="wave"></span>三角比</button>
+      </nav>
+      <div id="lesson">
+        <h2 id="title"></h2>
+        <div id="body"></div>
+        <section id="quiz" aria-labelledby="prompt">
+          <div class="row"><h3 id="prompt"></h3><span id="quizCount"></span></div>
+          <div id="answers"></div>
+          <p id="feedback" role="status"></p>
+        </section>
+      </div>
+      <div class="lesson-nav">
+        <button id="play"></button>
+        <button id="back"><span data-icon="left"></span>戻る</button>
+        <button id="next" class="primary"></button>
+      </div>
+    </section>
+  </div>
+  <section class="work" aria-labelledby="try">
+    <div class="work-head">
+      <h2 id="try">別の角でも試そう</h2>
+      <div class="row">
+        <button id="tour"></button>
+        <select id="speed" aria-label="再生速度">
+          <option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+        </select>
+      </div>
+    </div>
+    <div class="angles" role="group" aria-label="角度を選択"></div>
+  </section>
+  <section class="intro-game">
+    <div class="row"><div class="game-icon" data-icon="time"></div>
+      <div><h2>三角関数タイムアタック</h2><p>全10問。30秒以内に全問正解で S ランク！</p></div>
+    </div>
+    <a class="action primary game-link" href="trig-value-time-attack.html">10問に挑戦する<span data-icon="right"></span></a>
+  </section>
+</main>
+<footer><span>© 2026 shibasaki / Math Visual</span><span>更新日 <time datetime="2026-12-12">2026年12月12日</time></span></footer>
 <script>
-const $=id=>document.getElementById(id);
-const angles=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
-const labels=['始線','回転','辺の比','三角比'];
-let a=150,step=0,auto=false,tour=false,shown=0,timer,frame;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const $ = id => document.getElementById(id);
+const angles = [0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
+const steps = [...document.querySelectorAll('.steps button')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const params = new URLSearchParams(location.search);
+const requested = Number(params.get('angle'));
+const deepLink = params.has('angle') && angles.includes(requested);
+let a = deepLink ? requested : 150;
+let step = deepLink ? 3 : 2;
+let radMode = params.get('unit') === 'rad';
+let shown = a, comparing = false, preview = !deepLink;
+let auto = false, tour = false, frame = 0, timer = 0, rotating = false;
+const earned = new Set();
+
+const paths = {
+  right:'M4 12H20M14 6L20 12L14 18',
+  left:'M20 12H4M10 6L4 12L10 18',
+  time:'M9 2H15M12 2V5M18 7L20 5M12 9V14L15 15M20 13a8 8 0 1 1-16 0a8 8 0 1 1 16 0',
+  mirror:'M12 2V22M8 5L2 18H8ZM16 5L22 18H16Z',
+  start:'M3 16H21M5 12V20M18 13L21 16L18 19',
+  rotate:'M4 11A8 8 0 1 1 6 18M4 5V11H10',
+  triangle:'M3 19H21V5ZM16 19V14H21',
+  wave:'M2 12Q7 0 12 12T22 12',
+  drag:'M4 6H20M7 3L4 6L7 9M17 3L20 6L17 9M12 11V16M12 16L9 14Q7 13 7 15L10 21H18L20 16L15 13',
+  star:'M12 2L15 9L22 9.5L16.5 14.3L18 21L12 17.5L6 21L7.5 14.3L2 9.5L9 9Z',
+  play:'M6 4L20 12L6 20Z',
+  pause:'M8 5V19M16 5V19',
+  base:'M3 12H21M3 8V16M21 8V16',
+  height:'M12 3V21M8 3H16M8 21H16',
+  radius:'M4 20L20 4M3 17L7 21M17 3L21 7'
+};
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="'+paths[name]+'"/></svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 // All expressions come from the lesson's fixed angle and ratio vocabulary.
 function tokens(expression){
   return String(expression).match(/√[23]|[0-9]+|sin|cos|tan|[A-Za-z]|[^ ]/g).map(t=>{
@@ -112,78 +414,19 @@ const math=content=>'<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'+co
 const expr=text=>math(tokens(text));
 const wordFraction=(n,d)=>'<mfrac><mtext>'+n+'</mtext><mtext>'+d+'</mtext></mfrac>';
 const frac=(n,d)=>'<mfrac><mrow>'+tokens(n)+'</mrow><mrow>'+tokens(d)+'</mrow></mfrac>';
-let radMode=new URLSearchParams(location.search).get('unit')==='rad';
 function angleMarkup(deg){
   if(!radMode)return expr(deg+'°');
-  if(!Number.isInteger(deg))return expr((deg*Math.PI/180).toFixed(2))+' rad';
   const gcd=(a,b)=>b?gcd(b,a%b):a;
   const k=gcd(deg,180),n=deg/k,d=180/k;
   const top=deg===0?'0':(n===1?'':n)+'π';
   return d===1?expr(top):math(frac(top,String(d)));
 }
-function angleText(text){return text.replace(/(\d+)°/g,(_,n)=>angleMarkup(Number(n)))}
-
-const introText=$('intro').textContent;
-function updateUnits(){
-  $('degreeLink').setAttribute('aria-current',!radMode);
-  $('radianLink').setAttribute('aria-current',radMode);
-  $('intro').innerHTML=angleText(introText);
-  $('degUnit').setAttribute('aria-pressed',!radMode);
-  $('radUnit').setAttribute('aria-pressed',radMode);
-  document.querySelector('.cta').href='trig-value-time-attack.html?unit='+(radMode?'rad':'deg');
-  [...document.querySelector('.angles').children].forEach((button,i)=>button.innerHTML=angleMarkup(angles[i]));
-}
-function switchUnits(useRadians){
-  if(radMode===useRadians)return;
-  radMode=useRadians;
-  const url=new URL(location.href);
-  url.searchParams.set('unit',radMode?'rad':'deg');
-  history.replaceState(null,'',url);
-  updateUnits();
-  render(shown,rotationPaused);
-}
-for(const [id,radians] of [['degreeLink',false],['radianLink',true]]){
-  $(id).onclick=event=>{
-    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    switchUnits(radians);
-  };
-}
-$('degUnit').onclick=()=>switchUnits(false);
-$('radUnit').onclick=()=>switchUnits(true);
 function geometry(){
   const ref=Math.min(a%180,180-a%180);
   const [w,h,r]=({0:['1','0','1'],30:['√3','1','2'],45:['1','1','√2'],60:['1','√3','2'],90:['0','1','1']})[ref];
   const x=(a>90&&a<270&&w!=='0'?'−':'')+w;
   const y=(a>180&&a<360&&h!=='0'?'−':'')+h;
   return {ref,w,h,r,x,y};
-}
-// Match the five-degree scale around the time-attack dial.
-const dialTicks = Array.from({length: 72}, (_, i) => {
-  const major = i % 6 === 0;
-  return '<path transform="rotate('+i*5+')" d="M0 -117v-'+(major?6:2)+'" stroke="'+(major?'#9e92cb':'#59637f')+'"/>';
-}).join('');
-function diagram(deg){
-  shown=deg;
-  const rad=deg*Math.PI/180,c=Math.cos(rad),s=-Math.sin(rad),x=112*c,y=112*s;
-  const {x:horizontal,y:vertical,r}=geometry();
-  const line=(u,v,i,j,color,width=2)=>'<line x1="'+u+'" y1="'+v+'" x2="'+i+'" y2="'+j+'" stroke="'+color+'" stroke-width="'+width+'"/>';
-  const tag=(u,v,t)=>'<foreignObject x="'+(u-40)+'" y="'+(v-19)+'" width="80" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="diagram-label">'+expr(t)+'</div></foreignObject>';
-  let svg='<defs><marker id="angle-tip" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ffcd78"/></marker><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#30515a"/></pattern></defs><rect x="-145" y="-135" width="290" height="270" fill="url(#grid)"/>'+dialTicks+'<circle r="112" fill="none" stroke="#86a8ab" stroke-width="2"/>';
-  svg+=line(-148,0,150,0,'#819d9f')+line(0,-132,0,132,'#819d9f')+tag(159,5,'x')+tag(-9,-136,'y')+tag(-10,18,'O');
-  svg+=line(0,0,139,0,'#acc0bd',2);
-  if(deg>0){
-    const arcR=32, mid=rad/2;
-    svg+='<path d="M32 0 A32 32 0 0 0 '+arcR*Math.cos(mid)+' '+(-arcR*Math.sin(mid))+' A32 32 0 0 0 '+arcR*c+' '+arcR*s+'" marker-end="url(#angle-tip)" fill="none" stroke="#ffcd78" stroke-width="3"/>';
-  }
-  if(step>=2&&a%90){
-    svg+='<polygon points="0,0 '+x+',0 '+x+','+y+'" fill="#73e2c5" fill-opacity=".15"/>'+line(0,0,x,0,'#72dfc4',4)+line(x,0,x,y,'#72dfc4',4);
-    svg+=tag(x/2,s<0?21:-9,horizontal)+tag(x+Math.sign(c)*19,y/2+4,vertical)+tag(x/2-Math.sign(c)*16,y/2+Math.sign(s)*9,r);
-  }
-  svg+=line(0,0,x,y,'#ffd079',3)+'<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="#ffdc94" opacity=".5"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff4cc"/>';
-  if(step>=2&&a%90===0)svg+=tag(x*.88+(x===0?48:0),y*.94+(y>0?22:-13),'P ('+horizontal+', '+vertical+')');
-  $('board').innerHTML=svg;$('reading').innerHTML=radMode?angleMarkup(deg):Math.round(deg)+'°';
-  $('board').setAttribute('aria-label','右向きの始線から反時計回りに'+(radMode?(deg*Math.PI/180).toFixed(2)+'ラジアン':Math.round(deg)+'度'));
 }
 function quotient(n,d){
   if(d==='0')return '定義されない';
@@ -192,78 +435,470 @@ function quotient(n,d){
   const u=n.replace('−',''),v=d.replace('−','');
   return (sign?tokens(sign):'')+(u===v?tokens('1'):v==='1'?tokens(u):frac(u,v));
 }
-let rotationPaused=false;
-function render(from=0,paused=false){
-  rotationPaused=paused;
-  clearTimeout(timer);cancelAnimationFrame(frame);
-  const {ref,x,y,r}=geometry(),axis=a%90===0;
-  const titles=['右向きが 0°',a+'° まで反時計回りに回す',axis?'終点は軸の上':'基準角は '+ref+'°',axis?'終点の座標から値を読む':'横・縦・斜辺から値を出す'];
-  const explanations=['原点 O から右へ伸びる x 軸の正の部分が始線。ここに半径を重ねて出発しよう。',
-    a===360?'ちょうど一周。360° の終点は 0° と同じ右端です。':a===0?'回転はゼロ。半径は右を向いたままです。':'始線から '+a+'° 回したところで止めます。半径の先は、円のどこに来るでしょう？',
-    axis?'半径を1にすると、'+({0:'出発点は円の右端',90:'4分の1周した終点は真上',180:'半周した終点は左端',270:'4分の3周した終点は真下',360:'一周すると0°と同じ右端'})[a]+'。終点は P = ('+x+', '+y+')。軸の上にあるので、垂線を下ろしても直角三角形はできません。':'終点から x 軸に垂線を下ろそう。半径と x 軸が作る小さい角は '+ref+'°。辺の長さの比は '+(ref===45?'1：1：√2':'1：√3：2')+' です。図では横・縦の向きを符号で示します。左向き・下向きには − が付きます。',
-    axis?'単位円の終点を P = (x, y) とすると、cos は x 座標、sin は y 座標。tan は y/x で求めます。':'半径を同じ倍率で伸び縮みさせても、辺の比は変わりません。'];
-  $('title').innerHTML=angleText(titles[step]);$('body').innerHTML='<p>'+angleText(explanations[step].replace(/1：1：√2|1：√3：2|P = \([^)]*\)|y\/x|sin|cos|tan|[xy]/g,t=>t==='y/x'?math(frac('y','x')):expr(t.replaceAll('：',':'))))+'</p>';
-  if(step===3){
-    let rows='';
-    for(const [fn,top,bottom,n,d] of [['sin','高さ','斜辺',y,r],['cos','底辺','斜辺',x,r],['tan','高さ','底辺',y,x]]){
-      const result=quotient(n,d);
-      const label=axis?({sin:'y 座標',cos:'x 座標',tan:math(frac('y','x'))})[fn]:math(wordFraction(top,bottom));
-      const left='<td>'+expr(fn)+' '+angleMarkup(a)+'</td>';
-      let cells;
-      if(d==='0')cells='<td colspan="4">は定義されない</td>';
-      else if(axis&&fn!=='tan')cells='<td>'+expr('=')+'</td><td>'+expr(n)+'</td><td></td><td></td>';
-      else{
-        const substitution=frac(n,d);
-        cells='<td>'+expr('=')+'</td><td>'+math(substitution)+'</td>';
-        if(substitution!==result)cells+='<td>'+expr('=')+'</td><td>'+math(result)+'</td>';
-      }
-      rows+='<tr><th scope="row">'+label+'</th>'+left+cells+'</tr>';
-    }
-    $('body').insertAdjacentHTML('beforeend','<table class="equations"><tbody>'+rows+'</tbody></table>');
-    if(x==='0')$('body').innerHTML+='<p>横の成分が0なので、tan は分母が0となり、定義されません。</p>';
-  }
-  [...document.querySelector('.steps').children].forEach((b,i)=>b.setAttribute('aria-current',i===step?'step':'false'));
-  [...document.querySelector('.angles').children].forEach((b,i)=>b.setAttribute('aria-pressed',angles[i]===a));
-  document.querySelector('.steps').children[2].textContent=axis?'座標':'辺の比';
-  $('back').disabled=step===0;$('next').disabled=step===3;
-  playbackLabels();
-  if(step===1&&paused){diagram(from)}else if(step===1&&!reduced.matches&&from!==a){
-    const start=performance.now(),duration=tour?850:1500*Math.abs(a-from)/Math.max(a,1);
-    function rotate(now){
-      const t=Math.min(1,(now-start)/duration);
-      diagram(from+(a-from)*t*(2-t));
-      if(t<1)frame=requestAnimationFrame(rotate);
-      else schedule();
-    }
-    diagram(from);frame=requestAnimationFrame(rotate);
-  }else{diagram(step===0?0:a);schedule()}
-}
-function playbackLabels(){
-  $('play').textContent=auto?'Ⅱ 一時停止':tour?'▶ 通し再生を再開':step===3?'↺ もう一度再生':'▶ 自動再生';
-  $('tour').innerHTML=angleText(tour?'↺ 0°から通し再生し直す':'▶ 0°から360°まで通し再生');
-}
-function schedule(){
-  if(!auto)return;
-  timer=setTimeout(()=>{
-    if(tour&&step===3){
-      const previous=a;
-      a=angles[angles.indexOf(a)+1];step=1;render(previous);return;
-    }
-    step=tour?3:step+1;
-    if(step===3&&(!tour||a===360)){auto=false;tour=false}
-    render();
-  },step===1?350:tour?3000:2400);
-}
-function go(i){auto=false;tour=false;step=i;render()}
-labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>go(i);document.querySelector('.steps').append(b)});
-angles.forEach(angle=>{const b=document.createElement('button');b.innerHTML=angleMarkup(angle);b.onclick=()=>{a=angle;go(1)};document.querySelector('.angles').append(b)});
-$('play').onclick=()=>{
-  if(auto){rotationPaused=step===1&&shown!==a;auto=false;clearTimeout(timer);cancelAnimationFrame(frame);playbackLabels();return}
-  auto=true;
-  if(step===3&&!tour){step=0;render();return}
-  if(step===1&&shown!==a){render(shown);return}
-  playbackLabels();schedule();
+const board = $('board');
+const point = (degrees, radius = 127) => {
+  const t = degrees * Math.PI / 180;
+  return [radius * Math.cos(t), -radius * Math.sin(t)];
 };
-$('tour').onclick=()=>{tour=true;auto=true;a=0;step=3;render()};
-$('back').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);updateUnits();render();
-</script></html>
+function arc(degrees, radius) {
+  const half = point(degrees / 2, radius);
+  const end = point(degrees, radius);
+  return 'M'+radius+' 0 A'+radius+' '+radius+' 0 0 0 '+half+' A'+radius+' '+radius+' 0 0 0 '+end;
+}
+function tag(x, y, content, kind = '', width = 60, height = 30) {
+  return '<foreignObject x="'+(x-width/2)+'" y="'+(y-height/2)+'" width="'+width+'" height="'+height+'">'+
+    '<div xmlns="http://www.w3.org/1999/xhtml" class="diagram-label '+kind+'">'+content+'</div></foreignObject>';
+}
+function sector(deg) {
+  if (deg === 0 || deg === 360) return '正の x 軸';
+  if (deg === 90) return '正の y 軸';
+  if (deg === 180) return '負の x 軸';
+  if (deg === 270) return '負の y 軸';
+  return '第'+(Math.floor(deg / 90)+1)+'象限';
+}
+$('scale').innerHTML = Array.from({length:72}, (_,i) => {
+  const major = i % 3 === 0;
+  return '<path transform="rotate('+i*5+')" d="M0 -135v-'+(major?8:4)+'" stroke="'+(major?'#a9b9db':'#5a6d90')+'" stroke-width="'+(major?1.4:1)+'"/>';
+}).join('');
+function drawNodes() {
+  $('nodes').innerHTML = angles.slice(0,-1).map(angle => {
+    const [x,y] = point(angle);
+    const done = earned.has(angle) || (angle === 0 && earned.has(360));
+    return '<circle class="node '+(done?'earned':'')+'" cx="'+x+'" cy="'+y+'" r="3.3"/>';
+  }).join('');
+}
+function angleName(deg) {
+  if (!radMode) return deg+'度';
+  if (deg === 0) return '0 ラジアン';
+  const factor = [1,2,3,4,6].find(d => Number.isInteger(deg*d/180));
+  if (!factor) return (deg*Math.PI/180).toFixed(2)+' ラジアン';
+  const n = deg*factor/180;
+  return (factor === 1?'':factor+'分の')+(n === 1?'':n)+'π';
+}
+function draw(deg, withSides) {
+  shown = deg;
+  const [x,y] = point(deg);
+  const sx = Math.sign(x), sy = Math.sign(y);
+  const {x:horizontal,y:vertical,r} = geometry();
+  const triangle = withSides && a%90 !== 0;
+  let shapes = '', labels = '';
+  if (triangle && comparing) {
+    shapes += '<path class="ghost" d="M0 0H'+(-x)+'V'+y+'ZM'+x+' '+y+'H'+(-x)+'"/>'+
+      '<circle cx="'+(-x)+'" cy="'+y+'" r="4" stroke="#cddaff" stroke-width="2" fill="#2f3b59"/>';
+  }
+  if (triangle) {
+    shapes += '<path d="M0 0H'+x+'V'+y+'Z" fill="#6ce6da" fill-opacity=".12"/>'+
+      '<path d="M0 0L'+(sx*24)+' 0A24 24 0 0 '+(sx*sy>0?1:0)+' '+x*24/127+' '+y*24/127+'Z" fill="#70eedc" fill-opacity=".3" stroke="#70eedc" stroke-width="1"/>'+
+      '<path d="M'+(x-sx*8)+' 0v'+(sy*8)+'h'+(sx*8)+'" fill="none" stroke="#aed1dc"/>';
+  }
+  if (deg > .5) {
+    shapes += '<path d="'+arc(deg,38)+'" fill="none" stroke="var(--gold)" stroke-width="2.1"'+(deg>10?' marker-end="url(#tip)"':'')+'/>';
+  }
+  if (triangle) {
+    shapes += '<path class="base" d="M0 0H'+x+'" stroke="currentColor" stroke-width="3.5"/>'+
+      '<path class="height" d="M'+x+' 0V'+y+'" stroke="currentColor" stroke-width="3.5"/>';
+    const basePosition = Math.abs(x) < 70 ? x*.82 : x*.65;
+    labels += tag(basePosition, -sy*16, expr(horizontal), 'base')+
+      tag(x+sx*(vertical.startsWith('−')?23:17), y*.54, expr(vertical), 'height')+
+      tag(x*.63-sx*15, y*.63+sy*14, expr(r), 'radius');
+  } else if (withSides) {
+    const onY = a === 90 || a === 270;
+    labels += tag(onY?42:x*.72,onY?y*.76:-19,expr('P('+horizontal+','+vertical+')'),'',84);
+  }
+  shapes += '<path class="radius" d="M0 0L'+x+' '+y+'" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/>'+
+    '<circle r="3.4" fill="#fff5da"/>';
+  $('shapes').innerHTML = shapes;
+  $('labels').innerHTML = labels+'<text class="axis" x="'+(triangle?-sx*11:-11)+'" y="'+(triangle?-sy*12:13)+'">O</text>';
+  $('handle').setAttribute('transform','translate('+x+' '+y+')');
+  $('trail').setAttribute('d',deg > 0 ? arc(deg,130.5) : '');
+  $('reading').innerHTML = radMode && !angles.includes(deg) ? (deg*Math.PI/180).toFixed(2) : angleMarkup(Math.round(deg));
+  $('where').textContent = sector(deg);
+  board.setAttribute('aria-valuenow', Math.round(deg));
+  board.setAttribute('aria-valuetext', angleName(deg)+'、'+sector(deg)+(triangle?'。横 '+horizontal+'、縦 '+vertical+'、斜辺 '+r:''));
+}
+function updateHint() {
+  const mirror = step >= 2 && a%90 !== 0;
+  $('mirror').hidden = !mirror;
+  $('mirror').setAttribute('aria-pressed',comparing);
+  if (mirror && comparing) {
+    const other = (540-a)%360;
+    $('hint').innerHTML = '<span>'+angleMarkup(a)+' と '+angleMarkup(other)+' は同じ高さ。横の向きだけが逆です。</span>';
+  } else {
+    $('hint').innerHTML = icon('drag')+'<span>光る点をドラッグ<span class="wide">　·　← → キーでも角度を変更</span></span>';
+  }
+}
+$('mirror').onclick = () => {
+  pause();
+  comparing = !comparing;
+  updateHint();
+  draw(a,true);
+};
+function markSides(fn) {
+  const sides = {sin:['height','radius'],cos:['base','radius'],tan:['height','base']};
+  board.querySelectorAll('.height,.base,.radius').forEach(el => {
+    const used = fn && sides[fn].some(side => el.classList.contains(side));
+    el.classList.toggle('inactive',Boolean(fn && !used));
+    el.classList.toggle('marked',Boolean(used));
+  });
+}
+function setUnits(radians) {
+  radMode = radians;
+  const url = new URL(location.href);
+  url.searchParams.set('unit',radMode?'rad':'deg');
+  history.replaceState(null,'',url);
+  $('degreeLink').setAttribute('aria-current',!radMode);
+  $('radianLink').setAttribute('aria-current',radMode);
+  document.querySelectorAll('.game-link').forEach(link => link.href='trig-value-time-attack.html?unit='+(radMode?'rad':'deg'));
+  $('directions').innerHTML = [0,90,180,270].map(angle => {
+    const [x,y] = point(angle, angle%180===0?169:164);
+    return tag(x,y,angleMarkup(angle),'cardinal',50,36);
+  }).join('')+'<text class="axis" x="144" y="11">x</text><text class="axis" x="-11" y="-142">y</text>';
+  angleButtons.forEach((button,i) => {
+    button.innerHTML = angleMarkup(angles[i]);
+    button.setAttribute('aria-label',angleName(angles[i]));
+  });
+  lesson();
+  draw(shown, step>=2 && !rotating);
+}
+for (const [id,rad] of [['degreeLink',false],['radianLink',true]]) {
+  $(id).onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setUnits(rad);
+  };
+}
+function referenceFormula() {
+  if (a <= 90) return angleMarkup(a);
+  if (a <= 180) return angleMarkup(180)+expr('−')+angleMarkup(a);
+  if (a <= 270) return angleMarkup(a)+expr('−')+angleMarkup(180);
+  return angleMarkup(360)+expr('−')+angleMarkup(a);
+}
+function startLesson() {
+  $('title').innerHTML = '右向きの半径が '+angleMarkup(0);
+  $('body').innerHTML = '<p>原点 '+expr('O')+' から右に伸びる '+expr('x')+' 軸の正の部分が<strong>始線</strong>。ここから反時計回りに、角を測ります。</p>'+
+    '<div class="cardinals">'+[0,90,180,270].map((degree,i) =>
+      '<button data-angle="'+degree+'"><svg viewBox="-28 -28 56 56" aria-hidden="true"><circle r="23" stroke="#7788a5" fill="none"/><path d="M-24 0H24M0 -24V24" stroke="#7788a5"/><g transform="rotate('+(-degree)+')"><path d="M0 0H23" stroke="#ffce78" stroke-width="2.5"/><circle cx="23" r="3.4" fill="#ffce78"/></g></svg>'+angleMarkup(degree)+'<span>'+['右','上','左','下'][i]+'</span></button>'
+    ).join('')+'</div><p>一周は '+angleMarkup(360)+'。終点は出発点と同じ右端です。</p>';
+  $('body').querySelectorAll('button').forEach(b => b.onclick=()=>choose(Number(b.dataset.angle)));
+}
+function rotationLesson() {
+  const axis = a%90===0;
+  $('title').innerHTML = a===0?'始線に重なる':angleMarkup(a)+' まで反時計回りに';
+  const ref = geometry().ref;
+  const note = axis ? ['右向きからスタート。','4分の1周して、真上に到着。','半周して、左端に到着。','4分の3周して、真下に到着。','一周して、右端に戻りました。'][a/90] :
+    '半径と '+expr('x')+' 軸のなす小さい角を、<strong>基準角</strong>と呼びます。';
+  $('body').innerHTML = '<p>金色の弧の矢じりが、角を測る向きです。'+note+'</p>'+
+    '<div class="example">'+(axis?angleMarkup(a)+'　'+sector(a):'基準角　'+referenceFormula()+(a>90?expr('=')+angleMarkup(ref):''))+'</div>'+
+    '<p>'+(axis?'半径の先は軸の上です。半径を1にして、終点の座標を読んでみよう。':'終点から真下か真上に垂線を引くと、どんな直角三角形ができるかな？')+'</p>';
+}
+function measure(type,label,value) {
+  return '<div class="'+type+'"><span>'+icon(type)+label+'</span>'+expr(value)+'</div>';
+}
+function ratioLesson() {
+  const {ref,w,h,x,y,r} = geometry();
+  if (a%90===0) {
+    $('title').innerHTML = '軸の上では、座標を読む';
+    $('body').innerHTML = '<p>直角三角形ができないので、半径を1にします。'+angleMarkup(a)+' の終点は '+expr('P('+x+','+y+')')+' です。</p>'+
+      '<div class="measures">'+measure('base','x 座標',x)+measure('height','y 座標',y)+measure('radius','半径','1')+'</div>'+
+      '<p class="tip">'+expr('cos')+' は横、'+expr('sin')+' は縦。'+expr('tan')+' は '+math(frac('y','x'))+' です。</p>';
+  } else {
+    $('title').innerHTML = '基準角は '+angleMarkup(ref);
+    $('body').innerHTML = '<p>'+(a>90?referenceFormula()+expr('=')+angleMarkup(ref)+'。':'')+
+      '横・縦・斜辺の長さの比は '+expr(w+':'+h+':'+r)+' です。</p>'+
+      '<div class="measures">'+measure('base','横',x)+measure('height','縦',y)+measure('radius','斜辺',r)+'</div>'+
+      '<p class="tip">横と縦の − は向きを表します。左向きと下向きが負です。</p>';
+  }
+  quiz();
+}
+function equations() {
+  const {x,y,r} = geometry();
+  const axis = a%90===0;
+  $('title').textContent = axis?'座標から三角比を読む':'辺を選んで、分数にしよう';
+  let rows = '';
+  for (const [fn,top,bottom,n,d] of [['sin','高さ','斜辺',y,r],['cos','底辺','斜辺',x,r],['tan','高さ','底辺',y,x]]) {
+    const result = quotient(n,d);
+    const label = axis ? {sin:'y 座標',cos:'x 座標',tan:math(frac('y','x'))}[fn] : math(wordFraction(top,bottom));
+    const left = '<td>'+expr(fn)+' '+angleMarkup(a)+'</td>';
+    const equals = '<td>'+expr('=')+'</td>';
+    let cells;
+    if (d === '0') cells = '<td colspan="4">は定義されない</td>';
+    else {
+      const simplified = (axis && fn!=='tan') || frac(n,d)===result ||
+        (n.startsWith('−') && tokens('−')+frac(n.slice(1),d)===result);
+      const process = simplified?'':'<td>'+math(frac(n,d))+'</td>'+equals;
+      cells = equals+process+'<td class="value">'+math(result)+'</td>'+(simplified?'<td></td><td></td>':'');
+    }
+    rows += '<tr'+(axis?'':' tabindex="0" data-fn="'+fn+'"')+'><th scope="row">'+label+'</th>'+left+cells+'</tr>';
+  }
+  const text = axis ? '半径1の円の終点は '+expr('P('+x+','+y+')')+'。'+(x==='0'?'横が0なので、'+expr('tan')+' は分母が0になります。':'横が '+expr(x)+'、縦が '+expr(y)+' です。') :
+    '横と縦は、向きの符号も含めて代入します。';
+  $('body').innerHTML = '<p>'+text+'</p><table class="equations" aria-label="三角比の求め方"><tbody>'+rows+'</tbody></table>'+
+    (axis?'':'<p class="tip">式に触れると、使う2辺が図で光ります。</p>');
+  $('body').querySelectorAll('tr[data-fn]').forEach(row => {
+    row.onpointerenter = row.onfocus = () => markSides(row.dataset.fn);
+    row.onpointerleave = row.onblur = () => markSides(null);
+    row.onclick = () => { row.focus({preventScroll:true}); markSides(row.dataset.fn); };
+  });
+}
+// Each point keeps the same question when switching units or revisiting the angle.
+const quizFunctions = ['sin','cos','tan','sin','tan','tan','sin','cos','cos','sin','tan','cos','cos','tan','sin','cos','tan'];
+function celebrate(button) {
+  if (reduced.matches || !button.animate) return;
+  const box = button.getBoundingClientRect();
+  const parent = $('quiz').getBoundingClientRect();
+  for (let i=0;i<16;i++) {
+    const spark = document.createElement('i');
+    spark.className = 'burst';
+    spark.style.background = ['var(--aqua)','var(--gold)','var(--lime)','var(--violet)'][i%4];
+    spark.style.left = box.left-parent.left+box.width/2+'px';
+    spark.style.top = box.top-parent.top+box.height/2+'px';
+    $('quiz').append(spark);
+    const [dx,dy] = point(i*22.5,42+Math.random()*36);
+    const motion = spark.animate([{opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate(140deg)',opacity:0}],{duration:600,easing:'ease-out'});
+    motion.onfinish = () => spark.remove();
+  }
+}
+function quiz() {
+  const fn = quizFunctions[angles.indexOf(a)];
+  const {x,y} = geometry();
+  const horizontal = x==='0'?'横が0':x.startsWith('−')?'横が左向き':'横が右向き';
+  const vertical = y==='0'?'縦が0':y.startsWith('−')?'縦が下向き':'縦が上向き';
+  const negative = fn==='sin'?y.startsWith('−'):fn==='cos'?x.startsWith('−'):x.startsWith('−')!==y.startsWith('−');
+  const undefinedTan = fn==='tan' && x==='0';
+  const zero = fn==='cos'?x==='0':y==='0';
+  const answer = undefinedTan?'定義なし':zero?'0':negative?'負':'正';
+  const explanation = fn==='sin'?vertical:fn==='cos'?horizontal:undefinedTan?'分母の横が0':zero?'分子の縦が0':negative?'横と縦の符号が逆':'横と縦が同符号';
+  const choices = ['正','負','0'];
+  if (fn==='tan') choices.push('定義なし');
+  $('prompt').innerHTML = expr(fn)+' '+angleMarkup(a)+' はどうなる？';
+  $('answers').replaceChildren();
+  const buttons = choices.map(label => {
+    const b = document.createElement('button');
+    b.textContent = ({'正':'＋ 正','負':'− 負'})[label] || label;
+    b.onclick = () => {
+      pause();
+      preview = false;
+      if (label===answer) {
+        earned.add(a);
+        drawNodes();
+        highlightAngle();
+        solved();
+        celebrate(b);
+      } else {
+        b.dataset.mark = 'miss';
+        $('feedback').dataset.result = 'miss';
+        $('feedback').innerHTML = 'ヒント　'+(fn==='cos'?'横の向きと、横が0になる位置を確認しよう。':fn==='sin'?'縦の向きと、縦が0になる位置を確認しよう。':'縦が分子、横が分母です。分母が0になるかも確認しよう。');
+      }
+    };
+    $('answers').append(b);
+    return b;
+  });
+  function count() {
+    $('quiz').classList.toggle('finished',earned.size===angles.length);
+    $('quizCount').innerHTML = icon('star')+earned.size+' / '+angles.length;
+    $('quizCount').setAttribute('aria-label','符号クイズ '+angles.length+'問中'+earned.size+'問クリア');
+  }
+  function solved() {
+    count();
+    buttons.forEach((b,i) => {
+      b.disabled = true;
+      b.dataset.mark = choices[i]===answer?'hit':'';
+    });
+    $('feedback').dataset.result = 'hit';
+    $('feedback').textContent = (earned.size===angles.length?'全17問クリア！':'正解！')+explanation+'なので、'+(undefinedTan?'定義されません。':answer+'です。');
+    if (earned.size < angles.length) {
+      const next = document.createElement('button');
+      next.textContent = '次の予想へ →';
+      next.className = 'another';
+      next.onclick = () => {
+        const start = angles.indexOf(a)+1;
+        const target = [...angles.slice(start),...angles.slice(0,start)].find(deg=>!earned.has(deg));
+        choose(target);
+      };
+      $('feedback').append(next);
+    } else {
+      const game = document.createElement('a');
+      game.className = 'another';
+      game.href = document.querySelector('.game-link').href;
+      game.textContent = '10問に挑戦 →';
+      $('feedback').append(game);
+    }
+  }
+  if (earned.has(a)) solved();
+  else {
+    count();
+    $('feedback').dataset.result = '';
+    $('feedback').textContent = '符号を予想して、17個の星を集めよう。';
+  }
+}
+function highlightAngle() {
+  angleButtons.forEach((button,i) => {
+    button.setAttribute('aria-pressed',angles[i]===a);
+    button.classList.toggle('cleared',earned.has(angles[i]));
+  });
+}
+function lesson() {
+  steps.forEach((button,i) => button.setAttribute('aria-current',i===step?'step':'false'));
+  $('kind').textContent = a%90===0?'座標':'辺の比';
+  $('quiz').hidden = step!==2;
+  [startLesson,rotationLesson,ratioLesson,equations][step]();
+  $('back').disabled = step===0;
+  $('next').innerHTML = ['回してみる','次へ','三角比へ','次の角へ'][step]+icon('right');
+  highlightAngle();
+  updateHint();
+  playbackLabels();
+}
+function playbackLabels() {
+  const playText = auto?'一時停止':tour?'通し再生を再開':preview?'最初から再生':step===3?'もう一度再生':'自動再生';
+  $('play').innerHTML = icon(auto?'pause':'play')+playText;
+  $('tour').innerHTML = icon(tour?'rotate':'play')+angleMarkup(0)+'から'+angleMarkup(360)+(tour?'を再生し直す':'まで通し再生');
+}
+function cancelMotion() {
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  rotating = false;
+}
+function pause() {
+  auto = false;
+  cancelMotion();
+  playbackLabels();
+}
+function schedule() {
+  if (!auto) return;
+  if (step===3 && (!tour || a===360)) {
+    auto = tour = false;
+    playbackLabels();
+    return;
+  }
+  timer = setTimeout(() => {
+    if (tour && step===3) {
+      a = angles[angles.indexOf(a)+1];
+      step = 1;
+      present(shown);
+    } else {
+      step = tour?3:step+1;
+      present();
+    }
+  }, (step===1?380:step===3?3000:step===2?4500:2400)/Number($('speed').value));
+}
+function present(from=0) {
+  cancelMotion();
+  lesson();
+  if (step!==1 || from===a || reduced.matches) {
+    draw(step===0?0:a,step>=2);
+    schedule();
+    return;
+  }
+  rotating = true;
+  const start = performance.now();
+  const duration = (tour?840:Math.min(1700,440+Math.abs(a-from)*5))/Number($('speed').value);
+  function rotate(now) {
+    const t = Math.min(1,Math.max(0,(now-start)/duration));
+    draw(t===1?a:from+(a-from)*t*(2-t),false);
+    if (t<1) frame = requestAnimationFrame(rotate);
+    else { rotating = false; schedule(); }
+  }
+  draw(from,false);
+  frame = requestAnimationFrame(rotate);
+}
+function go(i) {
+  auto = tour = preview = false;
+  step = i;
+  if (step<2) comparing=false;
+  present();
+  if (!reduced.matches && $('lesson').animate) {
+    $('lesson').animate([{opacity:.6,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200});
+  }
+}
+function choose(angle) {
+  a = angle;
+  if (a%90===0) comparing=false;
+  go(step===3?3:2);
+}
+function shiftAngle(delta) {
+  const i = angles.indexOf(a);
+  choose(angles[(i+delta+angles.length)%angles.length]);
+}
+steps.forEach((button,i) => button.onclick=()=>go(i));
+const angleButtons = angles.map(angle => {
+  const button = document.createElement('button');
+  button.onclick = () => choose(angle);
+  document.querySelector('.angles').append(button);
+  return button;
+});
+$('back').onclick = () => go(step-1);
+$('next').onclick = () => {
+  if (step===3) { step=2; shiftAngle(1); }
+  else go(step+1);
+};
+$('play').onclick = () => {
+  if (auto) { pause(); return; }
+  auto = true;
+  if (preview || (step===3 && !tour)) {
+    preview = comparing = false;
+    step = 0;
+    present();
+  } else if (step===1 && shown!==a) {
+    present(shown);
+  } else {
+    playbackLabels();
+    schedule();
+  }
+};
+$('tour').onclick = () => {
+  comparing = preview = false;
+  auto = tour = true;
+  a = 0;
+  step = 3;
+  present();
+  document.querySelector('.studio').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+};
+$('speed').onchange = () => {
+  if (!auto && !rotating) return;
+  if (rotating) present(shown);
+  else { clearTimeout(timer); schedule(); }
+};
+board.onkeydown = event => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  switch (event.key) {
+    case 'ArrowUp': case 'ArrowRight': shiftAngle(1); break;
+    case 'ArrowDown': case 'ArrowLeft': shiftAngle(-1); break;
+    case 'Home': choose(0); break;
+    case 'End': choose(360); break;
+    default: return;
+  }
+  event.preventDefault();
+};
+// Use SVG coordinates so resizing and the letterbox around the dial never shift the hit area.
+let pointerId = null;
+function angleAt(event) {
+  const p = new DOMPoint(event.clientX,event.clientY).matrixTransform(board.getScreenCTM().inverse());
+  if (Math.hypot(p.x,p.y)<24) return null;
+  const angle = (Math.atan2(-p.y,p.x)*180/Math.PI+360)%360;
+  if (angle < 1 && shown>300) return 360;
+  return angles.reduce((nearest,value)=>Math.abs(value-angle)<Math.abs(nearest-angle)?value:nearest);
+}
+function movePoint(event) {
+  if (pointerId!==event.pointerId) return;
+  const target = angleAt(event);
+  if (target!==null && (target!==a || step<2 || auto)) choose(target);
+}
+board.onpointerdown = event => {
+  if (event.button!==0 || pointerId!==null || angleAt(event)===null) return;
+  pointerId = event.pointerId;
+  board.setPointerCapture(pointerId);
+  movePoint(event);
+};
+board.onpointermove = movePoint;
+board.onpointerup = event => {
+  movePoint(event);
+  if (event.pointerId===pointerId) pointerId = null;
+};
+board.onlostpointercapture = board.onpointercancel = event => {
+  if (event.pointerId===pointerId) pointerId = null;
+};
+drawNodes();
+setUnits(radMode);
+</script>
+</body>
+</html>
