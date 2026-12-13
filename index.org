@@ -3,6 +3,9 @@
 :TITLE: 数学ビジュアル教材
 :DESCRIPTION: 分野ごとに教材ページへ移動できます。
 :END:
+
+数学ミニ授業　[[file:math-ii/ocean/index.html][三角関数と海の波]]（数II・三角関数、約10分・全12枚）
+
 * 数I
 :PROPERTIES:
 :TEXTBOOK: 深進数学I

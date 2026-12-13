@@ -269,6 +269,87 @@ a:hover {
 .gallery-preview p + p { margin-top: 7px; }
 .gallery-preview .preview-meta { color: var(--muted); font-size: .9rem; }
 /* math-visual-gallery-css:end */
+/* 数学ミニ授業・教科書への移動 */
+.page { padding-top: 26px }
+.hero { padding: 5px 22px 0 }
+.eyebrow { font-size: 13px; letter-spacing: .14em; margin-bottom: 7px }
+.hero h1 { font-size: clamp(1.86rem,4.4vw,2.82rem); letter-spacing: .015em }
+.find, .find nav, .mini-info, .mini-act, .mini small { display: flex; align-items: center }
+.find { margin: 16px 0 18px; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap }
+.find nav { gap: 6px; flex-wrap: wrap }
+.find nav[hidden] { display: none }
+.find nav span { font-size: .93rem; font-weight: 600; color: var(--muted); margin-right: 8px; padding-right: 16px; border-right: 1px solid var(--line); line-height: 1.2 }
+.find nav a { display: inline-grid; place-items: center; min-width: 46px; padding: 0 8px; min-height: 44px; font-weight: 700 }
+.find nav a:hover { background: #dcebed; text-decoration: none; border-radius: 10px }
+.find .gallery-controls { margin-top: 0; font-size: .92rem; color: var(--muted) }
+.find .gallery-toggle { min-height: 44px; padding: 0 }
+.subject-section { scroll-margin-top: 12px }
+.mini { background: #0a3541; color: #fff; position: relative; overflow: hidden; display: flex; isolation: isolate; align-items: center; border-radius: 24px; box-shadow: 0 9px 22px #25424114 }
+.mini:hover { text-decoration: none }
+.mini:focus-visible, .find a:focus-visible { outline: 3px solid #00738e; outline-offset: 4px }
+.mini-info { font-weight: 700; font-size: .88rem; letter-spacing: .05em; gap: .55rem }
+.mini-info .topic { font-weight: 500; letter-spacing: .015em; padding-left: .9rem; margin-left: .28rem; border-left: 1px solid #7dadad; line-height: 1.2 }
+.mini h2 { font-size: clamp(1.85rem,3.6vw,2.6rem); line-height: 1.3; letter-spacing: .035em; margin: 10px 0 6px }
+.mini-act { gap: 20px; margin-top: 19px; flex-wrap: wrap }
+.mini-act b { display: inline-flex; align-items: center; gap: 18px; font-size: .99rem; border-radius: 10px; padding: 8px 18px; min-height: 44px; background: #f6fbf8; color: #0b4951 }
+.mini-act svg { transition: transform .18s ease }
+.mini:hover .mini-act svg { transform: translateX(4px) }
+.mini small { gap: .4rem; font-size: .89rem; letter-spacing: .02em; white-space: nowrap; font-weight: 500 }
+.mini img { position: absolute; z-index: -3; right: 0; width: 65%; height: 100%; object-fit: cover; object-position: 55% 49% }
+.mini::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(92deg,#0b3541 14%,#0b3541 35%,rgba(11,53,65,.91) 42%,rgba(11,53,65,.5) 54%,transparent 72%) }
+.mini .traces { position: absolute; z-index: -1; left: 32%; width: 37%; height: 48%; bottom: 0; pointer-events: none }
+.mini .copy { padding: 27px 36px 29px }
+.mini .mini-info { color: #a3efe3 }
+.mini .mini-info .topic, .mini small { color: #e8f4f1 }
+.mini p { max-width: 27em; font-size: 1rem; color: #edf6f6; line-height: 1.65; margin: 0; text-wrap: pretty }
+@media (max-width: 900px) {
+  .mini img { width: 63% }
+  .mini p { max-width: 22em }
+  .mini .copy { padding: 24px }
+  .mini::before { background: linear-gradient(95deg,#0b3541 37%,#0b3541ed 47%,#0b354172 61%,transparent 80%) }
+}
+@media (max-width: 730px) {
+  .hero { padding: 6px 10px 0 }
+  .find { margin: 10px 0 12px; gap: 0 }
+  .find nav { gap: 0 }
+  .find nav span { font-size: .85rem; padding-right: 9px; margin-right: 4px }
+  .find nav a { font-size: .95rem; padding: 0 5px; min-width: 42px }
+  .find .gallery-controls { font-size: .84rem }
+  .mini .copy { padding: 24px 19px }
+  .mini p { max-width: 20em; font-size: .94rem }
+  .mini .mini-act { gap: 12px }
+}
+@media (max-width: 580px) {
+  .page { padding-top: 15px }
+  .eyebrow { font-size: .72rem }
+  .find nav { justify-content: space-between; width: 100% }
+  .find nav a { font-size: .9rem }
+  .find .gallery-toggle { min-height: 35px }
+  .mini { border-radius: 20px; align-items: flex-end; padding-top: clamp(106px,34vw,165px) }
+  .mini img { inset: 0; width: 100%; height: 64%; object-position: center 48% }
+  .mini::before { background: linear-gradient(180deg,transparent 19%,#0b354143 29%,#0b3541e8 44%,#0b3541 55%) }
+  .mini .traces { display: none }
+  .mini .copy { padding: 18px 20px 22px }
+  .mini .mini-info { font-size: .82rem }
+  .mini h2 { margin-top: 7px; font-size: clamp(1.45rem,7vw,1.9rem) }
+  .mini p { max-width: 100%; font-size: .92rem }
+  .mini .mini-act { margin-top: 15px; gap: 12px }
+  .mini .mini-act b { font-size: .89rem; gap: 9px; padding: 7px 12px }
+  .mini small { font-size: .8rem }
+  .subject-section { margin-top: 18px }
+}
+@media (max-width: 390px) {
+  .hero { padding-inline: 4px }
+  .find nav a { min-width: 36px; padding: 0 3px }
+  .find nav span { font-size: .76rem; padding-right: 5px; margin-right: 0 }
+  .mini .mini-act { gap: 8px }
+  .mini .copy { padding-inline: 15px }
+  .mini small { font-size: .73rem }
+  .mini .mini-act b { font-size: .86rem; padding-inline: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini svg { transition: none }
+}
   </style>
 </head>
 <body>
@@ -276,13 +357,53 @@ a:hover {
     <header class="hero">
       <p class="eyebrow">Math Visual</p>
       <h1>数学ビジュアル教材</h1>
-      <p class="lead">分野ごとに教材ページへ移動できます。</p>
+      <div class="find">
+        <nav aria-label="教科書から探す" hidden><span>教科書から探す</span></nav>
 <!-- math-visual-gallery-control:start -->
       <div class="gallery-controls" hidden>
         <label class="gallery-toggle"><input id="gallery-details-toggle" type="checkbox" autocomplete="off">詳しい情報を表示</label>
       </div>
 <!-- math-visual-gallery-control:end -->
+      </div>
     </header>
+    <a class="mini" href="./math-ii/ocean/" aria-labelledby="ocean-title ocean-open" aria-describedby="ocean-topic ocean-duration">
+      <img src="./images/ocean-wave.jpg" width="704" height="396" alt="">
+      <svg class="traces" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wave-ink">
+            <stop stop-color="#a9ece3" stop-opacity="0"/>
+            <stop offset=".46" stop-color="#b1f8f3" stop-opacity=".42"/>
+            <stop offset="1" stop-color="#cdfef8" stop-opacity="0"/>
+          </linearGradient>
+          <path id="wave-line" d="M-22 86 C10 125 40 44 72 63 S135 95 167 77 S230 31 262 55 S325 89 357 64 S420 22 452 46"/>
+        </defs>
+        <g fill="none" stroke="url(#wave-ink)" stroke-width="1.2">
+          <use href="#wave-line"/>
+          <use href="#wave-line" x="6" y="4"/>
+          <use href="#wave-line" x="12" y="8"/>
+          <use href="#wave-line" x="18" y="12"/>
+          <use href="#wave-line" x="24" y="16"/>
+          <use href="#wave-line" x="30" y="20"/>
+        </g>
+      </svg>
+      <div class="copy">
+        <div class="mini-info" id="ocean-topic">
+          <svg width="25" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 9Q7 -6 13 9T25 9"/></svg>
+          数学ミニ授業<span class="topic">数II・三角関数</span>
+        </div>
+        <h2 id="ocean-title">三角関数と海の波</h2>
+        <p>波の高さや周期を変えながら、<br>正弦波を64本重ねて海を作ります。</p>
+        <div class="mini-act">
+          <b id="ocean-open">教材を開く
+            <svg width="22" height="19" viewBox="0 0 22 19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5H20M13 2.5L20 9.5 13 16.5"/></svg>
+          </b>
+          <small id="ocean-duration">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4V8L11 9.5"/></svg>
+            約10分・全12枚
+          </small>
+        </div>
+      </div>
+    </a>
     <section class="subject-section">
       <div class="section-header">
         <h2>数I</h2>
@@ -702,5 +823,19 @@ a:hover {
 })();
 </script>
 <!-- math-visual-gallery-script:end -->
+<script>
+(() => {
+  const nav = document.querySelector('.find nav');
+  for (const section of document.querySelectorAll('.subject-section')) {
+    const title = section.querySelector('h2').textContent.trim();
+    section.id = 'math-' + title.replace(/^数/, '').toLowerCase();
+    const link = document.createElement('a');
+    link.href = '#' + section.id;
+    link.textContent = title;
+    nav.append(link);
+  }
+  nav.hidden = !nav.querySelector('a');
+})();
+</script>
 </body>
 </html>
