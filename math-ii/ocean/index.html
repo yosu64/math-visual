@@ -474,11 +474,6 @@ nav button{padding:.55em 1em;font-size:.97em}
 #hdPresets button:not([aria-pressed=true]):hover{color:#fff;background:#ffffff17}
 #hdPresets button[aria-pressed=true]:hover{color:#11213b;background:#ffefc9}
 #hdPresets button[data-hdsea=storm][aria-pressed=true]:hover{background:#c4e1ff}
-#labHD{display:none;position:absolute;left:var(--pad);bottom:5%;font-size:.98em;padding:.68em .97em;border:1px solid #ffe0a785;letter-spacing:.03em;box-shadow:0 2px 15px #0216365c;background:#0a1737dc;color:#ffedae;backdrop-filter:blur(12px)}
-#sea.tune #labHD{display:block}
-#labHD b{font:900 .92em/1.18 Arial,sans-serif;letter-spacing:-.04em;border-radius:.25em;background:#ffe5a5;color:#191624;padding:.11em .33em;margin-right:.13em}
-#labHD:hover{background:#3c3743}
-@media(max-width:700px){#labHD{font-size:12px;bottom:3%}}
 #filmLabel :is(#hdSpray,#hdLiquid){pointer-events:auto;font-size:.82em;font-weight:700;line-height:1;letter-spacing:.025em;padding:.72em .83em;min-height:44px;min-width:7.1em;white-space:nowrap;color:#fff}
 #filmLabel :is(#hdSpray,#hdLiquid)[aria-pressed=true]{color:#c2f8ff;background:#033247df;border-color:#83dbe89c}
 #filmLabel :is(#hdSpray,#hdLiquid):before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;margin-right:.44em;vertical-align:.11em}
@@ -562,7 +557,6 @@ body.seaOnly #route{display:none}body.seaOnly #theatre{top:0;height:100dvh}
 .wide #transport{position:absolute;top:.4em;right:.8em;width:auto;padding:0}
 .wide #wideScreen{background:#05162999;font-size:.85em}
 .wide :is(#footnote,#scenes,#uhd,#clipMute){display:none}
-#sea #labHD{font-size:.84em}
 #route #forward:focus-visible,#route #before:focus-visible{outline:3px solid var(--cream)}
 #parts .partsHead h1{font-size:1.55em}
 @media(max-width:1140px){
@@ -751,7 +745,6 @@ body.seaOnly #route{display:none}body.seaOnly #theatre{top:0;height:100dvh}
 </dialog>
 <main id="sea" hidden class="tune"><section id="oceanView" aria-label="海のシミュレーション">
 <div id="landscape"><canvas id="sky"></canvas><canvas id="water"></canvas><canvas id="detail" aria-label="夕暮れの海。タップしたところから波紋が広がり、水面に浮かぶブイが揺れます。"></canvas></div>
-<button id="labHD" title="今の高さ・周期・向きを高画質の64本に反映"><b>HQ</b> 64本で見る</button>
 <canvas id="compass" width="380" height="380" aria-label="真上から見た主波の進行方向。円をなぞって向きを変更"></canvas>
 <div id="traceBox" hidden><div><span id="traceLabel">ブイの位置での主波</span><span id="traceRead"></span></div><canvas id="trace" width="700" height="208" aria-label="ブイの位置での主波の高さの時間変化"></canvas></div>
 <div class="seainfo" id="liveTools"><div id="presets" class="group" role="group" aria-label="海を選ぶ"><button data-preset="calm">穏やか</button><button data-preset="standard">ふつう</button><button data-preset="storm">大荒れ</button><button data-preset="fast">超速</button></div>
@@ -2324,13 +2317,6 @@ function labSea(){
  const key=preset?.[0],spread=key?hdTable[key][4]:null;
  return {gain:Math.round(lab.A/.3*100)/100,period:lab.T,bearing:lab.deg,spread,liquid:true,spray:true,cloud:key==='storm'}
 }
-$('labHD').onclick=()=>{
- const paused=sea.paused;
- show.fromLab={paused:openSea.paused,slow:openSea.slow};
- Object.assign(helm,labSea(),{expanded:true});
- go('nature');openSea.paused=paused;openSea.slow=false;
- openFilm()
-};
 $('useLab').onclick=()=>{
  setKnobs(labSea());
  helm.expanded=true;helmLayout();$('filmNotes').close();requestFilmDraw()
@@ -2420,10 +2406,6 @@ async function openFilm(startLow=false){
 function closeFilm(){
  if(!cine.open)return;
  cine.close();buildField();
- if(show.fromLab){
-  const saved=show.fromLab;show.fromLab=null;
-  Object.assign(openSea,saved);go('lab');$('labHD').focus({preventScroll:true});return
- }
  shoreUI();drawShore();last=performance.now();
  $('hdOpen').focus({preventScroll:true})
 }
@@ -2828,7 +2810,7 @@ const lessonSteps=[
 ];
 const padNumber=n=>String(n).padStart(2,'0');
 const lastStep=lessonSteps.length-1;
-let step=-1,last=0,graphLab=null,fromLab=false;
+let step=-1,last=0,graphLab=null;
 const routeButtons=lessonSteps.map((entry,i)=>{
  const b=document.createElement('button');
  b.dataset.step=i+1;b.innerHTML='<span>'+padNumber(i+1)+'</span><div><b>'+entry[1]+'</b><small>'+entry[2]+'</small></div>';
@@ -2900,10 +2882,9 @@ function visit(n,opts={}){
   if(startStage===0)$('subject').textContent='８本の波の合成';
   startShore();syncStage()
  }else if(view==='hd'){
-  fromLab=!!opts.fromLab;
   if(old!=='nature')Object.assign(openSea,{spread:1,seed:41,slow:false,t:3.4,paused:false});
   openSea.stage=4;
-  Object.assign(helm,fromLab?labSea():{gain:1,period:4,bearing:null,spread:null,cloud:false,spray:true,liquid:true},{expanded:false});
+  Object.assign(helm,{gain:1,period:4,bearing:null,spread:null,cloud:false,spray:true,liquid:true,expanded:false});
   openFilm()
  }else if(view==='section'){
   mountSection()
@@ -2924,13 +2905,11 @@ function go(view){
  if(n>=0)visit(n,{custom:view==='parts'&&screenMode==='lab'})
 }
 $('openLab').onclick=()=>visit(3);
-$('labHD').onclick=()=>visit(8,{fromLab:true});
 $('hdOpen').onclick=()=>visit(8);
-$('filmExit').onclick=()=>visit(fromLab?0:7);
+$('filmExit').onclick=()=>visit(7);
 
 function backStep(){
  if(screenMode==='watch')go('parts');
- else if(screenMode==='hd'&&fromLab)visit(0);
  else if(screenMode==='nature'&&openSea.stage===0)visit(3);
  else visit(step-1)
 }
