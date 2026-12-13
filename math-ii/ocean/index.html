@@ -621,6 +621,118 @@ body.seaOnly #route{display:none}body.seaOnly #theatre{top:0;height:100dvh}
 #curtain{pointer-events:auto}#curtain small{white-space:nowrap;display:inline-block}
 #finish.wide #wideScreen{opacity:.18;transition:opacity .2s}
 #finish.wide #wideScreen:is(:focus-visible,:hover){opacity:1}
+/* 12. Same camera and simulation time for both sides of the wipe. */
+#hybrid{min-height:0;background:#051424;overflow:auto;font-size:clamp(15px,1.22vw,28px)}
+.hy-shell{display:flex;flex-direction:column;align-items:center;height:100%;min-height:0}
+#hyStage{flex:1;min-height:0;width:100%;display:grid;place-items:center;container-type:size;background:#030d18}
+#hyView{position:relative;width:min(100cqw,177.77778cqh);aspect-ratio:16/9;overflow:hidden;background:linear-gradient(175deg,#204564,#045163 50%,#032735);isolation:isolate}
+#hyCanvas,#hyFilm,#hyWipe,#hyMap{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+#hyPair{position:absolute;top:0;left:0;width:1px;height:1px;opacity:.001;pointer-events:none}
+#hyMap,#hyWipe{font-size:clamp(14px,2.1cqh,32px);font-weight:700;user-select:none;-webkit-user-select:none;letter-spacing:.02em}
+#hyMap{pointer-events:none;font-size:clamp(16px,2.86cqh,38px)}
+#hyMap span,#hyLeft,#hyRight{position:absolute;border-radius:.5em;background:#051c2cee;box-shadow:0 2px 15px #06162b32;color:var(--mint);padding:.42em .85em}
+#hyMap .hy-far{right:9%;top:9%}
+#hyMap .hy-near{left:13%;bottom:11%;color:var(--cream)}
+#hyMap span:before,#hyMap span:after{content:"";display:block;position:absolute;left:50%;top:100%;height:15cqh;border-left:2px solid currentColor;filter:drop-shadow(0 1px 2px #071f32)}
+#hyMap .hy-near:before,#hyMap .hy-near:after{top:auto;bottom:100%;height:19cqh}
+#hyMap span:after,#hyMap .hy-near:after{width:.62em;height:.62em;transform:translateX(-40%);background:currentColor;border:none;border-radius:100%;box-shadow:0 0 0 4px #08253460;top:calc(100% + 15cqh - .22em)}
+#hyMap .hy-near:after{top:auto;bottom:calc(100% + 19cqh - .22em)}
+#hyWipe{touch-action:none;cursor:ew-resize}
+#hyWipe:focus-visible{outline:3px solid var(--cream);outline-offset:-4px}
+#hyLeft{top:3%;left:2%}#hyRight{top:3%;right:2%;color:var(--cream)}
+#hyBar{height:100%;left:50%;top:0;position:absolute;pointer-events:none;width:2px;background:white;box-shadow:0 0 7px #00152b88}
+#hyBar span{display:grid;place-items:center;position:absolute;top:75%;left:1px;transform:translate(-50%,-50%);font-size:1.24em;width:2.44em;height:2.44em;border:2px solid white;border-radius:50%;background:#091e30cc;color:#fff;white-space:nowrap}
+#hyNotice{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);background:#03182cee;color:white;font-size:.96em;padding:.55em .94em;max-width:94%;width:max-content;text-align:center;border-radius:.6em;pointer-events:none}
+.hy-tools{padding:.82em 1em .71em;width:100%;background:#091e32}
+.hy-extra{display:none}
+.hy-row,.hy-group{display:flex;align-items:center;justify-content:center;gap:.55em;flex-wrap:wrap}
+.hy-group{gap:.28em}
+.hy-row,.hy-tools>p{width:min(100%,69em);margin:auto}
+.hy-row button,.hy-row select{border:1px solid #96bdd241;background:#17364f;border-radius:.55em;padding:.55em .98em;font-weight:650;min-height:44px}
+.hy-row select{font:inherit;color:inherit;cursor:pointer;background:#112f47;appearance:none;padding-right:2em}
+.hy-quality{position:relative;display:inline-grid}
+.hy-quality:after{content:"";position:absolute;top:42%;right:.85em;width:.4em;height:.4em;border-right:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(45deg);pointer-events:none}
+.hy-row select:focus-visible{outline:3px solid var(--cream)}
+.hy-row .hy-main{color:#0a2432;background:var(--cream);padding-inline:1.4em}
+.hy-row #hyCompare,.hy-row [aria-pressed="true"]{background:var(--mint);color:#072437}
+.hy-row #hyMix[aria-pressed="true"]{background:var(--cream)}
+.hy-row button:hover{filter:brightness(1.12)}
+.hy-time{font-size:.93em;color:#bdd4e4;font-weight:500}
+#hyCaption{text-align:center;padding:.65em 0 0;line-height:1.55;color:#dceaf6;letter-spacing:.012em;font-weight:500;text-wrap:pretty}
+#hyCaption b{color:var(--mint)}
+#hyCaption strong{color:var(--cream)}
+#hyCinema{gap:.78em}
+#hyCompare{margin-left:auto}
+#hyLab .hy-row{justify-content:space-between}
+.hy-seeking{margin-top:.54em}
+#hySeek{flex:1;min-width:80px;height:38px;accent-color:var(--mint);cursor:pointer;touch-action:pan-y}
+#hyClock{font-size:.94em;color:var(--mint);font-variant-numeric:tabular-nums}
+#hyInfo{width:min(92%,820px);background:#0b2338;line-height:1.76;font-size:clamp(16px,1.18vw,26px);max-height:86dvh}
+#hyInfo .memohead{background:#0b2338;z-index:1}#hyInfo h2{font-size:1.23em}
+.hy-prose{padding:.4em 1.5em 1.45em;color:#dceaf5;font-weight:500}
+.hy-prose h3{font-size:1.03em;margin:.8em 0 .16em;color:var(--mint)}
+.hy-prose h3:nth-of-type(2){color:var(--cream)}
+.hy-detail{margin-top:1em;border-top:1px solid #aad2ed40;padding-top:.83em;font-size:.92em;color:#b2cddd}
+@media(max-width:1000px){
+ .hy-row button,.hy-row select{padding:.45em .74em}
+ .hy-row,.hy-group,#hyCinema{gap:.45em}
+ .hy-tools{padding:.72em}
+}
+@media(max-aspect-ratio:5/4){
+ .hy-shell{height:auto;min-height:100%;justify-content:center}
+ #hyStage{height:56.25vw;flex:none}
+ #hyCaption{font-size:1.05em;text-align:left;padding:.9em .6em .45em}
+ .hy-tools{padding:1em}
+}
+@media(max-aspect-ratio:9/10) and (min-height:780px){
+ .hy-extra{display:grid;margin:1.05em .65em .45em;padding-top:1em;border-top:1px solid #aaddff38;grid-template-columns:1fr 1fr;gap:1.4em;line-height:1.8;font-weight:450;color:#cfdeef}
+ .hy-extra b{display:block;font-size:1.06em;margin-bottom:.33em;color:var(--mint)}
+ .hy-extra p+p b{color:var(--cream)}
+}
+@media(max-width:740px){
+ #hybrid{font-size:14px}
+ .hy-row button,.hy-row select{padding:.46em .66em}
+ #hyLab .hy-row,#hyCinema{justify-content:center}
+ #hyCompare{margin-left:0}
+ #hyMap,#hyWipe{font-size:clamp(11px,3.2vw,15px)}
+ .hy-tools{padding:.72em .45em}
+ #hyClock{font-size:.89em}
+ #hySeek{min-width:40%}
+ #hyInfo h2{font-size:1.02em}
+ .hy-extra{grid-template-columns:1fr;gap:.64em;line-height:1.58}
+ #hyLab:not([hidden])~.hy-extra{display:none}
+ .hy-prose{padding:.18em 1em 1.2em}
+}
+@media(max-width:590px){
+ .hy-shell{justify-content:flex-start}
+ #hyCinema{display:grid;grid-template-columns:1fr 1fr;gap:.58em}
+ .hy-quality select{width:100%}.hy-time{grid-row:3;grid-column:1/-1;text-align:center}
+ #hyLab .hy-row{gap:.5em}.hy-group:first-child{width:100%;gap:.28em}
+ .hy-group:first-child button{padding-inline:.1em;flex:1}
+ #hySeek{order:4;min-width:96%}.hy-seeking [data-hy-info]{order:5}
+ #hyCaption{padding:.85em .5em .65em}
+ .hy-seeking button{padding-inline:.65em}
+ #hyNotice{font-size:.85em}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #hybrid{font-size:12px}
+ .hy-tools{padding:.3em .4em}
+ #hyCaption{font-size:11px;padding:.28em;line-height:1.32}
+ .hy-row button,.hy-row select{min-height:32px;padding:.28em .57em}
+ #hySeek{height:26px;min-width:60px}.hy-seeking{margin-top:4px}
+ #hyMap,#hyWipe{font-size:12px}
+}
+@media(max-height:620px) and (max-width:360px){
+ #hyCaption{padding:.32em;font-size:.88em}
+ #hyLab button{min-height:38px}
+ #hySeek{height:28px}
+}
+#hyQuality{padding-right:2em}
+@supports not (container-type:size){
+ #hyView{width:min(100vw,calc((100vh - var(--head) - 160px) * 16 / 9))}
+ #hyStage{min-height:150px}
+ #hyMap span:before,#hyMap span:after{display:none}
+}
 </style></head><body>
 <header id="route">
  <button id="contents" aria-haspopup="dialog" title="授業の目次を開く"><svg width="38" height="32" viewBox="0 0 44 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M3 24C14 24 14 7 25 7Q36 7 36 17Q28 12 25 18T40 27"/><path d="M3 31 Q11 31 16 24 Q24 35 40 32"/></svg><span>目次</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg></button>
@@ -850,6 +962,71 @@ body.seaOnly #route{display:none}body.seaOnly #theatre{top:0;height:100dvh}
  <details><summary>理由を見る</summary><p>黄色はブイを通る横１列。どの点も <i>z</i> = 0 なので、90° では <i>s</i> = 0。全員が同じタイミングで上がったり下がったりします。</p></details>
  <p>「グラフ」は今の設定が続いた場合の８秒間を描きます。周期を変えるときは、ブイのところで波が飛び跳ねないように、その瞬間の波の形を保ったまま速さを変えます。「８本の海」ではこの式の波を主波にして、別の向きや周期の波を７本足します。操作すると他の７本も同じ割合で変化し、向きは同じ角度だけ回ります。水面を押したときの波紋は、さらに別の波です。グラフは主波、断面の黄色い線は合計です。</p>
  </article>
+</dialog>
+<main id="hybrid" hidden aria-labelledby="subject">
+ <div class="hy-shell">
+  <div id="hyStage">
+   <div id="hyView">
+    <video id="hyFilm" controls playsinline preload="none" hidden aria-label="上空、水面、波の中、引きの4視点から見た同じ巻き波。音声は波音のみ"></video>
+    <video id="hyPair" playsinline muted loop preload="none" aria-hidden="true"></video>
+    <canvas id="hyCanvas" width="1440" height="810" aria-label="沖のうねりと、手前で巻いて崩れる波"></canvas>
+    <div id="hyMap" aria-hidden="true">
+     <span class="hy-far">沖　64本の波</span><span class="hy-near">手前　流体計算</span>
+    </div>
+    <div id="hyWipe" tabindex="0" role="slider" aria-label="64本だけの海を表示する割合。左右の矢印で移動" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden>
+     <span id="hyLeft">64本だけ</span><span id="hyRight">64本 ＋ 流体計算</span>
+     <div id="hyBar"><span>‹　›</span></div>
+    </div>
+    <p id="hyNotice" role="status" hidden></p>
+   </div>
+  </div>
+  <div class="hy-tools">
+   <div class="hy-row" id="hyCinema">
+    <button id="hyPlay" class="hy-main">▶ 上映する</button>
+    <span class="hy-time">約15秒・波音あり</span>
+    <label class="hy-quality"><select id="hyQuality" aria-label="上映画質"><option value="hd">フルHD</option><option value="4k">4K</option></select></label>
+    <button id="hyCompare">左右で比較</button>
+    <button data-hy-info>計算の仕組み</button>
+   </div>
+   <div id="hyLab" hidden>
+    <div class="hy-row">
+     <div class="hy-group" role="group" aria-label="比較の範囲">
+      <button id="hyBase">64本だけ</button><button id="hyBoth">左右で比較</button><button id="hyMix">流体を加える</button>
+     </div>
+     <div class="hy-group">
+      <button id="hyCurl">巻き込む</button><button id="hyFoam">砕ける</button>
+     </div>
+     <button id="hyReturn">映像へ</button>
+    </div>
+    <div class="hy-row hy-seeking">
+     <button id="hyRun" class="hy-main">▶ 再生</button><button id="hyReset">最初へ</button>
+     <input id="hySeek" type="range" min="0" max="149" step="1" value="58" aria-label="比較するコマ">
+     <output id="hyClock" for="hySeek">計算時刻 0.82 秒</output>
+     <button data-hy-info>計算の仕組み</button>
+    </div>
+   </div>
+   <p id="hyCaption"></p>
+   <div class="hy-extra">
+    <p><b>沖のうねり</b>同じ場所の高さを64本分足すと、答えは一つです。これを広い範囲で繰り返し、海の起伏を作ります。</p>
+    <p><b>手前の巻き波</b>水を盛り上げて前に進む速さを与え、約4,271万個の粒子の動きを計算しました。波の先が折り返し、下に空洞ができます。</p>
+   </div>
+  </div>
+ </div>
+</main>
+<dialog id="hyInfo" aria-labelledby="hyHeading">
+ <div class="memohead"><h2 id="hyHeading">海のハイブリッド表現</h2><button id="hyClose">閉じる ×</button></div>
+ <div class="hy-prose">
+  <h3>沖のうねり　64本の波</h3>
+  <p>同じ場所、同じ時刻の高さを64本分足し、広い海の起伏を作ります。06と同じ波の組を使い、海底の斜面に合わせて全体の向きと開始時刻を調整しました。</p>
+  <h3>手前の巻き波　約4,271万個の粒子</h3>
+  <p>沖の波から水面の高さや水の流れを引き継ぎ、海底が浅くなる所で水を盛り上げ、前に進む速さも与えました。長さ20 m、幅約17.5 mの範囲で、重力や圧力による動きを1/240秒ずつ計算しました。</p>
+  <h3>二つの水面のつなぎ方</h3>
+  <p>手前の範囲の縁で、流れと水面の位置を沖の波に少しずつ合わせます。波先が巻く所では、水の分布から形を描きます。今回、砕けた波の影響が沖に戻るところまでは計算していません。</p>
+  <h3>見比べるポイント</h3>
+  <p>09の穏やかな海とは、波の大きさに加えて光や視点も違います。ここでは左右で沖の波・時刻・視点をそろえました。白い線を動かし、沖の山の位置と手前の波先を見比べてください。</p>
+  <p>「巻き込む」の約0.82秒で、10と同じように断面を調べると、空気と水の境目が縦に3か所ある所が見つかります。今回の計算では上から約2.98 m、2.56 m、2.12 mです。</p>
+  <p class="hy-detail">上映は同じ計算を4つの視点で見た映像です。比較は冒頭5秒の映像で、計算を始めてからの時刻を表示します。どちらも¼倍速です。泡としぶきは計算結果をもとに描き、波音は合成しています。</p>
+ </div>
 </dialog>
 <main id="sectionLab" hidden>
  <iframe id="cutaway" title="流体計算の断面をコマ送りで調べる"></iframe>
@@ -2454,6 +2631,185 @@ $('wideScreen').onclick=()=>{
  $('wideScreen').textContent=now?'操作に戻る':'映像だけ'
 };
 
+// 12: load the stills on entry and request each video only when needed.
+const hybridScene=(()=>{
+ const film=$('hyFilm'), pair=$('hyPair'), canvas=$('hyCanvas'),ctx=canvas.getContext('2d',{alpha:false});
+ const wipe=$('hyWipe'), notice=$('hyNotice'),quality=$('hyQuality');
+ const shots=new Map(), aerial=58;
+ let active=false,compare=false,cut=.5,frameNo=aerial,pausedAt=aerial,showVideo=false,playId=0;
+ let requested=-1,runPair=false,failed=false,raf=0,rewound=false;
+ const say=s=>{notice.textContent=s;notice.hidden=!s};
+ function poster(n){
+  if(!shots.has(n)){
+   const pic=new Image();
+   shots.set(n,pic);
+   pic.onload=()=>{if(active&&!showVideo&&pausedAt===n)paint()};
+   pic.onerror=()=>{if(active&&!showVideo&&pausedAt===n)say('画像を読み込めません。再生ボタンで映像を開けます。')};
+   pic.src='pair-'+n+'.jpg';
+  }
+  return shots.get(n)
+ }
+ function paint(){
+  if(!active||showVideo)return;
+  const clip=compare&&pausedAt<0;
+  const s=clip?pair:poster(pausedAt);
+  if(clip&&(pair.readyState<2||pair.seeking)||!clip&&!s.naturalWidth)return;
+  const w=clip?s.videoWidth:s.naturalWidth,h=(clip?s.videoHeight:s.naturalHeight)/2;
+  const x=Math.round((compare?cut:0)*w),dst=Math.round(1440*x/w);
+  // Top and bottom share a decoder and a clock, even during a seek.
+  if(dst)ctx.drawImage(s,0,0,x,h,0,0,dst,810);
+  if(dst<1440)ctx.drawImage(s,x,h,w-x,h,dst,0,1440-dst,810);
+ }
+ function split(ratio){
+  cut=clamp(ratio);
+  const pct=Math.round(100*cut);
+  wipe.setAttribute('aria-valuenow',pct);
+  wipe.setAttribute('aria-valuetext','64本だけの範囲 '+pct+'%');
+  $('hyBar').style.left=100*cut+'%';
+  $('hyBar').hidden=cut===0||cut===1;
+  $('hyLeft').hidden=cut<.28;$('hyRight').hidden=cut>.62;
+  pressed($('hyBase'),cut===1);pressed($('hyBoth'),cut>0&&cut<1);pressed($('hyMix'),cut===0);
+  paint()
+ }
+ function clock(n){
+  frameNo=clamp(n,0,149);$('hySeek').value=frameNo;
+  $('hyClock').textContent='計算時刻 '+((40+frameNo)/120).toFixed(2)+' 秒';
+  pressed($('hyCurl'),frameNo===58);pressed($('hyFoam'),frameNo===120)
+ }
+ function halt(){
+  playId++;film.pause();runPair=false;pair.pause();cancelAnimationFrame(raf);
+  $('hyRun').textContent='▶ 再生';
+ }
+ function displayFilm(on){
+  showVideo=on;film.hidden=!on;canvas.hidden=on;
+  $('hyMap').hidden=compare||on;
+ }
+ function resetScreen(lab,ended=false){
+  halt();compare=lab;rewound=ended;pausedAt=aerial;requested=-1;
+  $('hyCinema').hidden=lab;$('hyLab').hidden=!lab;wipe.hidden=!lab;
+  displayFilm(false);
+  $('hyPlay').textContent=ended?'▶ もう一度':'▶ 上映する';
+  $('hyCaption').innerHTML=lab?
+   '白い線を左右に動かし、<b>沖の波の山</b>と<strong>手前の波の先</strong>を見比べます。同じ時刻・視点での比較です。':
+   '<b>沖</b>は64本の波を重ね、<strong>手前</strong>はその波をもとに水の動きを計算し直しました。二つをつないだ海です。';
+  if(ended)$('hyCaption').innerHTML='巻き始めで止めました。<b>「左右で比較」</b>を押すと、同じ場面で手前の波の違いを確かめられます。';
+  say('');clock(aerial);split(.5);
+  if(lab){poster(120);if(failed)pairError()}
+ }
+ function finishFilmProblem(){
+  if(!active||compare||!showVideo)return;
+  const retry=quality.value==='4k';
+  if(retry)quality.value='hd';
+  resetScreen(false);
+  say(retry?'4Kを開けませんでした。フルHDで上映できます。':'動画を開けません。左右で比較から静止画を見比べられます。')
+ }
+ function startFilm(){
+  halt();const token=playId;
+  displayFilm(true);say('読み込み中…');
+  const src=quality.value==='4k'?'hybrid-4k.mp4':'hybrid.mp4';
+  if(film.getAttribute('src')!==src)film.src=src;
+  else if(film.error)film.load();
+  else if(film.readyState)film.currentTime=0;
+  rewound=false;
+  $('hyCaption').textContent='同じ波を上空、水面、波の中、上空へ離れる視点から、時間を戻しながら¼倍速で見ています。';
+  film.play().catch(e=>{
+   if(token!==playId||e.name==='AbortError')return;
+   if(film.error||e.name==='NotSupportedError')finishFilmProblem();
+   else say('映像の再生ボタンを押してください。')
+  });
+ }
+ function switchFilm(){
+  if(!showVideo||rewound)startFilm();
+  else if(!film.paused)film.pause();
+  else film.play().catch(()=>say('映像の再生ボタンを押してください。'))
+ }
+ film.onplay=()=>{if(!active||compare||!showVideo){film.pause();return}$('hyPlay').textContent='Ⅱ 一時停止'};
+ film.onplaying=()=>say('');
+ film.onpause=()=>{if(showVideo)$('hyPlay').textContent='▶ 続きから'};
+ film.onended=()=>{if(active&&!compare&&showVideo)resetScreen(false,true)};
+ film.onerror=finishFilmProblem;
+ $('hyPlay').onclick=switchFilm;
+ quality.onchange=()=>{if(showVideo)startFilm()};
+ $('hyCompare').onclick=()=>resetScreen(true);
+ $('hyReturn').onclick=()=>resetScreen(false);
+ function pairError(){
+  failed=true;halt();requested=-1;
+  if(!active||!compare)return;
+  $('hySeek').disabled=$('hyRun').disabled=$('hyReset').disabled=true;
+  pausedAt=frameNo>89?120:58;clock(pausedAt);paint();
+  say('比較動画を読み込めないため、「巻き込む」と「砕ける」の静止画で比較できます。')
+ }
+ function loadPair(){
+  if(!pair.hasAttribute('src')){
+   // The first gesture may be a seek while paused. Ask for frames now.
+   pair.muted=true;pair.preload='auto';pair.src='paired.mp4';pair.load()
+  }
+ }
+ function cue(){
+  if(requested<0||!active||!compare||pair.readyState<1||failed)return;
+  const t=(requested+.1)/30;
+  pair.currentTime=t
+ }
+ function seek(n){
+  halt();clock(n);requested=frameNo;
+  if(n===58||n===120){
+   pausedAt=n;paint();if(!failed)say('');
+   if(pair.readyState)cue();
+  }else{
+   if(failed)return pairError();
+   say('読み込み中…');loadPair();cue()
+  }
+ }
+ function tick(){
+  if(!active||!compare||!runPair)return;
+  if(!pair.seeking&&pair.readyState>=2){
+   pausedAt=-1;clock(Math.floor(pair.currentTime*30+.0001));paint()
+  }
+  raf=requestAnimationFrame(tick)
+ }
+ function switchPair(){
+  if(failed)return;
+  if(runPair){halt();return}
+  const token=++playId;
+  requested=frameNo;runPair=true;loadPair();cue();
+  $('hyRun').textContent='Ⅱ 一時停止';say('読み込み中…');
+  pair.play().catch(e=>{
+   if(token!==playId||e.name==='AbortError')return;
+   if(pair.error||e.name==='NotSupportedError')pairError();
+   else{halt();say('もう一度「再生」を押してください。')}
+  })
+ }
+ pair.onloadedmetadata=cue;
+ pair.onseeked=()=>{
+  if(!active||!compare||failed||requested<0||pair.seeking)return;
+  if(!runPair&&Math.abs(pair.currentTime-(requested+.1)/30)>.04)return;
+  if(runPair||![58,120].includes(requested))pausedAt=-1;
+  requested=-1;say('');paint()
+ };
+ pair.onplaying=()=>{
+  if(!active||!compare||!runPair){pair.pause();return}
+  say('');cancelAnimationFrame(raf);tick()
+ };
+ pair.onerror=pairError;
+ $('hyBase').onclick=()=>split(1);$('hyMix').onclick=()=>split(0);$('hyBoth').onclick=()=>split(.5);
+ $('hyCurl').onclick=()=>seek(58);$('hyFoam').onclick=()=>seek(120);$('hyReset').onclick=()=>seek(0);
+ $('hySeek').oninput=e=>seek(+e.target.value);$('hyRun').onclick=switchPair;
+ function move(e){const r=wipe.getBoundingClientRect();split((e.clientX-r.left)/r.width)}
+ wipe.onpointerdown=e=>{wipe.setPointerCapture(e.pointerId);move(e)};
+ wipe.onpointermove=e=>{if(wipe.hasPointerCapture(e.pointerId))move(e)};
+ wipe.onkeydown=e=>{
+  const r={ArrowLeft:cut-.025,ArrowRight:cut+.025,Home:0,End:1}[e.key];
+  if(r!==undefined){e.preventDefault();split(r)}
+ };
+ all('[data-hy-info]').forEach(b=>b.onclick=()=>{halt();$('hyInfo').showModal()});
+ $('hyClose').onclick=()=>$('hyInfo').close();
+ return {
+  enter(){active=true;$('hybrid').scrollTop=0;resetScreen(false)},
+  leave(){active=false;halt();if($('hyInfo').open)$('hyInfo').close()},
+  pause:halt,
+  toggle(){if(compare)switchPair();else switchFilm()}
+ }
+})();
 // The lesson owns the clock and navigation. Keep the wave and observation
 // controls local to their scene, including an optional detour from the first lab.
 const lessonSteps=[
@@ -2467,7 +2823,8 @@ const lessonSteps=[
  ['nature','光の反射と波頭の泡','64本の波の描画',4],
  ['hd','海面の高画質表示','振幅・周期・向きと水しぶき'],
  ['section','砕ける波の断面','流体計算のコマ送り'],
- ['movie','波の流体シミュレーション','海面・断面・波の内部の映像 · 19秒']
+ ['movie','波の流体シミュレーション','海面・断面・波の内部の映像 · 19秒'],
+ ['hybrid','海のハイブリッド表現','64本の波と流体計算 · 映像と比較']
 ];
 const padNumber=n=>String(n).padStart(2,'0');
 const lastStep=lessonSteps.length-1;
@@ -2486,7 +2843,7 @@ function guideBar(n){
  $('subject').textContent=title;
  $('meterLine').style.setProperty('--stop',(n+1)*100/lessonSteps.length+'%');
  $('before').disabled=n===0;
- $('forward').querySelector('b').textContent=n===lastStep?'目次':n===lastStep-1?'上映する':'次へ';
+ $('forward').querySelector('b').textContent=n===lastStep?'目次':lessonSteps[n+1][0]==='movie'?'上映する':n===lastStep-1?'合成へ':'次へ';
  $('forward').title=n===lastStep?'目次へ':'次は「'+lessonSteps[n+1][1]+'」';
  routeButtons.forEach((b,i)=>{if(n===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
 }
@@ -2496,6 +2853,7 @@ function scenePanels(view){
  $('parts').hidden=view!=='parts';
  $('sectionLab').hidden=view!=='section';
  theaterView.hidden=view!=='movie';
+ $('hybrid').hidden=view!=='hybrid';
  $('sea').className=view==='lab'?'tune':view;
  for(const [id,screen] of Object.entries({makerDock:'make',storyText:'make',launch:'make',paceTag:'pace',raceDock:'pace',pickTag:'watch',pickerDock:'watch',shoreDock:'nature',oceanLayers:'nature',oceanTools:'nature'}))$(id).hidden=screen!==view;
  sea.cut=sea.paused=sea.grid=false;sea.m=[1,1,1,1];sea.ripples=[];
@@ -2507,6 +2865,7 @@ function visit(n,opts={}){
  const old=screenMode,prev=step;
  if(old==='lab')savedLab={cut:sea.cut,paused:sea.paused,grid:sea.grid,t:sea.t};
  if(old==='movie')leaveMovie();
+ if(old==='hybrid')hybridScene.leave();
  if(old==='section')freezeSection();
  if(cine.open){
   cine.close();document.body.classList.remove('seaOnly');
@@ -2549,6 +2908,10 @@ function visit(n,opts={}){
  }else if(view==='section'){
   mountSection()
  }else if(view==='movie')arriveMovie(!!opts.play);
+ else if(view==='hybrid')hybridScene.enter();
+ if(location.protocol.startsWith('http')&&(view==='hybrid'||location.hash==='#hybrid')){
+  history.replaceState(null,'',location.pathname+location.search+(view==='hybrid'?'#hybrid':''))
+ }
  last=performance.now();
  if(document.activeElement!==document.body)document.activeElement.blur();
 }
@@ -2574,7 +2937,7 @@ function backStep(){
 function forwardStep(){
  if(step===lastStep)showContents();
  else if(screenMode==='nature'&&openSea.stage===0)visit(4);
- else visit(step+1,{play:step===lastStep-1})
+ else visit(step+1,{play:lessonSteps[step+1][0]==='movie'})
 }
 let stepStage=-1;
 function syncStage(){
@@ -2590,6 +2953,7 @@ function syncStage(){
 }
 function modalOpen(){return !!document.querySelector('dialog[open]:not(#theatre)')}
 function quietMedia(){
+ if(screenMode==='hybrid')hybridScene.pause();
  if(screenMode==='section')freezeSection();
  if(screenMode==='movie'){
   if(stripRun){stopClip();showTitle('続きを見る')}
@@ -2602,7 +2966,7 @@ function showContents(){
 $('contents').onclick=showContents;
 $('before').onclick=backStep;$('forward').onclick=forwardStep;
 $('cancelIndex').onclick=()=>$('index').close();
-$('again').onclick=()=>location.reload();
+$('again').onclick=()=>{if(location.hash==='#hybrid')history.replaceState(null,'',location.href.split('#')[0]);location.reload()};
 document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)quietMedia()});
 window.addEventListener('pagehide',quietMedia);
 window.addEventListener('resize',()=>{
@@ -2629,6 +2993,7 @@ function shortcut(e){
   const id={lab:'seaPlay',pace:'racePause',make:'makerPlay',parts:'partPlay',watch:'pickPlay',nature:'surfPlay',hd:'filmPlay'}[screenMode];
   if(id)$(id).click();
   if(screenMode==='movie')switchClip();
+  if(screenMode==='hybrid')hybridScene.toggle();
   if(screenMode==='section')slice.contentWindow?.sliceControls?.toggle()
  }
 }
@@ -2656,6 +3021,12 @@ function frame(now){
  }
  requestAnimationFrame(frame)
 }
-visit(0);requestAnimationFrame(frame);
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#hybrid'&&step!==lastStep){
+  if($('index').open)$('index').close();
+  visit(lastStep)
+ }
+});
+visit(location.hash==='#hybrid'?lastStep:0);requestAnimationFrame(frame);
 
 </script></body></html>
