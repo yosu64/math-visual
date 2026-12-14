@@ -125,6 +125,28 @@
 直線 \\(x+y=k\\) 上ではどの点も和が同じであることを、3点の例で確認する教材。
 直線を平行移動し、領域との共通部分が最後に1点だけ残るときに最大値5をとり、通り過ぎると実現できないことを観察する。最小値0にも対応する。
 
+** 一般角と弧度法
+:PROPERTIES:
+:PATH: ./math-ii/trig-rotation.html
+:TEXTBOOK: 深進数学II
+:PAGE: 102
+:APP: HTML / SVG
+:PUBLISHED: 2026-12-14
+:UPDATED: 2026-12-14
+:END:
+30°、390°、−330°を回して、動径が同じ向きに止まる理由を考えよう。半径と同じ長さのひもを円に巻き、1ラジアンを確かめられる。
+
+** 単位円とグラフ
+:PROPERTIES:
+:PATH: ./math-ii/trig-circle.html
+:TEXTBOOK: 深進数学II
+:PAGE: 106
+:APP: HTML / SVG
+:PUBLISHED: 2026-12-14
+:UPDATED: 2026-12-14
+:END:
+単位円から有名角の値を読み取り、点を打ってグラフの形を予想しよう。sin・cos・tan のグラフが描かれる様子を、円上の点と一緒に追える。
+
 ** 三角関数タイムアタック
 :PROPERTIES:
 :PATH: ./math-ii/trig-value-time-attack.html
