@@ -540,6 +540,7 @@ function render(){
  const tangent=fn==='tan',val=value(fn,a),x=187,y=155,r=tangent?60:115,limit=123/r;
  const hasReading=plotted.size>0||a!==0||$('opposite').checked;
  const showHeight=!compact.matches && hasReading && (fn==='sin'||(tangent&&val!==null&&Math.abs(val)<=limit));
+ const sv=exactSin(a),cv=exactSin(a+90),f=exactValue(fn,a);
  const cosine=fn==='cos';
  $('left').closest('.scene').classList.toggle('sin-guide',showHeight);
  const P=xy(x,y,r,a),opp=xy(x,y,r,a+180),X=z=>55+z*1.39,Y=z=>y-z*r,c=Math.cos(rad*a),s=Math.sin(rad*a);
@@ -562,6 +563,11 @@ function render(){
  u+=line(x,y,...P,B,2.8);
  // Each pane clips its part of the horizontal guide at the shared divider.
  if(showHeight)u+=line(tangent?x+r+6:P[0],Y(val),1000,Y(val),O,1.7,'4 4').replace('<line ',tangent?'<line data-tangent="left" ':'<line data-height="left" ');
+ if(showHeight&&f!==null){
+  // Keep the value on the opposite side of the guide from P or T.
+  const offset=val===0?-12:tangent||val>0?25:-11;
+  u+=txt(388,Y(val)+offset,'y = '+f,'height-value orange em halo','end');
+ }
  u+=point(...P,B,7.5);
  // Offset the label from both the axes and the projection of P.
  const labelX=P[0]+(tangent&&c>.45?-19:c<0?-19:19);
@@ -584,12 +590,15 @@ function render(){
   else if(Math.abs(val)<=limit){
    w+=line(55,Y(val),X(a),Y(val),O,1.6,'4 4');
    if(cosine)w+=line(X(a),Y(0),X(a),Y(val),O,5).replace('<line ','<line class="cos-y" ')+dot(X(a),Y(0),O,4);
+   if(compact.matches&&!cosine&&f!==null){
+    const leftHalf=a<=180;
+    w+=txt(X(a)+(leftHalf?12:-12),Y(val)+(val>0?30:-14),'y = '+f,'height-value orange em halo',leftHalf?'start':'end');
+   }
    w+=point(X(a),Y(val),O,7);
   }else w+=txt(X(a),val>0?35:278,val>0?'↑':'↓','orange em');
  }
  if($('opposite').checked&&val!==null&&Math.abs(val)<=limit)w+=dot(X(mod(a+180,360)),Y(tangent?val:-val),G,6);
  svg('right',600,320,'角度を横軸とする '+fn+' のグラフ',w);
- const sv=exactSin(a),cv=exactSin(a+90),f=exactValue(fn,a);
  const valueText=f??(val===null?'未定義':fmt(val,3));
  const marker=t=>'<b class="orange">'+t+'</b>';
  const pointText='P '+(sv&&cv?'=':'≈')+' ('+(cosine?marker(cv??fmt(c,3)):cv??fmt(c,3))+', '+(fn==='sin'?marker(sv??fmt(s,3)):sv??fmt(s,3))+')';
