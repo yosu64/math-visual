@@ -300,6 +300,23 @@ body.project .controls{padding-block:11px}
  #stat>span:nth-child(2){padding-left:5px}
 }
 .extension{font-size:15px;text-align:right;margin:8px 0 18px}.extension a{color:#224eb6;text-decoration:underline;text-underline-offset:4px}.project .extension{display:none}
+/* Use the same native math typography as the time attack. */
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;math-style:normal;font-weight:400}
+#values [data-dot],#values .key{grid-template-rows:19px 2.45em 2.65em;align-items:center;gap:1px;font-size:clamp(15px,1.15vw,19px)}
+#values [data-dot] math{display:block;pointer-events:none}
+#values [data-dot] b math{font-size:1.05em}
+#values [data-dot] math:has(mfrac){font-size:.94em}
+#values [data-dot]>span,#values [data-dot]>b{display:grid;place-items:center;width:100%;height:100%}
+#stat>span{display:inline-flex;align-items:center;justify-content:center;min-height:2.8em}
+#stat math:has(mfrac){font-size:.88em}
+#stat .orange{color:#bb4119}
+body[data-lesson=circle] #stat{padding-block:4px}
+@media(max-width:735px){#stat>span:last-child{min-height:calc(2.8em + 5px)}}
+@media(min-width:1000px){#values [data-dot],#values .key{font-size:clamp(17px,1.15vw,19px)}}
+.work foreignObject{pointer-events:none;overflow:visible}
+.work .equation{height:100%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.work .height-value math{background:#ffffffed;border-radius:5px;padding:1px 4px}
+@media(max-width:380px){#values [data-dot]{font-size:14px}#stat math{font-size:14px}}
 </style></head>
 <body data-lesson="circle">
 <header class="mast"><div class="limit"><nav class="path" aria-label="教材一覧へのリンク"><a class="brand" href="../index.html" aria-label="Math Visual 全教材一覧" rel="up"><svg class="brand-mark" width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#2856cf"/><path d="M7 27C12 27 12 11 18 11S23 26 28 26Q31 26 33 20" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="28" cy="12" r="3.6" fill="#ffd188"/></svg><span class="name">Math Visual</span></a><a class="back-list" href="../index.html" aria-label="教材一覧へ戻る" title="Math Visual の教材一覧へ"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>教材一覧</a></nav><div class="navtools"><button id="keys" class="quiet iconbtn" aria-label="使い方" title="使い方（?）"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.83c-.8.27-1 .9-1 2.17m0 3h.02"/></svg></button><button id="project" title="図を大きく投影（P）" aria-pressed="false" aria-label="投影表示"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 4h18v13H3zM12 17v4m-4 0h8"/></svg><span>投影</span></button><button id="full" aria-label="全画面" title="全画面（F）"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg><span>全画面</span></button></div></div></header><main><div class="hero"><div><div class="place"><span class="num">02</span><strong>単位円とグラフ</strong><span class="pg">本文 p.106–114</span></div><h1>y = sin θ はどんなグラフになる？</h1><p class="lead">半径 1 の単位円で、sin θ は点 P の y 座標。まず 0°、30°、45°、60°、90° で値を求め、点を打とう。</p></div><nav class="subnav" aria-label="教材を移動"><a class="pill" title="前の教材　一般角と弧度法" aria-label="前の教材　一般角と弧度法" href="./trig-rotation.html"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m15 6-6 6 6 6"/></svg></a><span class="num">02 / 02</span></nav></div><article aria-label="単位円とグラフの操作教材"><div class="strip"><button data-fn="sin">sin　y 座標</button><button data-fn="cos">cos　x 座標</button><button data-fn="tan">tan　傾き</button><div id="steps"><span id="count" aria-live="polite"></span><button id="nextDot">次の点</button><button id="dots">全点を打つ</button><button id="join" disabled>点をつなぐ</button></div><label><input id="all" type="checkbox" >グラフ全体を表示</label><label><input id="opposite" type="checkbox" >反対の点も表示</label></div><div class="stage"><div class="scene"><section class="pane side0"><div class="pane-caption"><b>単位円（半径 1）</b><div class="legend"><span class="blue"><i class=""></i>点 P</span><span class="orange"><i class=""></i>関数値</span></div></div><div class="work" id="left"></div><p class="band"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M8 13V4a1.5 1.5 0 1 1 3 0v6-3a1.5 1.5 0 1 1 3 0v4-2a1.5 1.5 0 0 1 3 0v3-1a1.5 1.5 0 0 1 3 0v4c0 4-2 7-7 7-3 0-5-1-7-4l-3-5a1.7 1.7 0 0 1 2.8-1.8L8 14"/></svg>円周の点か、グラフ上をドラッグ</p></section><section class="pane side1"><div class="pane-caption"><b>角と関数値</b><div class="legend"><span class="blue"><i class="solid"></i>軌跡</span></div></div><div class="work" id="right"></div></section></div><div id="stat" class="stat"></div></div><div class="controls"><div class="row"><button id="play"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 4v16l14-8z"/></svg>再生</button><button id="reset"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>最初から</button><label class="speed">速さ<select id="speed"><option value="0.5">ゆっくり</option><option value="1" selected>ふつう</option><option value="2">速い</option></select></label><label class="slider">角度<input id="a" type="range" min="0" max="360" value="30" step="1"><output id="aOut" for="a"></output></label></div><div id="values" role="group" aria-label="有名角と関数値"></div><div class="row"><button data-jump="30">30°</button><button data-jump="89">89°</button><button data-jump="90">90°</button><button data-jump="91">91°</button><button data-jump="150">150°</button><button data-jump="180">180°</button><button data-jump="270">270°</button><button data-jump="360">360°</button><button id="half">半周ずらす</button></div></div></article><div class="lower"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 18v-1c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8v1zM10 21h4"/></svg><p class="note" id="note"></p></div><p class="extension"><a href="./trig-rotation.html#compare-radian">グラフを学んだあとに　度とラジアンを比べる・数学Ⅲへの発展 →</a></p></main><dialog id="tips" aria-labelledby="tips-title"><div class="row"><h2 id="tips-title">教材の使い方</h2><form method="dialog"><button aria-label="閉じる"><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form></div><p>円周の点か、グラフ上をドラッグ。数値を細かく合わせるときはスライダーを使います。</p><p><b>考えてみよう</b><br>「次の点」や表の「？」で値を確認。「再生」で残りの角を調べてから、0 から 2π まで描きます。「点だけに戻す」で、曲線を隠して再び予想できます。</p><dl><div><dt>再生・停止</dt><dd><kbd>Space</kbd></dd></div><div><dt>最初から</dt><dd><kbd>R</kbd></dd></div><div><dt>投影表示の切り替え</dt><dd><kbd>P</kbd></dd></div><div><dt>全画面の切り替え</dt><dd><kbd>F</kbd></dd></div><div><dt>スライダーを選んで微調整</dt><dd><kbd>← →</kbd></dd></div></dl></dialog>
@@ -316,6 +333,21 @@ function angle(deg){
  const g=gcd(Math.round(deg),180),n=Math.abs(Math.round(deg)/g),d=180/g;
  return (deg<0?'−':'')+(n===1?'':n)+'π'+(d===1?'':'/'+d);
 }
+// Input is generated by angle(), exactValue() or fmt().
+const formula=body=>'<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'+body+'</mrow></math>';
+function numberML(value){
+ const atom=t=>t.startsWith('√')?'<msqrt><mn>'+t.slice(1)+'</mn></msqrt>':
+  t.endsWith('π')?(t==='π'?'':'<mn>'+t.slice(0,-1)+'</mn>')+'<mi>π</mi>':'<mn>'+t+'</mn>';
+ const [n,d]=value.replace(/^−/,'').split('/');
+ const magnitude=d?'<mfrac><mrow>'+atom(n)+'</mrow><mrow>'+atom(d)+'</mrow></mfrac>':atom(n);
+ return '<mrow>'+(value.startsWith('−')?'<mo>−</mo>':'')+magnitude+'</mrow>';
+}
+const parens=body=>'<mo>(</mo>'+body+'<mo>)</mo>';
+const fnML=name=>'<mi mathvariant="normal">'+name+'</mi>';
+function svgMath(x,y,width,body,cls=''){
+ return '<foreignObject x="'+x+'" y="'+y+'" width="'+width+'" height="44" class="'+cls+'"><div xmlns="http://www.w3.org/1999/xhtml" class="equation">'+formula(body)+'</div></foreignObject>';
+}
+const heightLabel=(x,y,v)=>svgMath(x,y,94,'<mi>y</mi><mo>=</mo>'+numberML(v),'height-value orange');
 const xy=(x,y,r,a)=>[x+r*Math.cos(a*rad),y-r*Math.sin(a*rad)];
 function line(x1,y1,x2,y2,c=L,w=1.4,d=''){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
 function dot(x,y,c=B,r=5,stroke='white',sw=1.6){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+stroke+'" stroke-width="'+sw+'" fill="'+c+'"/>'}
@@ -441,7 +473,7 @@ function value(fn,a){const s=a*rad;if(fn==='sin')return Math.sin(s);if(fn==='cos
 function axes(X,Y,marks,levels,top=30,btm=269){
  let s='';
  for(const v of levels)s+=line(X(marks[0]),Y(v),X(marks.at(-1)),Y(v),v?grid:L,v?1:1.6)+txt(X(marks[0])-10,Y(v)+6,fmt(v),'','end');
- for(const a of marks)s+=line(X(a),top,X(a),btm,a?grid:L,a?1:1.6)+txt(X(a),btm+23,angle(a));
+ for(const a of marks)s+=line(X(a),top,X(a),btm,a?grid:L,a?1:1.6)+svgMath(X(a)-31,btm-1,62,numberML(angle(a)));
  return s+txt(586,btm+22,'θ');
 }
 function wave(fn,X,Y,from,to,color,k=1,d=0,A=1,limit=2.55,dash=''){
@@ -501,9 +533,9 @@ function displayTable(){
  $('join').setAttribute('aria-pressed',String(joined));$('join').textContent=joined?'点だけに戻す':'点をつなぐ';
  const arrow=(dir,label)=>'<button class="page" data-dir="'+dir+'" aria-label="'+label+'" '+((dir<0?!pageStart:pageStart+stride()===16)?'disabled':'')+'>'+(dir<0?'‹':'›')+'</button>';
  const focus=document.activeElement?.closest('#values button');
- const html=arrow(-1,'前の角')+'<div class="key"><small>度</small><span>rad</span><b>'+fn+' θ</b></div>'+angles.slice(pageStart,pageStart+stride()+1).map(d=>{
+ const html=arrow(-1,'前の角')+'<div class="key"><small>度</small><span>rad</span><b>'+formula(fnML(fn)+'<mspace width="0.15em"/><mi>θ</mi>')+'</b></div>'+angles.slice(pageStart,pageStart+stride()+1).map(d=>{
   const known=plotted.has(d),v=known?(exactValue(fn,d)??'未定義'):'？';
-  return '<button data-dot="'+d+'" class="'+(v==='未定義'?'undefined-angle ':'')+(known?'done ':'')+(a===d?'current':'')+'" aria-label="'+d+'度、'+fn+' の値'+(known?' '+v:'を確認する')+'"><small>'+d+'°</small><span>'+angle(d)+'</span><b>'+v+'</b></button>'
+  return '<button data-dot="'+d+'" class="'+(v==='未定義'?'undefined-angle ':'')+(known?'done ':'')+(a===d?'current':'')+'" aria-label="'+d+'度、'+fn+' の値'+(known?' '+v:'を確認する')+'"><small>'+d+'°</small><span>'+formula(numberML(angle(d)))+'</span><b>'+(known&&v!=='未定義'?formula(numberML(v)):v)+'</b></button>'
  }).join('')+arrow(1,'次の角');
  if($('values').dataset.cache!==html){
   $('values').innerHTML=html;$('values').dataset.cache=html;
@@ -544,7 +576,7 @@ function render(){
  const cosine=fn==='cos';
  $('left').closest('.scene').classList.toggle('sin-guide',showHeight);
  const P=xy(x,y,r,a),opp=xy(x,y,r,a+180),X=z=>55+z*1.39,Y=z=>y-z*r,c=Math.cos(rad*a),s=Math.sin(rad*a);
- let u=circle(x,y,r)+txt(x+r+28,y+(showHeight||tangent?22:7),'x')+txt(x+9,21,'y')+txt(x-13,y+21,'O');
+ let u=circle(x,y,r)+txt(x+r+28,y+(showHeight&&val<-.01&&!tangent?-10:showHeight||tangent?22:7),'x')+txt(x+9,21,'y')+txt(x-13,y+21,'O');
  if(!tangent&&a>1)u+=arc(x,y,31,0,a,'#3c68c1',2.4);
  if(!tangent&&a<360&&a>1)u+=path('M'+[x,y]+'L'+[x+r,y]+'A'+r+' '+r+' 0 '+(a>180?1:0)+' 0 '+P+'Z','none',0,'#3464cb10');
  if(tangent){
@@ -565,13 +597,13 @@ function render(){
  if(showHeight)u+=line(tangent?x+r+6:P[0],Y(val),1000,Y(val),O,1.7,'4 4').replace('<line ',tangent?'<line data-tangent="left" ':'<line data-height="left" ');
  if(showHeight&&f!==null){
   // Keep the value on the opposite side of the guide from P or T.
-  const offset=val===0?-12:tangent||val>0?25:-11;
-  u+=txt(388,Y(val)+offset,'y = '+f,'height-value orange em halo','end');
+  const below=val>1e-8;
+  u+=heightLabel(303,Y(val)+(below?6:-50),f);
  }
  u+=point(...P,B,7.5);
  // Offset the label from both the axes and the projection of P.
  const labelX=P[0]+(tangent&&c>.45?-19:c<0?-19:19);
- const labelY=P[1]+(tangent&&c>.45?(s>0?-12:25):Math.abs(s)>.88?(s>0?22:-12):s>=0?-13:23);
+ const labelY=P[1]+(tangent&&c>.45?(s>0?-12:25):Math.abs(s)>.88?(s>0?22:-12):Math.abs(s)<1e-8?-13:s>=0?-13:23);
  u+=txt(labelX,labelY,'P','blue em halo');
 
  if(tangent&&val!==null&&Math.abs(val)<1e-8)u+=dot(x+r,y,'none',11,O,2.5);
@@ -592,7 +624,7 @@ function render(){
    if(cosine)w+=line(X(a),Y(0),X(a),Y(val),O,5).replace('<line ','<line class="cos-y" ')+dot(X(a),Y(0),O,4);
    if(compact.matches&&!cosine&&f!==null){
     const leftHalf=a<=180;
-    w+=txt(X(a)+(leftHalf?12:-12),Y(val)+(val>0?30:-14),'y = '+f,'height-value orange em halo',leftHalf?'start':'end');
+    w+=heightLabel(X(a)+(leftHalf?9:-103),Y(val)+(val>0?1:-45),f);
    }
    w+=point(X(a),Y(val),O,7);
   }else w+=txt(X(a),val>0?35:278,val>0?'↑':'↓','orange em');
@@ -600,13 +632,17 @@ function render(){
  if($('opposite').checked&&val!==null&&Math.abs(val)<=limit)w+=dot(X(mod(a+180,360)),Y(tangent?val:-val),G,6);
  svg('right',600,320,'角度を横軸とする '+fn+' のグラフ',w);
  const valueText=f??(val===null?'未定義':fmt(val,3));
- const marker=t=>'<b class="orange">'+t+'</b>';
- const pointText='P '+(sv&&cv?'=':'≈')+' ('+(cosine?marker(cv??fmt(c,3)):cv??fmt(c,3))+', '+(fn==='sin'?marker(sv??fmt(s,3)):sv??fmt(s,3))+')';
- const graphText=val===null?'グラフに点なし':((f?'':'≈ ')+'('+angle(a)+', '+marker(valueText)+')');
- const result=val===null?'tan('+angle(a)+') は定義されない':fn+'('+angle(a)+') '+(f?'= ':'≈ ')+valueText;
+ const highlight=body=>'<mrow class="orange">'+body+'</mrow>';
+ const pair=(x,y)=>parens(x+'<mo>,</mo>'+y);
+ const relation=exact=>exact?'<mo>=</mo>':'<mo>≈</mo>';
+ const question='<mtext>？</mtext>';
+ const px=numberML(cv??fmt(c,3)),py=numberML(sv??fmt(s,3)),theta=numberML(angle(a));
+ const pointText=formula('<mi>P</mi>'+relation(sv&&cv)+pair(cosine?highlight(px):px,fn==='sin'?highlight(py):py));
+ const reading=!hasReading?question:val===null?'':numberML(valueText);
+ const graphText=val===null?'グラフに点なし':formula((f?'':'<mo>≈</mo>')+pair(theta,highlight(reading)));
+ const result=formula(fnML(fn)+parens(theta)+(val===null?'':relation(f)+reading))+(val===null?' は定義されない':'');
  const graphCaption=val===null?'':'<small>グラフ上の点</small> ';
- $('stat').innerHTML=hasReading?'<span class="blue">'+pointText+'</span><span class="orange">'+result+'</span><span>'+graphCaption+graphText+'</span>':
-  '<span class="blue">P = (1, 0)</span><span class="orange">'+fn+' 0 = ？</span><span>'+graphCaption+'(0, ？)</span>';
+ $('stat').innerHTML='<span class="blue">'+pointText+'</span><span class="orange">'+result+'</span><span>'+graphCaption+graphText+'</span>';
  const scaleNote=!f&&val!==null?'小数は概数です。':'';
  const note=$('note');
  if(!hasReading)note.textContent='表の「？」を押して、予想した値を確かめよう。「再生」で有名角を調べてから、0 から 2π まで描きます。';
