@@ -221,11 +221,129 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
 #finalScore small { font: 700 18px var(--mono); letter-spacing: normal }
 #bestAfter { color: #d5dcf4; margin-top: 5px; font-size: 13px }
 #bestAfter b { color: var(--gold) }
+.regalia { display: none }
+#sparks { position: absolute; inset: 0; pointer-events: none; z-index: -1 }
 .spark { position: absolute; top: -12px; width: 6px; height: 11px; z-index: -1; animation: fall 1.65s ease-in both }
 @keyframes fall { to { transform: translate(30px,300px) rotate(260deg); opacity: 0 } }
+
+/* The S medal and its light rays share a centre at the middle of the crest. */
+[data-rank=S] .podium {
+  --crest: 100px;
+  padding: 14px 16px;
+  gap: clamp(24px,4vw,58px);
+  border-color: #dca654;
+  background:
+    linear-gradient(90deg,transparent,#ffdf88,transparent) top / 100% 2px no-repeat,
+    radial-gradient(ellipse at 33% 58%,#b8623a70,transparent 44%),
+    radial-gradient(ellipse at 66% 48%,#191831 7%,transparent 65%),
+    linear-gradient(116deg,#241c49,#4b3058 34%,#251e40 60%,#15162d);
+}
+[data-rank=S] .podium::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 1px;
+  background: linear-gradient(90deg,transparent,#fff4a7,transparent);
+  box-shadow: 0 -2px 16px #ffe06b80;
+}
+[data-rank=S] #medal {
+  flex: none; width: 3.6em; aspect-ratio: 360/220; font-size: var(--crest);
+  border: 0; background: none; box-shadow: none; border-radius: 0;
+}
+[data-rank=S] #medal::before {
+  inset: 50% auto auto 50%; margin: -3.7em; width: 7.4em; height: 7.4em;
+  z-index: -2; border: 0; opacity: 1; pointer-events: none;
+  background: repeating-conic-gradient(#ffd87928 0deg,transparent 5deg 11deg,#ffc45821 12deg 14deg,transparent 15deg 24deg);
+  mask-image: radial-gradient(closest-side,black 10%,transparent);
+}
+[data-rank=S] #medal::after {
+  content: ""; position: absolute; inset: 14% 25% 7%; border-radius: 50%;
+  z-index: -1; box-shadow: 0 0 26px #ffd77491, 0 0 68px #ffae455e;
+}
+[data-rank=S] .regalia {
+  display: block; width: 100%; height: 100%; position: absolute; inset: 0;
+  filter: drop-shadow(0 5px 4px #10092899); overflow: visible;
+}
+[data-rank=S] #medal small {
+  position: absolute; top: 31%; justify-self: center; font: 900 .14em/1 system-ui;
+  color: #fff3c3; letter-spacing: .24em; padding-left: .24em; margin: 0;
+}
+[data-rank=S] #rank {
+  position: absolute; top: 36%; justify-self: center; padding-inline: .16em;
+  font: italic 1000 .9em/1 system-ui; text-shadow: none;
+  color: #ffdd7a; -webkit-text-stroke: .012em #fff1a2;
+  filter: drop-shadow(0 .038em #aa561e) drop-shadow(0 .04em .05em #0c0824);
+}
+[data-rank=S] .total { position: relative; text-shadow: 0 2px 8px #100c29 }
+[data-rank=S] #summary {
+  display: flex; align-items: center; gap: 14px; color: #fff6cf;
+  font-weight: 900; letter-spacing: .03em; outline: none;
+}
+[data-rank=S] #summary::after {
+  content: ""; flex: 1; height: 1px; background: linear-gradient(90deg,#e5b656,transparent);
+}
+[data-rank=S] #finalScore {
+  font-size: clamp(58px,6vw,80px); color: #ffe18a; text-shadow: none;
+  filter: drop-shadow(0 3px #8b4e29) drop-shadow(0 0 16px #ffbd4a33);
+}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  [data-rank=S] #rank, [data-rank=S] #finalScore {
+    background-image: linear-gradient(115deg,transparent 45%,#ffffef 50%,transparent 55%),
+      linear-gradient(#ffc85c 8%,#fff7be 32%,#ffdd71 48%,#fda640 51%,#ffea83 83%,#fff1ac);
+    background-size: 240% 100%,100% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
+[data-rank=S] #bestAfter { color: #f1e8fa; font-variant-numeric: tabular-nums }
+[data-rank=S] #bestAfter b { display: block; letter-spacing: .04em; color: #ffde92 }
+[data-rank=S] #track button {
+  border-color: #977141; color: #ffda78;
+  background: linear-gradient(155deg,#564031,#2a2335 72%);
+}
+[data-rank=S] #track button:hover { border-color: #ffda78; background: #553d31 }
+@media(min-width:761px) and (max-height:790px) {
+  [data-rank=S] .podium { --crest: 78px; padding-block: 8px }
+  [data-rank=S] #finalScore { font-size: 58px }
+}
+@media(max-width:760px) {
+  [data-rank=S] .podium { --crest: clamp(58px,18vw,74px); flex-direction: column; gap: 3px; padding: 10px 8px 15px }
+  [data-rank=S] .total { width: 100%; text-align: center }
+  [data-rank=S] #summary, [data-rank=S] #finalScore { display: inline-block; vertical-align: middle }
+  [data-rank=S] #summary { font-size: clamp(18px,5vw,22px); margin-right: 9px }
+  [data-rank=S] #finalScore { font-size: clamp(36px,10vw,48px) }
+  [data-rank=S] #bestAfter { margin-top: 5px }
+}
 @media(prefers-reduced-motion:no-preference) {
-  #result:not([hidden]) #medal { animation: award .52s cubic-bezier(.2,.9,.3,1.3) }
+  #result:not([data-rank=S]) #medal { animation: award .52s cubic-bezier(.2,.9,.3,1.3) }
   @keyframes award { from { transform: scale(.6) rotate(-20deg); opacity: .2 } }
+  [data-rank=S] #medal { animation: triumph .64s cubic-bezier(.18,.82,.3,1) both }
+  @keyframes triumph {
+    0% { transform: scale(.36) rotate(-10deg); opacity: 0 }
+    60% { transform: scale(1.1) rotate(2deg) }
+  }
+  [data-rank=S] #medal::before { animation: sunburst 5s ease-out }
+  @keyframes sunburst { from { transform: rotate(-42deg) } }
+  [data-rank=S] .wings, [data-rank=S] .crown { transform-origin: center; transform-box: fill-box }
+  [data-rank=S] .wings { animation: unfold .55s .13s cubic-bezier(.2,.85,.36,1.25) backwards }
+  @keyframes unfold { from { transform: scaleX(.38) } }
+  [data-rank=S] .crown { animation: crown .44s .38s cubic-bezier(.18,.7,.4,1.3) backwards }
+  @keyframes crown { from { transform: translateY(-55px); opacity: 0 } }
+  [data-rank=S] .gleams { animation: twinkle 1.25s .55s ease-in-out 3 backwards }
+  @keyframes twinkle { 0%,70% { opacity: .12 } 35%,100% { opacity: 1 } }
+  [data-rank=S] #rank, [data-rank=S] #finalScore { animation: shine 1.2s .55s ease-out 2 backwards }
+  @keyframes shine { from { background-position: 100% 0,0 0 } to { background-position: 0 0,0 0 } }
+  [data-rank=S] #track button { animation: goldWave .55s var(--delay) ease-out }
+  @keyframes goldWave {
+    30% { transform: translateY(-3px); border-color: #fff3bc; box-shadow: 0 0 16px #ffcc6380, inset 0 0 18px #ffc14655 }
+  }
+  .firework { position: absolute; animation: bloom 1.35s ease-out both }
+  .firework i {
+    position: absolute; width: 3px; height: var(--radius); transform-origin: top;
+    border-radius: 50%; background: linear-gradient(transparent 46%,currentColor 92%,#fffbd1);
+  }
+  @keyframes bloom {
+    0% { transform: scale(.04); opacity: 0 }
+    15%,38% { opacity: 1 }
+    100% { transform: translateY(22px) scale(1); opacity: 0 }
+  }
   #segments .hit { animation: flash .42s ease-out }
   @keyframes flash { from { transform: scaleY(2); box-shadow: 0 0 18px var(--lime) } }
   #reward.pop { animation: pop .34s ease-out }
@@ -510,8 +628,74 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
     <section id="result" hidden>
       <div class="podium">
         <div id="sparks" aria-hidden="true"></div>
-        <div id="medal"><small>RANK</small><span id="rank"></span></div>
-        <div>
+        <div id="medal">
+          <svg class="regalia" viewBox="0 0 360 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="gilt" x1="0" y1="0" x2=".28" y2="1">
+                <stop stop-color="#fffbd5"/>
+                <stop offset=".24" stop-color="#ffde79"/>
+                <stop offset=".49" stop-color="#e4982f"/>
+                <stop offset=".58" stop-color="#fff5af"/>
+                <stop offset=".78" stop-color="#ffca51"/>
+                <stop offset="1" stop-color="#b45b19"/>
+              </linearGradient>
+              <linearGradient id="bevel" x1="0" y1="0" x2=".82" y2=".65">
+                <stop stop-color="#a4521d"/>
+                <stop offset=".4" stop-color="#ffdc70"/>
+                <stop offset=".62" stop-color="#fffbd0"/>
+                <stop offset="1" stop-color="#c67822"/>
+              </linearGradient>
+              <radialGradient id="enamel" cx=".5" cy=".32" r=".68">
+                <stop stop-color="#6855ac"/>
+                <stop offset=".65" stop-color="#27214a"/>
+                <stop offset="1" stop-color="#100f27"/>
+              </radialGradient>
+              <g id="plume" stroke-linejoin="round">
+                <path d="M111 81 75 69 5 54Q21 92 46 99L31 97Q47 126 73 133L56 131Q76 162 120 164Z"
+                      fill="#773d25" stroke="#401f34" stroke-width="4"/>
+                <path d="M121 129 58 129Q82 160 124 158ZM119 102 32 94Q49 128 118 132ZM121 79 6 53Q24 95 117 104Z"
+                      fill="url(#gilt)" stroke="#fff2a8" stroke-width="1.6"/>
+                <path d="m6 53 105 39-3 9Q36 93 6 53Zm26 41 78 27v9q-56-6-78-36Zm26 35 55 18v10q-35-3-55-28Z"
+                      fill="url(#bevel)"/>
+                <path d="M12 57 102 88M39 98l62 21M65 133l42 15" fill="none" stroke="#fff6bd" stroke-width="2"/>
+              </g>
+              <path id="star" d="m0-12 3.4 7.2 8 .9-5.9 5.6 1.6 8-7.1-4-7.1 4 1.6-8-5.9-5.6 8-.9Z"/>
+              <path id="glint" d="M0-17Q1-1 12 0 1 1 0 17-1 1-12 0-1-1 0-17" fill="#fffdea"/>
+            </defs>
+            <g class="wings">
+              <use href="#plume"/>
+              <use href="#plume" transform="translate(360 0) scale(-1 1)"/>
+            </g>
+            <g transform="translate(180 117)">
+              <circle r="86" fill="#211730" stroke="url(#gilt)" stroke-width="2"/>
+              <circle r="80" fill="url(#gilt)" stroke="#ffef96" stroke-width="1.5"/>
+              <circle r="75" fill="url(#bevel)" stroke="#a15416" stroke-width="1.5"/>
+              <circle r="70" fill="url(#enamel)" stroke="#fff3b2" stroke-width="2"/>
+              <circle r="64" fill="none" stroke="#f9d890" stroke-dasharray="1 4" opacity=".6"/>
+              <path d="M-99 0-83-12-75 0-83 12ZM99 0 83-12 75 0 83 12Z" fill="url(#gilt)" stroke="#ffe590"/>
+              <path d="M-89 0-83-6-79 0-83 6ZM89 0 83-6 79 0 83 6Z" fill="#953e84"/>
+            </g>
+            <g class="crown" fill="url(#gilt)" stroke="#fff2aa" stroke-linejoin="round" stroke-width="1.8">
+              <path d="M146 54 134 16 161 33 180 6 199 33 226 16 214 54Q180 46 146 54Z"/>
+              <path d="M134 16 161 33 151 51ZM180 6 192 48 168 48ZM226 16 199 33 209 51Z" fill="url(#bevel)" stroke="none"/>
+              <path d="M146 53Q180 45 214 53L211 61Q180 55 149 61Z"/>
+              <path d="m180 24 8 11-8 11-8-11Z" fill="#8d60cc"/>
+              <path d="m180 24 8 11h-16Z" fill="#e5c3ff" stroke="none"/>
+            </g>
+            <g fill="url(#gilt)" stroke="#fff5b0" stroke-width="1.4">
+              <use href="#star" transform="translate(149 175) rotate(-19) scale(.81)"/>
+              <use href="#star" transform="translate(211 175) rotate(19) scale(.81)"/>
+              <use href="#star" transform="translate(180 184) scale(1.17)"/>
+            </g>
+            <g class="gleams">
+              <use href="#glint" x="119" y="68"/>
+              <use href="#glint" transform="translate(237 167) scale(.8)"/>
+              <use href="#glint" transform="translate(223 21) scale(.66)"/>
+            </g>
+          </svg>
+          <small>RANK</small><span id="rank"></span>
+        </div>
+        <div class="total">
           <h2 tabindex="-1" id="summary"></h2>
           <div id="finalScore"></div>
           <div id="bestAfter"></div>
@@ -776,6 +960,10 @@ function updateClock() {
   $('elapsed').textContent=(ms/1000).toFixed(1)+' 秒';
 }
 function setView(view) {
+  if (view!=='result') {
+    stopFanfare();
+    $('sparks').replaceChildren();
+  }
   $('game').dataset.view=view;
   for (const id of ['setup','play','result']) $(id).hidden=id!==view;
   if ($('game').getBoundingClientRect().top<0) window.scrollTo(0,0);
@@ -833,8 +1021,15 @@ function show() {
   updateClock();
 }
 let audio=null;
+let fanfare=null;
+function stopFanfare() {
+  if (!fanfare) return;
+  fanfare.disconnect();
+  fanfare=null;
+}
 $('sound').onclick=async()=>{
   if($('sound').getAttribute('aria-pressed')==='true'){
+    stopFanfare();
     $('sound').setAttribute('aria-pressed','false');
     $('soundText').textContent='効果音 OFF';
     return;
@@ -850,18 +1045,32 @@ $('sound').onclick=async()=>{
     $('soundText').textContent='効果音を利用できません';
   }
 };
+function playNote(frequency,time,duration,output) {
+  const oscillator=audio.createOscillator(),gain=audio.createGain();
+  oscillator.frequency.value=frequency;
+  gain.gain.setValueAtTime(.0001,time);
+  gain.gain.exponentialRampToValueAtTime(.055,time+.009);
+  gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+  oscillator.connect(gain);
+  gain.connect(output);
+  oscillator.start(time);
+  oscillator.stop(time+duration+.01);
+}
+function soundEnabled() {
+  return audio?.state==='running' && $('sound').getAttribute('aria-pressed')==='true';
+}
 function chime(notes){
-  if(!audio||audio.state!=='running'||$('sound').getAttribute('aria-pressed')!=='true')return;
-  notes.forEach((frequency,i)=>{
-    const time=audio.currentTime+i*.072;
-    const oscillator=audio.createOscillator(),gain=audio.createGain();
-    oscillator.frequency.value=frequency;
-    gain.gain.setValueAtTime(.0001,time);
-    gain.gain.exponentialRampToValueAtTime(.055,time+.009);
-    gain.gain.exponentialRampToValueAtTime(.0001,time+.16);
-    oscillator.connect(gain);gain.connect(audio.destination);
-    oscillator.start(time);oscillator.stop(time+.17);
-  });
+  if (!soundEnabled()) return;
+  notes.forEach((frequency,i)=>playNote(frequency,audio.currentTime+i*.072,.16,audio.destination));
+}
+function victoryChime() {
+  if (!soundEnabled()) return;
+  fanfare=audio.createGain();
+  fanfare.gain.value=.78;
+  fanfare.connect(audio.destination);
+  const start=audio.currentTime;
+  [523,659,784,1047,1319,1568].forEach((hz,i)=>playNote(hz,start+i*.095,.43,fanfare));
+  [523,784,1047,1319].forEach((hz,i)=>playNote(hz,start+.68+i*.028,1.05,fanfare));
 }
 
 function celebrate(gain) {
@@ -919,6 +1128,44 @@ function respond(selected) {
   $('next').scrollIntoView({block:'nearest'});
 }
 
+function firework(x,y,delay,color) {
+  const bloom=document.createElement('div');
+  bloom.className='firework';
+  bloom.style.left=x+'%';
+  bloom.style.top=y+'%';
+  bloom.style.color=color;
+  bloom.style.animationDelay=delay+'s';
+  for (let i=0;i<24;i++) {
+    const ray=document.createElement('i');
+    ray.style.transform='rotate('+i*15+'deg)';
+    ray.style.setProperty('--radius', (i%2 ? 50 : 84)+'px');
+    bloom.append(ray);
+  }
+  $('sparks').append(bloom);
+}
+function celebrateResult(rank,perfect) {
+  const gold=rank==='S';
+  if (gold) victoryChime();
+  else chime(perfect?[523,659,784,1047]:[523,659,784]);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (gold) {
+    firework(12,40,.18,'#ffdf76');
+    firework(88,29,.42,'#ffe392');
+    firework(6,80,.86,'#e0afff');
+    firework(93,76,1.08,'#ffbc5c');
+  }
+  const palette=gold?['#ffe692','#ffa83e','#fff9df','#e0afff']:['#ffce78','#70eedc','#b6a3ff','#d7ff72'];
+  const count=gold?85:36;
+  for (let i=0;i<count;i++) {
+    const spark=document.createElement('i');
+    spark.className='spark';
+    spark.style.left=Math.random()*100+'%';
+    spark.style.background=palette[i%palette.length];
+    spark.style.animationDelay=Math.random()*(gold?1.85:.6)+'s';
+    $('sparks').append(spark);
+  }
+}
+
 function advance() {
   index++;
   if (index<deck.length) {
@@ -930,9 +1177,8 @@ function advance() {
   const correct=results.filter(r=>r.ok).length;
   const rate=correct/deck.length;
   const rank=correct===10 && totalMs<=30000 ? 'S' : rate>=.8 ? 'A' : rate>=.6 ? 'B' : 'C';
-  setView('result');
-  chime(rank==='S'?[523,659,784,1047,1319,1568]:rate===1?[523,659,784,1047]:[523,659,784]);
   $('result').dataset.rank=rank;
+  setView('result');
   $('rank').textContent=rank;
   $('summary').textContent=rate===1 ? '全問正解！' : deck.length+'問完走！';
   $('finalScore').innerHTML=score+' <small>pt</small>';
@@ -956,6 +1202,7 @@ function advance() {
     if (!ok) button.className='miss';
     button.innerHTML='<small>'+(i+1)+'</small>'+(ok?'○':'×')+'<small>'+seconds(splitMs)+'秒</small>';
     button.style.setProperty('--pace',(86*splitMs/longest)+'%');
+    if (rank==='S') button.style.setProperty('--delay',(440+i*75)+'ms');
     button.setAttribute('aria-label','第'+(i+1)+'問 '+(ok?'正解':'不正解')+' '+seconds(splitMs)+'秒、解説を見る');
     button.onclick=()=>openReview(i);
     item.append(button);
@@ -969,19 +1216,7 @@ function advance() {
     stat.innerHTML=expr(fn)+'　'+group.filter(r=>r.ok).length+'/'+group.length;
     $('breakdown').append(stat);
   }
-  $('sparks').replaceChildren();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const palette=['#ffce78','#70eedc','#b6a3ff','#d7ff72'];
-    const count=rank==='S'?85:36;
-    for (let i=0;i<count;i++) {
-      const spark=document.createElement('i');
-      spark.className='spark';
-      spark.style.left=Math.random()*100+'%';
-      spark.style.background=palette[i%palette.length];
-      spark.style.animationDelay=Math.random()*.6+'s';
-      $('sparks').append(spark);
-    }
-  }
+  celebrateResult(rank,rate===1);
   $('summary').focus({preventScroll:true});
 }
 
