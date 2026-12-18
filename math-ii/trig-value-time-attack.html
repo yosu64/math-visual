@@ -89,6 +89,8 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 15px }
   text-align: center; font-weight: 650; padding: 10px 0; color: var(--muted);
   border: 1px solid transparent; border-radius: 9px; transition: background .16s;
 }
+.ranges { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.ranges span { display: inline-block; font-size: .93em; font-weight: 500; white-space: nowrap }
 .picker label:hover { background: #252a42 }
 .picker input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
 .picker label:has(:checked) { color: #f5f1ff; border-color: #9483d8; background: linear-gradient(115deg,#4a3f73,#353252) }
@@ -287,7 +289,9 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
 @media(min-width:761px) and (max-height:790px) {
   header { padding: 9px 0 }
   .hero { padding: 15px 0 }
-  #play { padding-block: 20px }
+  #play, #setup { padding-block: 20px }
+  fieldset, .goal { margin-top: 12px }
+  .picker label { padding-block: 7px }
   main[data-view=play] .dial { max-width: 325px }
   #formula { height: 2.65em; font-size: 46px; margin-top: 14px }
   #choices button { height: 76px }
@@ -359,6 +363,10 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
   #review form button { padding: 7px 8px; font-size: 13px }
   footer { font-size: 11px; flex-wrap: wrap; gap: 5px }
 }
+@media(max-width:460px), (min-width:761px) and (max-width:890px) {
+  .ranges span { display: block }
+  .ranges label { padding-block: 5px }
+}
 @media(max-width:365px) {
   #setup { padding-inline: 12px }
   .picker label { font-size: 12px }
@@ -382,7 +390,7 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
         <path d="M4 19Q8 6 12 16T20 16T28 13" stroke="#141a27" stroke-width="2.6" stroke-linecap="round"/>
       </svg>Math Visual
     </a>
-    <span class="crumb">数学Ⅱ　／　三角関数</span>
+    <span class="crumb" id="subject">数学Ⅱ　／　三角関数</span>
   </div>
   <button id="sound" type="button" aria-pressed="false">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -405,6 +413,13 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
     <section id="setup">
       <h2>10問、何秒で解ける？</h2>
       <p>正解したらすぐ次の問題へ。間違えたら時計が止まるので、図を見ながらじっくり確認しよう。</p>
+      <fieldset>
+        <legend>出題範囲</legend>
+        <div class="picker ranges">
+          <label><input type="radio" name="range" value="180">数Ⅰの復習 <span id="halfRange">0°〜180°</span></label>
+          <label><input type="radio" name="range" value="360" checked>数Ⅱ <span id="fullRange">0°〜360°</span></label>
+        </div>
+      </fieldset>
       <fieldset>
         <legend>角度の表示</legend>
         <div class="picker">
@@ -539,7 +554,7 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
 </dialog>
 <footer>
   <a href="https://github.com/yosu64/math-visual">© 2026 shibasaki / Math Visual</a>
-  <span>更新日 <time datetime="2026-12-12">2026年12月12日</time></span>
+  <span>更新日 <time datetime="2026-12-18">2026年12月18日</time></span>
 </footer>
 <script>
 const $ = id => document.getElementById(id);
@@ -606,10 +621,22 @@ $('scale').innerHTML = Array.from({length:72}, (_,i) => {
   const major = i % 3 === 0;
   return '<path transform="rotate('+i*5+')" d="M0 -135v-'+(major?8:4)+'" stroke="'+(major?'#a9b9db':'#5a6d90')+'" stroke-width="'+(major?1.4:1)+'"/>';
 }).join('');
-$('nodes').innerHTML = angles.slice(0,-1).map(a => {
-  const [x,y] = point(a);
-  return '<circle class="node" cx="'+x+'" cy="'+y+'" r="3.3"/>';
-}).join('');
+const upperAngles = angles.filter(a => a <= 180);
+const halfCircle = () => document.querySelector('[name=range]:checked').value === '180';
+function rangeLabel() {
+  return halfCircle() ? '数Ⅰの復習（'+$('halfRange').textContent+'）' : '数Ⅱ（'+$('fullRange').textContent+'）';
+}
+function updateRange() {
+  const rad = mode()==='rad';
+  $('halfRange').textContent = rad ? '0〜π' : '0°〜180°';
+  $('fullRange').textContent = rad ? '0〜2π' : '0°〜360°';
+  $('subject').textContent = halfCircle() ? '数学Ⅰの復習　／　三角比' : '数学Ⅱ　／　三角関数';
+  const stops = halfCircle() ? upperAngles : angles.slice(0,-1);
+  $('nodes').innerHTML = stops.map(a => {
+    const [x,y] = point(a);
+    return '<circle class="node" cx="'+x+'" cy="'+y+'" r="3.3"/>';
+  }).join('');
+}
 
 const ratios = { sin: [1,2], cos: [0,2], tan: [1,0] };
 const colors = ['base','height','radius'];
@@ -711,7 +738,7 @@ const units = {deg:'度数法', rad:'弧度法（ラジアン）', mix:'ラン�
 const hints = {full:'ヒントあり（図＋数値）', circle:'ヒントあり（図のみ）', none:'ヒントなし'};
 const mode = () => document.querySelector('[name=mode]:checked').value;
 const hint = () => document.querySelector('[name=hint]:checked').value;
-const recordKey = () => 'math-visual.trig.10.'+mode()+'.'+hint();
+const recordKey = () => 'math-visual.trig.10.'+(halfCircle()?'180.':'')+mode()+'.'+hint();
 const hundredths = ms => Math.ceil(ms/10);
 const seconds = ms => (hundredths(ms)/100).toFixed(2);
 function readRecord() {
@@ -913,7 +940,7 @@ function advance() {
   $('correctCount').innerHTML=correct+' <small>/ '+deck.length+' 問</small>';
   $('finishTime').innerHTML=seconds(totalMs)+' <small>秒</small>';
   $('maxCombo').innerHTML=best+' <small>問</small>';
-  $('roundConditions').textContent=(practice?'復習 ／ ':'プレイ条件　')+units[mode()]+' ／ '+hints[hint()];
+  $('roundConditions').textContent=(practice?'再挑戦 ／ ':'プレイ条件　')+rangeLabel()+' ／ '+units[mode()]+' ／ '+hints[hint()];
   const extra=totalMs-30000;
   let goal='Sランクは10問全問正解・解答時間30秒以内';
   if (practice) goal='間違えた問題の復習です。自己ベストは通常の10問で記録します。';
@@ -971,7 +998,7 @@ function openReview(i) {
   draw(q,true);
   $('reviewWhy').innerHTML=explanation(q,selected);
   const unit=q.label.endsWith('°')?'deg':'rad';
-  $('reviewLesson').href='trig-circle-guide.html?unit='+unit+'&angle='+q.a;
+  $('reviewLesson').href=guideUrl(unit)+'&angle='+q.a;
   $('prevReview').disabled=i===0;
   $('nextReview').disabled=i===results.length-1;
   if (!$('review').open) $('review').showModal();
@@ -982,13 +1009,18 @@ $('review').onclose=()=>$('guide').before($('circle'));
 $('prevReview').onclick=()=>openReview(reviewIndex-1);
 $('nextReview').onclick=()=>openReview(reviewIndex+1);
 
+function guideUrl(unit) {
+  return 'trig-circle-guide.html?unit='+unit+(halfCircle()?'&range=180':'');
+}
 function updatePreview() {
   const rad=mode()==='rad';
-  $('learn').href='trig-circle-guide.html?unit='+(rad?'rad':'deg');
+  updateRange();
+  $('learn').href=guideUrl(rad?'rad':'deg');
   $('previewNotice').hidden=hint()!=='none';
   $('circle').setAttribute('aria-hidden',String(hint()==='none'));
   $('panelTitle').textContent='ヒントの見本';
-  draw({a:60,fn:'sin',label:rad?'π/3':'60°'},hint()==='full');
+  const a = halfCircle() ? 150 : 60;
+  draw({a,fn:'sin',label:rad?radians[angles.indexOf(a)]:a+'°'},hint()==='full');
   const record=readRecord();
   $('bestBefore').hidden=!record;
   $('bestBefore').textContent=record?'同じ条件の自己ベスト　'+recordText(record):'';
@@ -1001,7 +1033,13 @@ function setup() {
 $('start').onclick=()=>{
   const selectedMode=mode();
   const order=[...shuffle(funcs),...shuffle(funcs),...shuffle(funcs),shuffle(funcs)[0]];
-  begin(shuffle(angles).slice(0,10).map((a,i)=>{
+  const questions = shuffle(halfCircle() ? upperAngles : angles).slice(0,10);
+  if (halfCircle()) {
+    // Nine distinct angles. Revisit an early one with a different function.
+    const candidates = questions.slice(0,6).filter((a,i) => order[i]!==order[9]);
+    questions.push(shuffle(candidates)[0]);
+  }
+  begin(questions.map((a,i)=>{
     const deg=selectedMode==='deg' || (selectedMode==='mix' && Math.random()<.5);
     return {a,fn:order[i],label:deg?a+'°':radians[angles.indexOf(a)]};
   }));
@@ -1028,7 +1066,9 @@ document.addEventListener('keydown',event=>{
   event.preventDefault();
   $('choices').children[Number(event.key)-1].click();
 });
-if (new URLSearchParams(location.search).get('unit')==='rad') document.querySelector('[name=mode][value=rad]').checked=true;
+const params = new URLSearchParams(location.search);
+if (params.get('unit')==='rad') document.querySelector('[name=mode][value=rad]').checked=true;
+if (params.get('range')==='180') document.querySelector('[name=range][value="180"]').checked=true;
 setup();
 </script>
 </body>

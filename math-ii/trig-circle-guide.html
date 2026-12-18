@@ -363,7 +363,7 @@ main mfrac > mrow { font-size: 1em; math-depth: 0 }
     <a class="action primary game-link" href="trig-value-time-attack.html">10問に挑戦する<span data-icon="right"></span></a>
   </section>
 </main>
-<footer><span>© 2026 shibasaki / Math Visual</span><span>更新日 <time datetime="2026-12-12">2026年12月12日</time></span></footer>
+<footer><span>© 2026 shibasaki / Math Visual</span><span>更新日 <time datetime="2026-12-18">2026年12月18日</time></span></footer>
 <script>
 const $ = id => document.getElementById(id);
 const angles = [0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
@@ -550,7 +550,8 @@ function setUnits(radians) {
   history.replaceState(null,'',url);
   $('degreeLink').setAttribute('aria-current',!radMode);
   $('radianLink').setAttribute('aria-current',radMode);
-  document.querySelectorAll('.game-link').forEach(link => link.href='trig-value-time-attack.html?unit='+(radMode?'rad':'deg'));
+  const range = params.get('range')==='180' ? '&range=180' : '';
+  document.querySelectorAll('.game-link').forEach(link => link.href='trig-value-time-attack.html?unit='+(radMode?'rad':'deg')+range);
   $('directions').innerHTML = [0,90,180,270].map(angle => {
     const [x,y] = point(angle, angle%180===0?169:164);
     return tag(x,y,angleMarkup(angle),'cardinal',50,36);
