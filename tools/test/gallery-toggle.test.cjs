@@ -64,13 +64,13 @@ test('default compact; checking reveals details; repeat and history reset', () =
   assert.equal(x.toggle.checked, false);
   assert.deepEqual([...x.classes], ['compact-gallery']);
 });
-test('no persistent preferences or dead no-JS toggle, label and existing assets remain',()=>{assert.doesNotMatch(script,/localStorage|sessionStorage/);assert.match(html,/<div class="gallery-controls" hidden>/);assert.match(html,/<label class="gallery-toggle"><input id="gallery-details-toggle" type="checkbox" autocomplete="off">詳しい情報を表示<\/label>/);assert.doesNotMatch(html,/<body[^>]*compact-gallery/);assert.equal((html.match(/class="entry-image"/g)||[]).length,21);assert.equal((html.match(/class="item-title"/g)||[]).length,21);assert.doesNotMatch(html,/<section class="featured-section"/);});
+test('no persistent preferences or dead no-JS toggle, label and existing assets remain',()=>{assert.doesNotMatch(script,/localStorage|sessionStorage/);assert.match(html,/<div class="gallery-controls" hidden>/);assert.match(html,/<label class="gallery-toggle"><input id="gallery-details-toggle" type="checkbox" autocomplete="off">詳しい情報を表示<\/label>/);assert.doesNotMatch(html,/<body[^>]*compact-gallery/);assert.equal((html.match(/class="entry-image"/g)||[]).length,23);assert.equal((html.match(/class="item-title"/g)||[]).length,23);assert.doesNotMatch(html,/<section class="featured-section"/);});
 
 test('compact view hides descriptions and metadata, never textbook pages', () => {
   const css = html.match(/\/\* math-visual-gallery-css:start \*\/([\s\S]*?)\/\* math-visual-gallery-css:end \*\//)[1];
   assert.match(css, /\.compact-gallery \.material-card \.item-description,\s*\.compact-gallery \.material-card \.item-meta-inline \{ display: none; \}/);
   assert.doesNotMatch(css, /item-book-page/);
-  assert.equal((html.match(/class="item-book-page"/g) || []).length, 21);
+  assert.equal((html.match(/class="item-book-page"/g) || []).length, 23);
 });
 
 test('hover waits, shows both hidden fields, fits the viewport, and can be hovered', () => {

@@ -3,201 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d1020">
+<meta name="theme-color" content="#0b0e1c">
 <title>三角関数タイムアタック | Math Visual</title>
+<meta name="description" content="数Ⅰの三角比と数Ⅱの三角関数を4択で練習する全10問。単位円で辺の比と符号を確認し、度数法・弧度法でタイムアタックや解き直しに挑戦できます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d7ff72'/%3E%3Cpath d='M4 19Q8 6 12 16T20 16T28 13' stroke='%23141a27' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
 <style>
 :root {
   color-scheme: dark;
-  --ink: #f1f4ff;
-  --muted: #b3bad4;
-  --edge: #373d59;
+  --ink: #f4f6ff;
+  --muted: #b3beda;
+  --edge: #394360;
   --lime: #d7ff72;
   --aqua: #70eedc;
-  --violet: #b6a3ff;
-  --gold: #ffce78;
-  --coral: #ff9e99;
-  --math: "STIX Two Math","Cambria Math","Latin Modern Math",math;
-  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --violet: #bba9ff;
+  --gold: #ffd080;
+  --coral: #ffaaa7;
+  --math: "Math Visual Trig","STIX Two Math","Cambria Math","Latin Modern Math",math;
+  --mono: ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body {
-  margin: 0;
-  min-height: 100vh;
-  font: 16px/1.65 system-ui, sans-serif;
-  color: var(--ink);
-  background: radial-gradient(ellipse at 80% 0%, #2a2247, transparent 54%),
-    radial-gradient(ellipse at 0 50%, #15233b, transparent 50%), #0d101d;
+  min-height: 100vh; margin: 0; color: var(--ink);
+  font: 16px/1.6 system-ui,"Hiragino Sans","Yu Gothic",sans-serif;
+  background: radial-gradient(ellipse at 86% 5%,#272047,transparent 54%),
+    radial-gradient(ellipse at 4% 39%,#13233c,transparent 53%),#0b0e1c;
 }
-header, main, footer { width: min(calc(100% - 64px), 1140px); margin: auto }
-header, footer, .row, .hero {
+.symbols { position: absolute; width: 0; height: 0; pointer-events: none }
+header, main, footer { width: min(calc(100% - 72px),1140px); margin: auto }
+header, footer, .row, .hero, .dial-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 header { padding: 15px 0; border-bottom: 1px solid var(--edge) }
+footer { padding: 20px 0; color: var(--muted); font-size: 13px }
 a { color: inherit; text-decoration: none }
-.brand { display: inline-flex; gap: 10px; align-items: center; font-size: 18px; font-weight: 750; letter-spacing: -.04em }
+a:hover { color: var(--aqua) }
+.brand { display: inline-flex; gap: 10px; align-items: center; font-size: 18px; font-weight: 770; letter-spacing: -.04em }
 .brand svg { height: 32px; width: 32px }
 .crumb { font-size: 13px; padding-left: 18px; margin-left: 7px; color: var(--muted); border-left: 1px solid var(--edge) }
-h1, h2, h3, p, figure { margin: 0 }
-.hero { padding: 25px 0 23px }
-h1 { font-size: clamp(28px, 3.8vw, 46px); letter-spacing: -.055em; line-height: 1.3 }
-h1 span { color: var(--lime); display: inline-block }
-h2 { font-size: clamp(21px, 2.3vw, 28px); letter-spacing: -.035em; line-height: 1.42 }
-button, .action {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
-  padding: 10px 15px; min-height: 42px; color: var(--ink); background: #252941;
-  border: 1px solid #484e6b; border-radius: 10px; touch-action: manipulation;
-  transition: background .16s, border-color .16s, transform .16s;
+h1, h2, h3, p, figure, ol, dl, dd { margin: 0 }
+h1, h2, h3 { line-height: 1.35; font-weight: 800; letter-spacing: -.035em }
+h1 { font-size: clamp(34px,3.9vw,49px); letter-spacing: -.055em; padding-right: .7em }
+h1 span { color: var(--lime); display: inline-block; transform: skewX(-7deg); margin-left: .11em }
+h1 i {
+  display: inline-block; vertical-align: .01em; height: .77em; width: .14em; margin-left: .4em;
+  transform: skewX(-19deg); background: var(--lime); box-shadow: .23em 0 #d7ff7280,.46em 0 #d7ff722e;
 }
-button:disabled { opacity: .42; cursor: default }
-button:enabled:hover, .action:hover { background-color: #33374f; border-color: var(--violet) }
-button:enabled:active, .action:active { transform: translateY(1px) }
+h2 { font-size: clamp(22px,2.25vw,29px) }
+h3 { font-size: 16px }
+.hero { padding: 24px 0 22px }
+#learn { display: inline-flex; align-items: center; color: var(--aqua); font-size: 14px; font-weight: 650; padding: 10px 0 10px 10px }
+#learn .ico:first-child { width: 20px; height: 20px; margin-right: 7px }
+#learn .ico:last-child { margin-left: 6px; width: 16px; transition: transform .16s }
+#learn:hover .ico:last-child { transform: translateX(4px) }
+.unknown, .answer-value { color: var(--lime) }
+math { font-family: var(--math); math-style: normal; letter-spacing: normal; font-weight: 400; font-synthesis: none; color: inherit }
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  position: relative; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+  padding: 10px 15px; min-height: 44px; color: var(--ink); background: #252c46;
+  border: 1px solid #4a5575; border-radius: 12px; transition: background-color .16s, border-color .16s, transform .16s;
+}
+button, .picker label, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button:disabled { opacity: .42; cursor: default; -webkit-text-fill-color: currentColor }
+@media (hover: hover) {
+  button:enabled:hover { background-color: #35405f; border-color: var(--violet) }
+  .picker label:hover { background-color: #25304a; border-color: #7584a8 }
+}
+button:enabled:active { transform: translateY(1px) }
 :focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px }
-.ico { flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
-
-
-math { font-family: var(--math); math-style: normal }
-footer { color: var(--muted); font-size: 13px; padding: 20px 0 }
-#sound { min-height: 36px; padding: 6px 12px; font-size: 13px; background: #1b1f35; color: var(--muted) }
+[tabindex="-1"]:focus { outline: none }
+.ico { flex: none; width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none }
+.utilities { gap: 9px }
+.utilities button { min-height: 38px; padding: 6px 13px; font-size: 13px; color: #d6ddf3; border-radius: 10px; background: #1a1e3499 }
+#help { background: transparent; border-color: transparent }
+#help:hover { color: var(--aqua) }
 #sound[aria-pressed=true] { color: var(--lime); border-color: #65784c }
 #sound[aria-pressed=true] .off, #sound[aria-pressed=false] .on { display: none }
-#learn { color: var(--aqua); border-color: #416567; background: #16303699 }
-#learn:hover { background: #1c4045 }
 .primary {
-  color: #17240f; background: var(--lime); border: 0; min-height: 52px;
-  font-size: 16px; font-weight: 800; box-shadow: 0 3px 0 #859e47, 0 8px 24px #c9ff5010;
+  color: #17240f; background: var(--lime); border: 0; min-height: 54px;
+  font-size: 17px; font-weight: 800; box-shadow: 0 3px 0 #7e9941, 0 7px 22px #c9ff5010;
 }
-.primary:enabled:hover { background: #e3ff99 }
-.primary:enabled:active { transform: translateY(2px); box-shadow: 0 1px #859e47 }
+.primary:enabled:hover { background: #e4ff9d }
+.primary:enabled:active { transform: translateY(2px); box-shadow: 0 1px #7e9941 }
+.primary kbd { position: absolute; right: 16px; font: 600 12px var(--mono); border: 1px solid #54771780; border-radius: 5px; padding: 3px 5px }
 .layout {
-  display: grid; grid-template-columns: minmax(0,1.06fr) minmax(0,1fr);
-  border-radius: 23px; border: 1px solid #464965; overflow: hidden;
-  background: linear-gradient(115deg,#1f243b,#181b2e 74%); box-shadow: 0 22px 60px #05071945;
+  display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  border-radius: 24px; border: 1px solid #434d6b; overflow: hidden;
+  background: linear-gradient(120deg,#1d243b,#14182b 72%); box-shadow: 0 24px 65px #05071949;
 }
 section { min-width: 0 }
-#setup, #play { padding: clamp(22px,2.8vw,36px); display: flex; flex-direction: column; justify-content: center }
-#setup > p { font-size: 14px; margin-top: 7px; color: var(--muted) }
-fieldset { border: 0; padding: 0; margin: 22px 0 0; min-width: 0 }
-legend { padding: 0; margin-bottom: 8px; font-weight: 700; font-size: 15px }
-.picker {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px;
-  background: #0e1121; padding: 4px; border-radius: 13px; border: 1px solid #343850;
-}
+#setup, #play { padding: clamp(24px,3vw,40px); display: flex; flex-direction: column; justify-content: center }
+#setupTitle { display: flex; align-items: center; gap: 9px }
+#setupTitle .ico { width: 1.05em; height: 1.05em; color: var(--lime) }
+#setup > p { font-size: 14px; margin-top: 8px; color: var(--muted); text-wrap: pretty }
+fieldset { border: 0; padding: 0; margin: 24px 0 0; min-width: 0 }
+/* Keep the legend in normal content sizing when WebKit reopens the settings. */
+legend { float: left; width: 100%; padding: 0; margin-bottom: 9px; font-weight: 700; font-size: 15px }
+.picker { clear: both; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px }
 .picker label {
-  position: relative; cursor: pointer; touch-action: manipulation; font-size: 15px;
-  text-align: center; font-weight: 650; padding: 10px 0; color: var(--muted);
-  border: 1px solid transparent; border-radius: 9px; transition: background .16s;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  position: relative; cursor: pointer; font-size: 14px; font-weight: 650;
+  padding: 11px 0 9px; color: #c4cdea; background: #141a2d;
+  border: 1px solid #434d6c; border-radius: 12px; transition: background-color .18s, border-color .18s;
 }
-.ranges { grid-template-columns: repeat(2,minmax(0,1fr)) }
-.ranges span { display: inline-block; font-size: .93em; font-weight: 500; white-space: nowrap }
-.picker label:hover { background: #252a42 }
+.picker .ico, .sample { font: 24px/26px var(--math); height: 26px; width: auto; color: #b7c5e6 }
+.picker .ico { width: 32px; stroke-width: 1.55 }
 .picker input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
-.picker label:has(:checked) { color: #f5f1ff; border-color: #9483d8; background: linear-gradient(115deg,#4a3f73,#353252) }
-.picker label:has(:focus-visible) { outline: 2px solid var(--aqua); outline-offset: 2px }
+.picker label:has(:checked) {
+  color: #faf8ff; border-color: #ad96ff; background: linear-gradient(125deg,#4a407b,#322f54);
+  box-shadow: inset 0 0 0 .5px #ad96ff;
+}
+.picker label:has(:checked)::after {
+  content: ""; position: absolute; top: 8px; right: 9px; width: 8px; height: 4px;
+  transform: rotate(-45deg); border: solid #d9ccff; border-width: 0 0 2px 2px; pointer-events: none;
+}
+.picker label:has(:checked) :is(.sample,.ico) { color: #e4dbff }
+.picker label:has(:focus-visible) { outline: 3px solid var(--aqua); outline-offset: 3px }
+.ranges { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.ranges label { flex-direction: row; gap: 8px; min-height: 46px; padding: 7px 12px 7px 6px }
+.ranges span { white-space: nowrap; font-weight: 500; line-height: 1.25; color: #c4cdea }
+.ranges math { font-size: 1.25em }
+.ranges label:has(:checked) span { color: #e4dbff }
 .goal, #bestBefore, #bestAfter { display: flex; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap }
-.goal { margin-top: 26px; color: var(--gold) }
-#bestBefore { color: var(--muted); margin-top: 6px }
-#start { width: 100%; margin: 17px 0 3px }
-#start .ico { width: 21px; height: 21px }
+.goal { margin-top: 25px; color: var(--gold); font-weight: 600 }
+#bestBefore { color: var(--muted); margin-top: 13px; font-size: 13px; justify-content: center }
+#start { width: 100%; min-height: 58px; margin: 14px 0 3px; font-size: 18px }
+#start .ico { width: 22px; height: 22px }
+
+/* The warm-up, hints and review use one diagram and one set of definitions. */
 figure {
   position: relative; isolation: isolate; min-width: 0; display: flex; flex-direction: column; justify-content: center;
-  background: radial-gradient(ellipse at 47% 46%,#203857 0%,#16223a 48%,#14192c 81%);
-  border-left: 1px solid var(--edge); padding: 16px 23px 20px;
+  background: radial-gradient(ellipse at 49% 48%,#204968 0%,#162743 49%,#10172a 85%);
+  border-left: 1px solid var(--edge); padding: 21px 25px 23px;
 }
 figure::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background-image: linear-gradient(#8ab9ff0d 1px,transparent 1px), linear-gradient(90deg,#8ab9ff0d 1px,transparent 1px);
-  background-size: 28px 28px; background-position: center; mask-image: radial-gradient(ellipse,black,transparent 88%);
+  background-image: linear-gradient(#95caff10 1px,transparent 1px), linear-gradient(90deg,#95caff10 1px,transparent 1px);
+  background-size: 28px 28px; background-position: center; mask-image: radial-gradient(ellipse,black,transparent 90%);
 }
-.dial-head {
-  position: absolute; inset: 18px 22px auto; display: flex; align-items: flex-start;
-  justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted);
-}
-#angle { font-size: 33px; color: var(--gold); line-height: 1.2 }
+.dial-head { min-height: 58px; font-size: 15px; color: #dfebff; align-items: center }
+#dialHint { display: block; font-size: 13px; color: #aebfdc; margin-top: 1px }
+#angle { color: var(--gold); display: flex; align-items: center; height: 62px; font-size: 32px; line-height: 1.1 }
 #angle math:has(mfrac) { font-size: 24px }
-.dial { display: block; width: 100%; max-width: 374px; margin: 7px auto 0; overflow: visible }
-.dial .axis { font: italic 14px Georgia,serif; fill: #b5c8dd; text-anchor: middle }
-.dial .node { fill: #1f2e45; stroke: #95b1ce; stroke-width: 1.4 }
-.dial .diagram-label { font-size: 18px; display: grid; place-items: center; height: 100%; text-shadow: 0 1px 3px #0b1022, 0 0 6px #0b1022 }
+#angle .alternate { color: #b7cae6; font-size: 22px }
+#dialArea { position: relative; display: flex; align-items: center; justify-content: center }
+#dialArea button {
+  position: absolute; z-index: 1; width: 44px; padding: 0; border-radius: 50%;
+  border-color: #486182; color: #dae8ff; background: #1e304c;
+}
+#angleBack { left: 0 }
+#angleForward { right: 0 }
+#dialArea button:hover { color: var(--aqua); border-color: var(--aqua) }
+.dial { display: block; width: 100%; max-width: 385px; overflow: visible; user-select: none; -webkit-user-select: none }
+#circle[role=slider] { cursor: grab; touch-action: none; width: min(100% - 90px,385px); border-radius: 50% }
+#circle[role=slider]:active { cursor: grabbing }
+.dial .axis { font: 16px var(--math); fill: #c7d5ee; text-anchor: middle }
+.dial .node { fill: #192d49; stroke: #a7c3e2; stroke-width: 1.5 }
+#circle[role=slider] .node:hover { fill: var(--gold); stroke: var(--gold) }
+.dial .diagram-label {
+  font-size: 21px; display: grid; place-items: center; height: 100%;
+  text-shadow: 0 1px 3px #0b1022, 0 0 6px #0b1022;
+}
+#handle, #labels, #shapes { pointer-events: none }
 .base { color: var(--violet) }
 .height { color: var(--aqua) }
 .radius { color: var(--gold) }
-#guide { margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: center; gap: 20px; padding-top: 14px; border-top: 1px solid #50678888 }
-.rule { display: flex; align-items: center; gap: 6px; font-size: 22px; line-height: 1.2; white-space: nowrap }
-.rule mtext { font: 650 15px system-ui,sans-serif }
-#clues { color: #ccd6eb; font-size: 14px; line-height: 1.85 }
-#clues math { font-size: 18px }
+#warmup { margin-top: 7px; text-align: center }
+#functions {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; padding: 4px; margin: auto; max-width: 355px;
+  background: #0b1429b3; border: 1px solid #3b5474; border-radius: 14px;
+}
+#functions button { background: transparent; border-color: transparent; min-height: 41px; border-radius: 10px; padding: 4px; font-size: 22px; color: #c2d2ed }
+#functions button:hover { border-color: #5f85a5 }
+#functions [aria-pressed=true] { color: var(--aqua); background: #163d4b; border-color: #508e92 }
+#example .derivation { min-height: 73px; margin: 0; justify-content: center }
+#example small { display: block; font-size: 13px; color: #bed1e8 }
+#example .derivation math { font-size: 22px }
+#study { margin: 12px auto -7px; background: transparent; color: var(--aqua); border-color: transparent }
+#study:hover { background: #183743; border-color: #376068 }
+.sample { display: grid; place-content: center }
+.sample math:has(mfrac) { font-size: 16px }
+#circle[data-fn=sin] #shapes .base, #circle[data-fn=cos] #shapes .height, #circle[data-fn=tan] #shapes .radius {
+  stroke-width: 2; opacity: .63;
+}
+#guide { width: 100%; min-height: 105px; display: flex; align-items: center; justify-content: center; gap: 24px; padding-top: 13px; border-top: 1px solid #50678888 }
+.rule { display: flex; align-items: center; gap: 6px; font-size: 24px; white-space: nowrap }
+.rule mtext, .derivation mtext { font: 700 .71em system-ui,sans-serif }
+#clues { display: grid; gap: 3px; color: #d4e2f6; font-size: 14px; line-height: 1.6 }
+#clues > span { display: flex; align-items: center; gap: 7px; white-space: nowrap }
+#clues math { font-size: 19px }
 #clues math:has(mfrac) { font-size: 16px }
-#clues small { display: block; font-size: 13px; color: #b3bfd9 }
-#previewNotice { text-align: center; position: absolute; inset: 0; display: grid; place-content: center; gap: 5px; padding: 16px }
-#previewNotice strong { font-size: 20px }
-#previewNotice span { color: #c6d3ee; font-size: 14px }
-#panel:has(#previewNotice:not([hidden])) .dial { opacity: .16; filter: blur(3px) }
-#panel:has(#previewNotice:not([hidden])) :is(.dial-head,#guide) { visibility: hidden }
-#panel:has(#previewNotice:not([hidden])) #previewNotice { z-index: 1 }
+#clues small { font-size: 13px; color: #bbcae4 }
 
-/* Keep the answer grid in place across units, streaks and values. */
-main[data-view=play] .hero, main[data-view=result] .hero { padding: 15px 0 }
-main:not([data-view=setup]) h1 { font-size: clamp(24px,3vw,36px) }
+/* The question, timer and buttons stay put throughout a timed round. */
+main:not([data-view=setup]) .hero { padding: 16px 0 }
+main:not([data-view=setup]) h1 { font-size: clamp(26px,3vw,36px) }
 main[data-view=play] #learn { display: none }
-main[data-view=play] .layout:has(#panel[hidden]) { grid-template-columns: 1fr; max-width: 710px; margin: auto }
-main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center }
+main[data-view=play] .layout:has(#panel[hidden]) { grid-template-columns: minmax(0,1fr); max-width: 720px; margin: auto }
 #play { justify-content: flex-start }
-.status { font-weight: 750; font-size: 16px; font-variant-numeric: tabular-nums; gap: 5px }
-#step { font-size: 15px }
-#points { color: var(--lime); text-align: right }
+.status { display: grid; grid-template-columns: 1fr auto 1fr; font-weight: 750; font-size: 19px; font-variant-numeric: tabular-nums; gap: 5px }
+#step { font-size: 16px }
+#step b { font: 750 23px var(--mono) }
+#step small { font-size: .9em; color: var(--muted) }
+#points { color: var(--lime); text-align: right; font-family: var(--mono) }
+#clock[hidden] + #points { grid-column: 3; font-family: inherit; font-size: 15px; white-space: nowrap }
 #clock { color: var(--aqua); display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono) }
-#segments { display: flex; gap: 5px; margin-top: 12px }
-#segments i { flex: 1; height: 7px; border-radius: 5px; background: #3c4057 }
-#segments .current { background: var(--violet); box-shadow: 0 0 10px #b6a3ff66 }
+#clock .ico { width: 21px; height: 21px }
+#segments { display: flex; gap: 5px; padding: 0; list-style: none; margin-top: 13px }
+#segments li {
+  flex: 1; height: 13px; border-radius: 5px; background: #39435f; position: relative;
+  display: grid; place-items: center; color: #10152a;
+}
+#segments .current { background: var(--violet); box-shadow: 0 0 11px #b6a3ff4a }
+#segments .current::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor }
 #segments .hit { background: var(--lime) }
 #segments .miss { background: var(--coral) }
+#segments .ico { width: 13px; height: 13px; stroke-width: 3 }
 #formula {
-  display: flex; align-items: center; justify-content: center; gap: .25em;
-  height: 2.85em; margin: 21px 0 0; background: radial-gradient(ellipse at 50% 90%,#222a47,#111528 86%);
-  border: 1px solid #484e70; border-radius: 16px; box-shadow: inset 0 1px 6px #0b102455;
-  font: clamp(43px,4.2vw,57px)/1.12 var(--math); letter-spacing: normal;
+  display: flex; align-items: center; justify-content: center; gap: .24em;
+  height: 2.65em; margin: 24px 0 0; background: radial-gradient(ellipse at 50% 100%,#202c4c,#0d1427 86%);
+  border: 1px solid #414d70; border-radius: 17px; box-shadow: inset 0 1px 6px #0b102455;
+  font: clamp(45px,4.7vw,62px)/1.12 var(--math); letter-spacing: normal;
 }
-#formula math:has(mfrac) { font-size: .83em }
-#formula:focus, #summary:focus { outline: none }
-.controls-head { min-height: 49px; gap: 4px }
-.shortcut { font-size: 12px; color: var(--muted) }
+#formula math:has(mfrac) { font-size: .81em }
+#formula .undefined { font: 700 .48em system-ui,sans-serif; white-space: nowrap; color: var(--lime) }
+.controls-head, .correction-head { min-height: 53px; gap: 4px }
+.shortcut, .correction-head { font-size: 14px; color: var(--muted) }
+.shortcut span { font-size: 12px }
 #reward { white-space: nowrap; color: var(--lime); font-weight: 800; font-size: 15px; transform-origin: right; font-variant-numeric: tabular-nums }
-#reward.combo { color: var(--gold); text-shadow: 0 0 14px #ffb4565c }
-#choices { display: grid; grid-template-columns: 1fr 1fr; gap: 11px }
+#reward.combo { color: var(--gold) }
+#choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px }
 #choices button {
-  position: relative; height: 85px; padding: 4px 8px 4px 21px; border-radius: 13px;
-  font-size: clamp(13px,1.5vw,18px); white-space: nowrap; border: 1px solid #525974;
-  background: linear-gradient(155deg,#2f3450,#24283f); box-shadow: 0 3px #111629; color: var(--ink);
+  height: 95px; padding: 4px 9px 4px 20px; border-radius: 15px;
+  font-size: clamp(14px,1.45vw,18px); white-space: nowrap; border: 1px solid #566387;
+  background: linear-gradient(155deg,#303a58,#222b46); box-shadow: 0 3px #0a1123;
 }
-#choices math { font-size: clamp(26px,2.4vw,33px) }
-#choices math:has(mfrac) { font-size: clamp(21px,1.9vw,26px) }
+#choices math { font-size: clamp(29px,2.7vw,36px) }
+#choices math:has(mfrac) { font-size: clamp(23px,2.1vw,27px) }
 #choices kbd {
-  position: absolute; left: 8px; top: 8px; font: 600 12px/21px var(--mono);
-  border: 1px solid #636989; color: #cdd2ef; border-radius: 6px; width: 22px; background: #1d2036;
+  position: absolute; left: 9px; top: 9px; font: 600 13px/22px var(--mono);
+  border: 1px solid #5c6a90; color: #d4dbfa; border-radius: 6px; width: 23px; background: #19213a;
 }
 @media(hover:hover) {
-  #choices button:enabled:hover { background: #383e5c; border-color: var(--violet) }
+  #choices button:enabled:hover { background: #394664; border-color: var(--violet) }
   #choices button:enabled:hover kbd { background: var(--violet); color: #19182e }
 }
-#choices button:enabled:active { background: #42486b }
-#choices button:disabled { opacity: .58; cursor: default; -webkit-text-fill-color: currentColor }
-#choices .right:disabled, #choices .wrong:disabled { opacity: 1; border-color: currentColor }
-#choices .right:disabled { color: var(--lime); background: #273f32 }
-#choices .wrong:disabled { color: #ffb4ad; background: #462b39; border-style: dashed }
-#choices .right::after, #choices .wrong::after { position: absolute; right: 8px; top: 3px; font: 800 15px/1.6 system-ui }
-#choices .right::after { content: '○' }
-#choices .wrong::after { content: '×' }
-#feedback:not(:empty) { margin: 16px 0 0 }
-#feedback, #reviewWhy { color: #d6dbef; font-size: 14px; line-height: 1.75 }
+#choices button:enabled:active { background: #495777; transform: translateY(2px); box-shadow: 0 1px #0a1123 }
+.correction-head strong { color: var(--coral); font-size: 16px }
+.correction-head .success { color: var(--lime) }
+.reason { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 5px 14px; min-height: 37px; padding-block: 4px; font-size: 14px }
+.reason > span:first-child { min-width: 6.7em; font-size: 13px; color: var(--muted) }
+.ref-mark { display: inline-block; vertical-align: -.02em; margin-right: 4px; width: .95em; height: .86em;
+  border: 1px solid var(--aqua); border-radius: 0 100% 0 0; background: #70eedc55; clip-path: polygon(0 100%,100% 0,100% 100%) }
+.reason > span + span { display: inline-flex; align-items: center; gap: 3px }
+.reason math { font-size: 19px }
+.reason math:has(mfrac) { font-size: 17px }
+.why { text-wrap: pretty }
+.why math { font-size: 1.2em }
+#reviewWhy .why { margin-top: 5px }
+#reviewWhy .derivation { margin: 10px auto 0; min-height: 66px; justify-content: center; padding: 6px 0; background: #0f172c; border-radius: 10px }
+.correction-head strong span { font: 600 14px var(--mono); padding-left: 4px }
+#feedback, #reviewWhy { color: #e1e7fa; font-size: 15px; line-height: 1.7 }
 #feedback strong, #reviewWhy strong { color: var(--gold) }
-.derivation { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; font-size: 20px }
-.derivation b { font-size: 13px; color: var(--lime); margin-right: 4px }
-.derivation math:has(mfrac) { font-size: 18px }
-#next { width: 100%; margin-top: 13px; min-height: 46px }
-#next kbd { font: 600 12px var(--mono); border: 1px solid #54771780; border-radius: 5px; padding: 3px 5px }
+.answers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 12px }
+.answers > div {
+  display: flex; gap: 10px; align-items: center; justify-content: center; font-weight: 650;
+  min-height: 74px; font-size: 15px; color: var(--lime); background: #193437; border: 1px solid #467258; border-radius: 12px;
+}
+.answers > :only-child { grid-column: 1/-1 }
+.answers .incorrect { color: #ffb4ae; border-color: #804f69; background: #3a2437 }
+.answers small { display: inline-flex; align-items: center; gap: 3px; font-size: 13px }
+.answers .ico { width: 16px; stroke-width: 2.6 }
+.answers math { font-size: 25px }
+.answers math:has(mfrac) { font-size: 20px }
+.derivation { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 57px; margin-top: 7px; font-size: 24px }
+.derivation math:has(mfrac) { font-size: 22px }
+.derivation .undefined { font-size: 16px }
+#next { width: 100%; margin-top: 12px; min-height: 48px }
 
+/* Results and detail views */
 #result { grid-column: 1/-1; --award: var(--violet) }
 #result[data-rank=S] { --award: var(--gold) }
 #result[data-rank=A] { --award: var(--lime) }
@@ -309,7 +394,7 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
   [data-rank=S] #summary, [data-rank=S] #finalScore { display: inline-block; vertical-align: middle }
   [data-rank=S] #summary { font-size: clamp(18px,5vw,22px); margin-right: 9px }
   [data-rank=S] #finalScore { font-size: clamp(36px,10vw,48px) }
-  [data-rank=S] #bestAfter { margin-top: 5px }
+  [data-rank=S] #bestAfter { margin-top: 5px; justify-content: center }
 }
 @media(prefers-reduced-motion:no-preference) {
   #result:not([data-rank=S]) #medal { animation: award .52s cubic-bezier(.2,.9,.3,1.3) }
@@ -355,10 +440,13 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
 #stats { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; margin: 0 0 15px }
 #stats div + div { border-left: 1px solid var(--edge) }
 #stats dt { font-size: 13px; color: var(--muted) }
-#stats dd { margin: 1px 0; font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums }
+#stats dd { margin: 1px 0; font-size: 25px; font-weight: 750; font-variant-numeric: tabular-nums }
 #stats small { font-size: 14px; font-weight: 500 }
-#roundConditions, #reviewHint, #target { font-size: 13px; color: var(--muted) }
-#target { color: var(--gold) }
+#roundConditions, #target { font-size: 13px; color: var(--muted) }
+#target { color: var(--gold); text-align: center; font-size: 14px }
+#roundConditions { margin-top: 16px; text-align: center }
+.result-head span { color: var(--muted); font-size: 13px }
+#original:not([hidden]) + #reset { flex: 0 0 auto }
 .result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; margin-top: 15px }
 #track { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px; list-style: none; padding: 0; margin: 8px 0 11px }
 #track button {
@@ -368,138 +456,452 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
 #track .miss { background: #442c39; border-color: #b36e77; color: #ffb2ac }
 #track button:hover { border-color: currentColor }
 #track small { font: 12px/1.5 var(--mono); color: #ecedf8 }
+#track math { font-size: 16px }
 #track button::after { content: ""; position: absolute; left: 7%; bottom: 3px; height: 3px; width: var(--pace); border-radius: 2px; background: currentColor; opacity: .72 }
-#breakdown { display: flex; gap: 18px; color: #dae1fe; font-size: 14px; font-variant-numeric: tabular-nums }
+#breakdown { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; color: #dae1fe; font-size: 14px; font-variant-numeric: tabular-nums }
 #breakdown math { font-size: 19px }
 .result-actions { display: flex; gap: 10px; margin-top: 17px; flex-wrap: wrap }
-.result-actions button { flex: 1 0 auto; min-height: 46px }
-#review {
-  color: var(--ink); background: radial-gradient(ellipse at top,#23334d,#161a2c 68%); border: 1px solid #515b7b;
-  border-radius: 20px; width: min(94vw,480px); max-height: 92dvh; padding: 21px 24px; overflow: auto;
+.result-actions button { flex: 1 1 auto; min-height: 46px }
+
+#focusReview {
+  display: flex; justify-content: flex-start; width: 100%; padding: 10px 14px; margin-top: 14px; color: var(--aqua);
+  font-size: 14px; text-align: left; background: #16313890; border-color: #39626b;
 }
-#review::backdrop { background: #07081bc9 }
-#reviewTitle { display: flex; align-items: center; gap: 8px; font-size: 26px; min-height: 61px }
+#focusReview .ico { margin-left: auto }
+#focusReview:hover { border-color: var(--aqua) }
+#result[data-rank=practice] #rank { font-size: 31px }
+#result[data-rank=practice] #medal small { display: none }
+#result[data-rank=practice] #rank .ico { width: 54px; height: 54px }
+#track button:focus-visible, #track button:hover { background-color: #344d4e }
+#track button.miss:hover, #track button.miss:focus-visible { background-color: #5c3e4b }
+#track button small { white-space: nowrap }
+#breakdown > span { display: inline-flex; align-items: center; gap: 7px }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  color: var(--ink); background: radial-gradient(ellipse at top,#23334d,#161a2c 68%); border: 1px solid #515b7b;
+  border-radius: 20px; width: min(94vw,500px); max-width: unset; max-height: 94dvh; padding: 21px 24px;
+  overflow: auto; overscroll-behavior: contain; box-shadow: 0 24px 120px #02051470;
+}
+dialog::backdrop { background: #07081bd6; backdrop-filter: blur(5px) }
+#pauseMenu::backdrop { background: #0b1021 }
+dialog .close { padding: 6px; min-width: 42px; min-height: 42px; border-radius: 50%; flex-shrink: 0 }
+dialog .close .ico { width: 25px; height: 25px }
+dialog p { color: #d4def3; font-size: 14px; margin: 9px 0; line-height: 1.75 }
+dialog .primary, #leave { width: 100%; margin-top: 12px }
+#rules h3 { margin-top: 18px }
+.rank-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 10px; padding: 12px 0; background: #0c152a88; border-radius: 12px; text-align: center }
+.rank-list div + div { border-left: 1px solid var(--edge) }
+.rank-list dt { font: italic 900 26px/1.25 system-ui; color: var(--violet) }
+.rank-list div:first-child dt { color: var(--gold) }
+.rank-list div:nth-child(2) dt { color: var(--lime) }
+.rank-list div:nth-child(3) dt { color: var(--aqua) }
+.rank-list dd { font-size: 13px }
+#pauseMenu { width: min(92vw,380px); text-align: center; padding: 28px }
+#reviewTitle { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 28px; min-height: 61px }
 #reviewTitle math:has(mfrac) { font-size: 22px }
 #reviewTitle small { color: var(--muted); font-size: 14px; font-weight: 600 }
-#close { padding: 6px; width: 38px; min-height: 38px; font-size: 20px }
-#reviewAnswers { display: flex; justify-content: space-around; font-size: 15px; gap: 10px; margin: 7px 0 }
-#reviewAnswers span { flex: 1; display: grid; justify-items: center; align-content: start; gap: 5px; color: var(--lime); padding: 7px; background: #0d122480; border-radius: 12px }
-#reviewAnswers .incorrect { color: #ffaca7 }
-#reviewAnswers small { color: #d1d7ec }
-#reviewAnswers math { font-size: 22px }
-#reviewDiagram .dial { width: min(100%,265px,35dvh); margin: 0 auto }
-#reviewLesson { display: inline-block; margin: 14px 0; font-size: 14px; color: var(--aqua); text-decoration: underline; text-underline-offset: 4px }
-#review form { margin: 0 }
+#reviewAnswers { margin: 8px 0 }
+#review[open] { display: flex; flex-direction: column; overflow: hidden }
+#reviewContent { min-height: 0; overflow: auto; overscroll-behavior: contain }
+#reviewDiagram { text-align: center }
+#equivalent { color: #bfd3f6; font-size: 18px; margin-block: 3px 8px }
+#reviewDiagram .dial { width: min(100%,272px,33dvh); margin: 0 auto }
+#reviewLesson { display: inline-block; padding: 12px 0; margin-bottom: 4px; font-size: 14px; color: var(--aqua); text-decoration: underline; text-underline-offset: 4px }
+#review form { margin-top: 5px; border-top: 1px solid var(--edge); padding-top: 12px }
 #review form button { padding: 8px 12px }
 #review button:disabled { opacity: .4; cursor: default }
-@media(min-width:761px) and (max-width:960px) {
-  #play, #setup { padding: 20px }
-  .controls-head { min-height: 44px }
-  .shortcut { font-size: 11px }
-  #reward { font-size: 13px }
-  figure { padding-inline: 14px }
-  .dial { margin-top: 40px }
-  #guide { gap: 12px }
-  #clues { font-size: 13px }
-  .picker label { font-size: 14px }
-  #choices kbd { border: 0; background: none; top: 3px; left: 1px }
+@media (min-width:761px) {
+  #reviewTitle { padding-block: 7px }
+  #review { width: min(94vw,880px); padding: 24px 28px }
+  #reviewContent { display: grid; grid-template-columns: 41% minmax(0,1fr); gap: 25px; align-items: center; padding-block: 6px 14px }
+  #reviewDiagram .dial { width: min(100%,340px,54dvh) }
+  #equivalent { font-size: 22px; padding-top: 6px }
+  #reviewTitle { gap: 18px; font-size: 33px }
+  #reviewTitle math:has(mfrac) { font-size: 28px }
+  #reviewTitle small { font-size: 15px }
+  #reviewWhy .why { margin: 11px 0 14px }
+  #reviewWhy .derivation { min-height: 76px }
+  #reviewLesson { margin-bottom: 0 }
 }
-@media(min-width:761px) and (max-height:790px) {
+@media (min-width:761px) and (min-height:541px) and (max-height:660px) {
+  #review { padding: 12px 20px; max-height: 97dvh }
+  #reviewContent { padding-block: 2px 5px }
+  #reviewTitle math:has(mfrac) { font-size: 23px }
+  #reviewWhy .why { margin-block: 6px }
+  #reviewWhy .derivation { min-height: 64px }
+  #review form { padding-top: 8px }
+}
+@media (max-height:540px) and (min-width:540px) {
+  #review { width: 96vw; padding: 8px 15px }
+  #reviewContent { display: grid; grid-template-columns: 36% minmax(0,1fr); gap: 16px; align-items: center; padding-block: 2px }
+  #reviewDiagram .dial { width: min(100%,265px,55dvh) }
+  #reviewTitle { font-size: 21px; min-height: 47px }
+  #reviewTitle math:has(mfrac) { font-size: 18px }
+  #review form { padding-top: 5px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #circle[role=slider] #handle circle:first-child { animation: glow 2.6s ease-in-out infinite alternate }
+  @keyframes glow { to { opacity: .55; transform: scale(.78) } }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+@media (pointer:coarse) {
+  kbd, .shortcut span { display: none }
+}
+
+@media (min-width:1001px) {
+  #angle { height: 70px }
+}
+@media (min-width:761px) and (max-width:1000px) {
+  header, main, footer { width: calc(100% - 40px) }
+  #play, #setup { padding: 22px }
+  .picker { gap: 6px }
+  .picker label { font-size: 13px }
+  figure { padding-inline: 15px }
+  .dial-head { font-size: 14px }
+  #dialHint { font-size: 12px }
+  #angle { font-size: 26px; gap: 7px }
+  #angle math:has(mfrac) { font-size: 21px }
+  #angle .alternate { font-size: 18px }
+  #example .derivation math { font-size: 19px }
+  #feedback .derivation math { font-size: clamp(18px,2.45vw,22px) }
+  .controls-head { min-height: 44px }
+  .shortcut span { display: none }
+  #reward { font-size: 13px }
+  #guide { gap: 14px }
+  #clues { font-size: 13px }
+  .rule { font-size: 21px }
+  .rule mtext { font-size: 14px }
+  #choices kbd { border: 0; background: none; top: 3px; left: 1px }
+  .answers > div { flex-direction: column; gap: 2px; min-height: 92px }
+}
+@media (min-width:761px) and (max-height:810px) {
   header { padding: 9px 0 }
-  .hero { padding: 15px 0 }
-  #play, #setup { padding-block: 20px }
-  fieldset, .goal { margin-top: 12px }
-  .picker label { padding-block: 7px }
-  main[data-view=play] .dial { max-width: 325px }
-  #formula { height: 2.65em; font-size: 46px; margin-top: 14px }
-  #choices button { height: 76px }
-  #choices math:has(mfrac) { font-size: 22px }
-  .controls-head { min-height: 40px }
+  .hero { padding: 14px 0 }
+  h1 { font-size: 40px }
+  #play, #setup { padding-block: 23px }
+  fieldset { margin-top: 17px }
+  .picker label { padding-block: 8px; gap: 2px }
+  .goal { margin-top: 17px }
+  #start { min-height: 51px; margin-top: 11px }
+  figure { padding-block: 14px }
+  .dial, #circle[role=slider] { max-width: 315px }
+  #example .derivation { min-height: 62px }
+  #circle[role=slider] { max-width: 284px }
+  #guide { min-height: 100px; padding-top: 8px }
+  #formula { height: 2.65em; font-size: 48px; margin-top: 15px }
+  #choices button { height: 81px }
+  #choices math:has(mfrac) { font-size: 23px }
+  .controls-head, .correction-head { min-height: 43px }
   .podium { padding-block: 19px }
   #medal { width: 106px }
   #rank { font-size: 52px }
 }
-@media(max-width:760px) {
+@media (max-width:760px) {
   header, main, footer { width: min(calc(100% - 24px),560px) }
   header { padding: 9px 0 }
-  .brand { font-size: 16px }
+  .brand { font-size: 16px; gap: 7px }
   .brand svg { width: 26px; height: 26px }
-  .crumb { display: none }
-  .hero { padding: 14px 0; flex-wrap: wrap; gap: 9px }
-  h1 { font-size: clamp(22px,6.35vw,32px) }
-  #learn { font-size: 13px; min-height: 32px; padding: 4px 10px }
-  .layout { grid-template-columns: minmax(0,1fr); border-radius: 17px }
-  #setup { padding: 18px }
-  #setup > p { font-size: 13px; margin-top: 4px }
-  fieldset { margin-top: 14px }
-  legend { font-size: 14px; margin-bottom: 5px }
-  .picker label { font-size: 13px; padding: 9px 0 }
-  .goal { margin-top: 17px; font-size: 13px }
-  #bestBefore { font-size: 12px }
-  #start { min-height: 47px; margin-top: 12px }
-  figure { border-left: 0; border-top: 1px solid var(--edge); padding: 15px }
-  .dial-head { inset: 14px 16px auto }
-  .dial { width: min(100%,306px); margin-top: 21px }
-  #clues { font-size: 13px }
-  #guide { gap: 12px }
-  main[data-view=play] .hero { padding: 8px 0 }
-  main[data-view=play] h1 { font-size: 20px }
+  .utilities { gap: 4px }
+  .utilities button { font-size: 12px; padding: 6px 9px; gap: 5px }
+  .utilities .ico { width: 16px }
+  .wide, .crumb, .primary kbd, .shortcut span { display: none }
+  .hero { padding: 16px 0; gap: 6px }
+  h1 { font-size: clamp(20px,5.7vw,32px) }
+  #learn { font-size: 12px; min-height: 36px; padding: 4px 0 }
+  #learn .ico:first-child { width: 16px; margin-right: 5px }
+  #learn .ico:last-child { display: none }
+  .layout { grid-template-columns: minmax(0,1fr); border-radius: 19px }
+  #setup { padding: 19px }
+  #setupTitle { font-size: 21px; gap: 7px }
+  #setup > p { font-size: 13px; margin-top: 6px }
+  fieldset { margin-top: 16px }
+  legend { font-size: 14px; margin-bottom: 6px }
+  .picker { gap: 7px }
+  .picker label { font-size: 13px; padding: 8px 0 7px; gap: 3px; border-radius: 10px }
+  .picker .ico, .sample { height: 22px; font-size: 20px; line-height: 22px }
+  .goal { margin-top: 18px; font-size: 13px; gap: 6px }
+  #bestBefore { font-size: 12px; margin-top: 10px; gap: 3px }
+  #start { min-height: 49px; margin-top: 12px; font-size: 17px }
+  figure { padding: 17px; border-left: 0; border-top: 1px solid var(--edge) }
+  .dial-head { font-size: 14px }
+  #dialHint { font-size: 12px }
+  #angle { font-size: 26px; gap: 6px }
+  #angle math:has(mfrac) { font-size: 21px }
+  #angle .alternate { font-size: 18px }
+  #angleBack { left: -7px }
+  #angleForward { right: -7px }
+  #circle[role=slider] { width: min(100% - 76px,314px) }
+  #functions button { font-size: 20px }
+  #example .derivation { min-height: 65px }
+  #example .derivation math { font-size: clamp(16px,5.2vw,20px) }
+  #example small { font-size: 12px }
+  #study { font-size: 13px; margin-top: 10px; margin-bottom: -8px }
+  .sample math:has(mfrac) { font-size: 14px }
+  main:not([data-view=setup]) .hero { padding: 8px 0 }
+  main:not([data-view=setup]) h1 { font-size: 20px }
   #play { display: contents }
-  .play-head { order: 1; padding: 13px 13px 0 }
-  #formula { height: 2.55em; font-size: clamp(33px,4.9svh,44px); margin: 12px 0 0 }
-  #segments { margin-top: 8px; gap: 4px }
-  #segments i { height: 5px }
-  main[data-view=play] figure { order: 2; display: grid; grid-template-columns: 58% 42%; padding: 0 8px 0 0; border: 0; margin-top: 9px }
-  main[data-view=play] .dial { width: 100%; margin: 0; max-height: 29svh }
+  .play-head { order: 1; padding: 14px 15px 0 }
+  .status { font-size: 16px }
+  #step { font-size: 14px }
+  #step b { font-size: 19px }
+  #clock .ico { width: 18px }
+  #segments { margin-top: 9px; gap: 4px }
+  #segments li { height: 11px; border-radius: 4px }
+  #segments .ico { width: 12px; height: 11px }
+  #formula { height: 2.55em; font-size: clamp(35px,5.1svh,46px); margin: 13px 0 0 }
+  main[data-view=play] figure {
+    order: 2; display: grid; align-items: center; grid-template-columns: 57% 43%; padding: 0 8px 0 0; border: 0;
+    margin-top: 10px; height: clamp(163px,min(53vw,30svh),258px);
+  }
+  main[data-view=play] #dialArea { height: 100%; min-height: 0 }
+  main[data-view=play] .dial { position: absolute; width: 100%; height: 100% }
   main[data-view=play] .dial-head { display: none }
-  main[data-view=play] #guide { flex-direction: column; border: 0; padding: 0; gap: 8px; text-align: center; align-self: center }
-  main[data-view=play] #clues { font-size: 12px }
-  main[data-view=play] #clues small { font-size: 11px }
-  .play-body { order: 3; padding: 0 13px 16px }
-  .controls-head { min-height: 38px }
-  .shortcut { font-size: 11px }
-  #reward { font-size: 13px }
-  #choices { gap: 8px }
-  #choices button { height: clamp(65px,9svh,80px); padding: 3px 10px; font-size: 14px }
-  #choices kbd { border: 0; background: none; left: 1px; top: 1px; font-size: 11px }
-  #choices math:has(mfrac) { font-size: clamp(19px,2.7svh,22px) }
-  #feedback:not(:empty) { margin-top: 12px }
-  .receipt { padding: 14px }
-  #stats dd { font-size: 18px }
+  main[data-view=play] #guide {
+    display: grid; grid-template-rows: 56px 90px; justify-items: center; align-content: center;
+    border: 0; padding: 0; gap: 5px; text-align: center;
+  }
+  #clues { font-size: 13px; gap: 5px; justify-items: center }
+  #clues > span { gap: 4px }
+  #clues small { font-size: 12px; line-height: 1.55; text-wrap: balance }
+  #clues math { font-size: 17px }
+  .rule { font-size: 22px }
+  .rule mtext { font-size: 15px }
+  .reason { gap: 5px 9px; font-size: 13px }
+  .reason > span:first-child { min-width: 6em }
+  .play-body { order: 3; padding: 0 15px 18px }
+  .controls-head, .correction-head { min-height: 42px }
+  .shortcut, #reward, .correction-head { font-size: 13px }
+  #choices { gap: 10px }
+  #choices button { height: clamp(70px,9.6svh,90px); padding: 4px 10px; font-size: 15px; border-radius: 12px }
+  #choices kbd { border: 0; background: none; left: 1px; top: 1px; font-size: 12px }
+  #choices math:has(mfrac) { font-size: clamp(20px,2.7svh,24px) }
+  #feedback, #reviewWhy { font-size: 14px }
+  .answers > div { flex-direction: column; gap: 2px; min-height: 86px }
+  .answers { margin-bottom: 9px }
+  .answers math { font-size: 23px }
+  .answers math:has(mfrac) { font-size: 18px }
+  .derivation { font-size: 20px; gap: 4px; min-height: 52px }
+  .derivation math:has(mfrac) { font-size: clamp(16px,5.05vw,20px) }
+  #next { margin-top: 10px }
+  .receipt { padding: 16px }
+  #stats { margin-bottom: 10px }
+  #stats dd { font-size: 19px }
+  #stats dt { font-size: 12px }
   #stats small { font-size: 12px }
-  #track { grid-template-columns: repeat(5,minmax(0,1fr)) }
-  .podium { gap: 22px; padding: 22px 16px }
+  #target { font-size: 13px }
+  #track { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px }
+  #track button { padding: 4px 0 7px; font-size: 15px }
+  #track small { font-size: 11px }
+  #breakdown { gap: 12px; font-size: 13px }
+  #focusReview { padding: 9px 11px; font-size: 13px }
+  .podium { gap: 22px; padding: 24px 16px }
   #medal { width: 88px; flex: none }
   #rank { font-size: 43px }
   #medal small { font-size: 10px }
   #bestAfter { font-size: 12px; gap: 3px }
   .result-actions .primary { flex-basis: 100%; margin-bottom: 3px }
-  #review { padding: 14px }
-  #reviewTitle { font-size: 22px; gap: 5px }
+  .result-actions button { padding-inline: 9px; font-size: 13px }
+  .result-actions .primary { font-size: 16px }
+  #roundConditions { font-size: 12px }
+  dialog { padding: 15px }
+  #reviewTitle { font-size: 22px; gap: 5px; min-height: 53px }
   #reviewTitle small { font-size: 12px }
+  #reviewDiagram .dial { width: min(100%,272px,clamp(177px,92dvh - 558px,272px)) }
+  #reviewAnswers .answers > :only-child { flex-direction: row; min-height: 67px; gap: 14px }
   #review form { gap: 5px }
   #review form button { padding: 7px 8px; font-size: 13px }
   footer { font-size: 11px; flex-wrap: wrap; gap: 5px }
 }
-@media(max-width:460px), (min-width:761px) and (max-width:890px) {
-  .ranges span { display: block }
-  .ranges label { padding-block: 5px }
+
+@media (min-width:461px) {
+  .ranges label { column-gap: 8px }
 }
-@media(max-width:365px) {
-  #setup { padding-inline: 12px }
+@media (max-width:460px), (min-width:761px) and (max-width:890px) {
+  .ranges label { flex-direction: column; gap: 1px; padding: 5px 0 }
+}
+@media (max-width:365px) {
+  h1 { padding-right: 0 }
+  #setup, .receipt, figure { padding-inline: 12px }
+  .utilities button { padding: 5px 6px }
+  .utilities .ico { display: none }
+  h1 i { display: none }
+  #learn .ico:first-child { display: none }
   .picker label { font-size: 12px }
   .status, #step { font-size: 13px }
-  #reward { font-size: 11px }
-  .shortcut { font-size: 10px }
-  #guide { flex-direction: column; text-align: center }
-  #choices button { font-size: 12px }
+  .play-body, .play-head { padding-inline: 11px }
+  #clues, #reward, .shortcut, #dialHint { font-size: 12px }
+  #clues small { font-size: 11px }
+  #clues math { font-size: 15px }
+  #guide { gap: 6px }
+  #choices button { font-size: 13px }
   #medal { width: 74px }
   #finalScore { font-size: 36px }
   #summary { font-size: 18px }
+  #track small { font-size: 10px }
+  #stats dd { font-size: 16px }
+}
+/* Keep the start button in view on shorter screens without shrinking the math. */
+@media (min-width:761px) and (max-height:750px), (max-width:760px) and (max-height:700px) {
+  main[data-view=setup] .hero { padding-block: 9px }
+  #setup { padding-block: 14px }
+  fieldset { margin-top: 12px }
+  legend { margin-bottom: 4px }
+  .goal { margin-top: 12px }
+  #start { margin-top: 9px }
+  #study { margin-top: 5px }
+}
+@media (min-width:761px) and (max-height:650px), (max-width:760px) and (max-height:610px) {
+  body:has(main[data-view=setup]) header { padding-block: 4px }
+  main[data-view=setup] .hero { padding-block: 5px }
+  main[data-view=setup] h1 { font-size: min(5.7vw,30px) }
+  #setup { padding-block: 10px }
+  #setup > p { line-height: 1.45 }
+  fieldset { margin-top: 9px }
+  .picker:not(.ranges) label { padding-block: 7px 5px }
+  #start { min-height: 46px }
+  #circle[role=slider] { max-width: 254px }
+}
+@media (max-width:760px) and (max-height:720px) {
+  body:has(main[data-view=play]) header { padding: 4px 0; border-bottom: 0 }
+  main[data-view=play] .hero { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden }
+  .play-head { padding-top: 10px }
+  #formula { margin-top: 8px; height: 2.4em }
+  .controls-head, .correction-head { min-height: 36px }
+  #feedback { font-size: 13px }
+}
+/* On short phones, keep the drawing and answer comparison in view together. */
+@media (max-width:539px) and (max-height:800px) {
+  #review { padding: 10px 12px; max-height: 96dvh }
+  #reviewContent { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items: center; gap: 4px 8px }
+  #reviewContent > div:last-child { display: contents }
+  #reviewDiagram .dial { width: min(100%,210px) }
+  #equivalent { font-size: 16px; margin-bottom: 3px }
+  #reviewAnswers { margin: 4px 0 }
+  #reviewAnswers .answers { grid-template-columns: 1fr; margin: 0; gap: 6px }
+  #reviewAnswers .answers > div { min-height: 77px; font-size: 13px }
+  #reviewAnswers .answers > :only-child { flex-direction: column; gap: 2px }
+  #reviewWhy, #reviewLesson { grid-column: 1/-1 }
+  #reviewWhy .derivation { min-height: 54px; margin-top: 6px }
+  #reviewWhy .reason { min-height: 30px }
+  #reviewWhy .why { margin-top: 4px }
+  #reviewLesson { padding-block: 8px; margin: 0 }
+  #review form { margin-top: 3px; padding-top: 8px }
+}
+@media (max-width:539px) and (max-height:600px) {
+  #review { padding-block: 7px; max-height: 98dvh }
+  #review form { padding-top: 5px }
+  #reviewLesson { padding-block: 6px }
+}
+@media (orientation:landscape) and (max-height:540px) and (min-width:540px) {
+  #review { max-height: 98dvh; padding: 5px 12px }
+  #reviewTitle { gap: 10px; font-size: 20px; min-height: 45px; padding: 0 }
+  #reviewTitle math:has(mfrac) { font-size: 17px }
+  #reviewTitle small, #reviewWhy { font-size: 13px }
+  #reviewDiagram .dial { width: min(100%,240px,49dvh) }
+  #reviewAnswers, #reviewAnswers .answers, #reviewWhy .why { margin-block: 3px }
+  #reviewAnswers .answers > div { min-height: 55px; padding: 4px; flex-direction: row; gap: 6px; flex-wrap: wrap }
+  #reviewAnswers .answers small { font-size: 12px }
+  #reviewWhy .reason { display: inline-flex; margin-right: 10px; min-height: 32px; gap: 4px 8px }
+  #reviewWhy .reason > span:first-child { min-width: 0; font-size: 12px }
+  #reviewWhy .derivation { min-height: 48px; margin: 5px 0 0 }
+  #reviewLesson { margin: 0; padding-block: 6px; font-size: 13px }
+  #review form { margin-top: 3px; padding-top: 5px }
+  body:has(main[data-view=play]) header { padding: 3px 0; border-bottom: 0; width: calc(100% - 24px) }
+  main[data-view=play] { width: calc(100% - 20px) }
+  main[data-view=play] .hero { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden }
+  main[data-view=play] .layout { grid-template-columns: minmax(0,1.16fr) minmax(0,1fr) }
+  #play { display: flex; padding: 10px 13px 13px }
+  .play-head, .play-body { padding: 0 }
+  .status, #step, #step b { font-size: 14px }
+  #segments { margin-top: 5px }
+  #segments li { height: 9px }
+  #formula { font-size: 30px; height: 2.3em; margin-top: 6px }
+  #choices { gap: 7px }
+  #choices button { height: clamp(54px,16svh,74px); padding: 2px; font-size: 13px }
+  #choices kbd { display: none }
+  #choices math { font-size: 23px }
+  #choices math:has(mfrac) { font-size: 17px }
+  .controls-head, .correction-head { min-height: 31px }
+  .shortcut, #reward, .correction-head, #feedback { font-size: 12px }
+  main[data-view=play] figure { display: flex; height: auto; margin: 0; padding: 5px; border: 0 }
+  main[data-view=play] .dial-head { display: none }
+  main[data-view=play] #dialArea { height: auto }
+  main[data-view=play] .dial { position: static; width: auto; height: clamp(152px,53svh,265px) }
+  main[data-view=play] #guide { display: flex; gap: 12px; padding-top: 2px; min-height: 60px }
+  #clues { font-size: 12px; text-align: left; gap: 2px }
+  #clues small { display: none }
+  #clues math, #clues math:has(mfrac) { font-size: 15px }
+  .rule { font-size: 18px }
+  .rule mtext { font-size: 13px }
+  .answers > div { min-height: 66px; font-size: 13px }
+  .answers small { font-size: 12px }
+  .answers math:has(mfrac), .derivation math:has(mfrac) { font-size: 16px }
+  #next { min-height: 42px; margin-top: 6px; padding: 6px }
+}
+@media (orientation:landscape) and (max-height:440px) and (min-width:540px) {
+  #review[open] {
+    display: grid; grid-template-columns: minmax(0,1fr) auto 42px; grid-template-rows: auto minmax(0,1fr);
+    column-gap: 10px;
+  }
+  #review > div.row { display: contents }
+  #reviewTitle { grid-area: 1/1; gap: 7px }
+  #close { grid-area: 1/3 }
+  #review form { grid-area: 1/2; gap: 6px; margin: 0; padding: 0; border: 0 }
+  #review form button { padding: 6px 8px; font-size: 13px }
+  #reviewContent { grid-area: 2/1/3/-1 }
+  #reviewAnswers .answers > :only-child { min-height: 52px; padding-block: 1px }
+  #reviewWhy .reason { margin: -3px 5px -3px 0; padding-block: 4px; min-height: 34px }
+  #reviewWhy .derivation { padding-block: 2px; margin-top: 3px }
+  #reviewLesson { padding-block: 5px }
+}
+@media (max-height:350px) and (min-width:540px) {
+  #reviewAnswers, #reviewAnswers .answers { margin-block: 0 }
+  #reviewAnswers { padding-bottom: 5px }
+  #reviewAnswers .answers > div { min-height: 48px; padding-block: 0 }
+  #reviewWhy .reason { margin-block: -4px }
+  #reviewWhy .reason math { font-size: 16px }
+  #reviewWhy .why { margin-block: 2px; font-size: 12px; line-height: 1.55 }
+  #reviewWhy .derivation { min-height: 44px; padding-block: 0 }
+  #reviewLesson { padding-block: 3px }
+}
+@media (max-width:365px), (orientation:landscape) and (max-height:540px) {
+  #reviewAnswers .same-value math { font-size: 16px }
+}
+@media (max-width:340px) {
+  #reviewAnswers .same-value math { font-size: 15px }
+}
+
+/* Math Visual Trig Book is a renamed subset of NewCMMath-Book.otf (TeX Live 2025).
+   Original New Computer Modern by Antonis Tsolomitis, GUST Font License (LPPL 1.3c+).
+   Original package: https://mirrors.ctan.org/fonts/newcomputermodern.zip
+   License: https://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+   Changes: restricted to lesson characters and their layout variants using hb-subset,
+   retained OpenType MATH, renamed family and PostScript identifiers with FontTools.
+   No change to the outlines. Embedded so the lesson also works without a network. */
+@font-face {
+  font-family: "Math Visual Trig";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("data:font/otf;base64,T1RUTwANAIAAAwBQQ0ZGIDoJQoYAAAjsAAAtakdERUYAEQBhAAA2WAAAABZHUE9TcGhpkQAANnAAAABsR1NVQlEHbh0AADbcAAAAQE1BVEhoUUtKAAA3HAAAA2BPUy8yZgje9QAAAUAAAABgY21hcGxhSBkAAAcsAAABoGhlYWQe5vlaAAAA3AAAADZoaGVhD9UNPgAAARQAAAAkaG10eODvH38AADp8AAABfG1heHAAYVAAAAABOAAAAAZuYW1liWOi3wAAAaAAAAWMcG9zdP8nACgAAAjMAAAAIAABAAAABwAAJfP13l8PPPUACwPoAAAAANAvZaQAAAAA465Q3fvs9AwP+A3oAAAACAACAAAAAAAAAAEAAAMm/z4AyA/y++z9sA/4AAEAAAAAAAAAAAAAAAAAAABdAABQAABhAAAABAK4AZAABQAIAooCuwAAAIwCigK7AAAB3wAxAQIAAAIABQMAAAAAAAAAAACDAgAAQAIAAAAAAAAAUGZFZADAACD//wMm/z4AyA3oC/RgAACTDdQAAAGvAqsAIAAgAAIAAAALAIoAAwABBAkAAAE4AAAAAwABBAkAAQAgATgAAwABBAkAAgAIAVgAAwABBAkAAwBAAWAAAwABBAkABAAqAaAAAwABBAkABQAGAcoAAwABBAkABgAmAdAAAwABBAkABwCiAfYAAwABBAkACgG4ApgAAwABBAkADQBKBFAAAwABBAkADgBoBJoAKABDACkAIAAyADAAMQA5AC0AMgAwADIAMQAgAEEAbgB0AG8AbgBpAHMAIABUAHMAbwBsAG8AbQBpAHQAaQBzAC4AIAAKAFQAaABpAHMAIAB3AG8AcgBrACAAaQBzACAAcgBlAGwAZQBhAHMAZQBkACAAdQBuAGQAZQByACAAdABoAGUAIABHAFUAUwBUACAARgBvAG4AdAAgAEwAaQBjAGUAbgBzAGUAIAAtAC0AIABzAGUAZQAgAGgAdAB0AHAAOgAvAC8AdAB1AGcALgBvAHIAZwAvAGYAbwBuAHQAcwAvAGwAaQBjAGUAbgBzAGUAcwAvAEcAVQBTAFQALQBGAE8ATgBUAC0ATABJAEMARQBOAFMARQAuAHQAeAB0ACAAZgBvAHIAIABkAGUAdABhAGkAbABzAC4ATQBhAHQAaAAgAFYAaQBzAHUAYQBsACAAVAByAGkAZwBCAG8AbwBrAE0AYQB0AGgAIABWAGkAcwB1AGEAbAAgAFQAcgBpAGcAIABCAG8AbwBrACAAcwB1AGIAcwBlAHQAIAAxAC4AMABNAGEAdABoACAAVgBpAHMAdQBhAGwAIABUAHIAaQBnACAAQgBvAG8AawA0AC4AMABNAGEAdABoAFYAaQBzAHUAYQBsAFQAcgBpAGcALQBCAG8AbwBrAFAAbABlAGEAcwBlACAAcgBlAGYAZQByACAAdABvACAAdABoAGUAIABDAG8AcAB5AHIAaQBnAGgAdAAgAHMAZQBjAHQAaQBvAG4AIABmAG8AcgAgAHQAaABlACAAZgBvAG4AdAAgAHQAcgBhAGQAZQBtAGEAcgBrACAAYQB0AHQAcgBpAGIAdQB0AGkAbwBuACAAbgBvAHQAaQBjAGUAcwAuAE0AbwBkAGkAZgBpAGUAZAAgAHMAdQBiAHMAZQB0ACAAbwBmACAATgBlAHcAQwBNAE0AYQB0AGgALQBCAG8AbwBrAC4AbwB0AGYAIAAoAE4AZQB3ACAAQwBvAG0AcAB1AHQAZQByACAATQBvAGQAZQByAG4ALAAgAEEAbgB0AG8AbgBpAHMAIABUAHMAbwBsAG8AbQBpAHQAaQBzACkALgAgAEwAaQBtAGkAdABlAGQAIAB0AG8AIAB0AHIAaQBnAG8AbgBvAG0AZQB0AHIAeQAgAGwAZQBzAHMAbwBuACAAZwBsAHkAcABoAHMAIAB3AGkAdABoACAAbQBhAHQAaAAgAGwAYQB5AG8AdQB0ACAAYQBuAGQAIAByAGUAbgBhAG0AZQBkAC4AIABVAG4AbQBvAGQAaQBmAGkAZQBkACAAcwBvAHUAcgBjAGUAOgAgAGgAdAB0AHAAcwA6AC8ALwBtAGkAcgByAG8AcgBzAC4AYwB0AGEAbgAuAG8AcgBnAC8AZgBvAG4AdABzAC8AbgBlAHcAYwBvAG0AcAB1AHQAZQByAG0AbwBkAGUAcgBuAC4AegBpAHAARwBVAFMAVAAgAEYAbwBuAHQAIABMAGkAYwBlAG4AcwBlACwAIABMAFAAUABMACAAMQAuADMAYwAgAG8AcgAgAGwAYQB0AGUAcgBoAHQAdABwAHMAOgAvAC8AdAB1AGcALgBvAHIAZwAvAGYAbwBuAHQAcwAvAGwAaQBjAGUAbgBzAGUAcwAvAEcAVQBTAFQALQBGAE8ATgBUAC0ATABJAEMARQBOAFMARQAuAHQAeAB0AAAABAAAAAMAAAEYAAAABAAAACQAAwABAAABGAADAAoAAAAkAAwAAAAAAPQAAAAAAAAAEwAAACAAAAA/AAAAAQAAAFAAAABQAAAAIQAAAGEAAABhAAAAIgAAAGMAAABjAAAAIwAAAGkAAABpAAAAJAAAAG4AAABvAAAAJQAAAHIAAAB0AAAAJwAAAHgAAAB5AAAAKgAAALAAAACwAAAALAAAA7gAAAO4AAAALQAAA8AAAAPAAAAALgAAIhIAACISAAAALwAAIhgAACIYAAAAMAAAIhoAACIaAAAAMQAB1EMAAdRDAAAAOQAB1F8AAdRfAAAAOgAB1GUAAdRmAAAAOwAB1wMAAdcDAAAAPQAB1wsAAdcLAAAAPgAEAIgAAAAeABAAAwAOAD8AUABhAGMAaQBvAHQAeQCwA7gDwCISIhgiGv//AAAAIABQAGEAYwBpAG4AcgB4ALADuAPAIhIiGCIa////4f/R/8H/wP+7/7f/tf+y/3z8dfxu3h3eGN4XAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAP8kACgAAAAAAAAAAAAAAAAAAAAAAAAAAAEABAIAAQEBFE1hdGhWaXN1YWxUcmlnLUJvb2sAAQEBLfhOAPhPAfhQAvhRA/gVBPuEDAOzDASLHPQMHAnVHA3oBfrCD8kcJsAS+u0RADcCAAEABgAIAA8AFgAdACQAKwAyADkAQABHAE0AUwBZAF8AZQBrAHcAhACQAJ0AqQC2AMIAzwDbAOgA9AEBAQ0BGgEjASsBMwE7AUMBSwFTAVsBYwFrAXQBfAGEAY4BmAGiAawBtgHAAcoBzwNIA10DbXRoZXRhcGl1bmkyMjE4cmFkaWNhbHVuaTIzOUJ1bmkyMzlDdW5pMjM5RHVuaTIzOUV1bmkyMzlGdW5pMjNBMHVuaTIzQjd1MUQ0NDN1MUQ0NUZ1MUQ0NjV1MUQ0NjZ1MUQ3MDN1MUQ3MEJwYXJlbmxlZnQudjFwYXJlbnJpZ2h0LnYxcGFyZW5sZWZ0LnYycGFyZW5yaWdodC52MnBhcmVubGVmdC52M3BhcmVucmlnaHQudjNwYXJlbmxlZnQudjRwYXJlbnJpZ2h0LnY0cGFyZW5sZWZ0LnY1cGFyZW5yaWdodC52NXBhcmVubGVmdC52NnBhcmVucmlnaHQudjZwYXJlbmxlZnQudjdwYXJlbnJpZ2h0LnY3bWludXMubGZ0bWludXMuZXhtaW51cy5ydHNsYXNoLnYxc2xhc2gudjJzbGFzaC52M3NsYXNoLnY0c2xhc2gudjVzbGFzaC52NnNsYXNoLnY3ZXF1YWwubGZ0ZXF1YWwuZXhlcXVhbC5ydHJhZGljYWwuZXhyYWRpY2FsLnRwcmFkaWNhbC52MXJhZGljYWwudjJyYWRpY2FsLnYzcmFkaWNhbC52NHJhZGljYWwudjU3LjAuMShDKSAyMDE5LTIwMjEgQW50b25pcyBUc29sb21pdGlzLiAKVGhpcyB3b3JrIGlzIHJlbGVhc2VkIHVuZGVyIHRoZSBHVVNUIEZvbnQgTGljZW5zZSAtLSBzZWUgaHR0cDovL3R1Zy5vcmcvZm9udHMvbGljZW5zZXMvR1VTVC1GT05ULUxJQ0VOU0UudHh0IGZvciBkZXRhaWxzLiBNb2RpZmllZCBzdWJzZXQgb2YgTmV3Q01NYXRoLUJvb2sub3RmIChOZXcgQ29tcHV0ZXIgTW9kZXJuLCBBbnRvbmlzIFRzb2xvbWl0aXMpLiBMaW1pdGVkIHRvIHRyaWdvbm9tZXRyeSBsZXNzb24gZ2x5cGhzIHdpdGggbWF0aCBsYXlvdXQgYW5kIHJlbmFtZWQuIFVubW9kaWZpZWQgc291cmNlOiBodHRwczovL21pcnJvcnMuY3Rhbi5vcmcvZm9udHMvbmV3Y29tcHV0ZXJtb2Rlcm4uemlwTWF0aCBWaXN1YWwgVHJpZyBCb29rTWF0aCBWaXN1YWwgVHJpZwAAAQABBgBoAAAJFwAxAABCAABEAABKAABPAQBTAgBZAQChAAGHAQCmAAGJMABhAgABACMAJgBeAKABkQJ2A8AExQTsBVIFuQZcBqIG6Ab9BwwHGweVB/AIfwk6CaMKbwstC5IMQgz0DQ4NcA17DbsNyQ5ODm4O/w8cD3oQHBA1ELIQ1RElEeMR9hIvErwTQxNlE38TiBPaE+8UOxSGFJsU7RUaFTUV1RapF3UX/RiKGPEZWBnDGi4apBsaG5YcEhyQHQ4dih4GHosfDx8tH0EfYB9vH38fkB+iH7Efvh/LH+QgBCA4IEogbCCnIOMhGyFgIaEii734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") format("opentype");
 }
 </style>
 </head>
 <body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m5.8 2.2L20 6m-8 8 3-4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5m9-6h4v1q0 5-5 5m-4 2v6m-5 0h10"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 12h7V5.6L12 12zM2.5 12h9M12 2.5v19"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-2 2-1l14 8q1.6 1 0 2L7 21q-2 1-2-1z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+</svg>
 <header>
   <div class="row">
     <a class="brand" href="../index.html">
@@ -510,27 +912,31 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
     </a>
     <span class="crumb" id="subject">数学Ⅱ　／　三角関数</span>
   </div>
-  <button id="sound" type="button" aria-pressed="false">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 9h4l5-4v14l-5-4H3z"/>
-      <path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
-      <path class="off" d="m16 10 5 5m0-5-5 5"/>
-    </svg>
-    <span id="soundText">効果音 OFF</span>
-  </button>
+  <div class="row utilities">
+    <button id="help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12.5 12 14m0 3v.1"/></svg>遊び方</button>
+    <button id="sound" type="button" aria-pressed="false">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+        <path class="off" d="m16 10 5 5m0-5-5 5"/>
+      </svg>
+      <span id="soundText">効果音 OFF</span>
+    </button>
+    <button id="pause" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>中断</button>
+  </div>
 </header>
 <main id="game" data-view="setup">
   <div class="hero">
-    <h1>三角関数<span>タイムアタック</span></h1>
-    <a class="action" id="learn" href="trig-circle-guide.html">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12h7V6.5L12 12zM3 12h9V3"/></svg>
-      円を回して予習する →
+    <h1>三角関数<span>タイムアタック</span><i aria-hidden="true"></i></h1>
+    <a id="learn" href="trig-circle-guide.html">
+      <svg class="ico" aria-hidden="true"><use href="#i-circle"/></svg>単位円で予習<span class="wide">する</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
   </div>
   <div class="layout">
-    <section id="setup">
-      <h2>10問、何秒で解ける？</h2>
-      <p>正解したらすぐ次の問題へ。間違えたら時計が止まるので、図を見ながらじっくり確認しよう。</p>
+    <section id="setup" aria-labelledby="setupTitle">
+      <h2 id="setupTitle" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-watch"/></svg>10問、何秒で解ける？</h2>
+      <p>答えは4択。間違えると時計が止まるので、図を見ながら考え方を確認しよう。</p>
       <fieldset>
         <legend>出題範囲</legend>
         <div class="picker ranges">
@@ -541,61 +947,71 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
       <fieldset>
         <legend>角度の表示</legend>
         <div class="picker">
-          <label><input type="radio" name="mode" value="deg" checked>度数法</label>
-          <label><input type="radio" name="mode" value="rad">弧度法</label>
-          <label><input type="radio" name="mode" value="mix">ランダム</label>
+          <label><input type="radio" name="mode" value="deg" checked><span class="sample" aria-hidden="true"><math><mn>60</mn><mo>°</mo></math></span>度数法</label>
+          <label><input type="radio" name="mode" value="rad"><span class="sample" aria-hidden="true"><math><mfrac><mi>π</mi><mn>3</mn></mfrac></math></span>弧度法</label>
+          <label><input type="radio" name="mode" value="mix">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h3c6 0 8 12 14 12h3m-4-4 4 4-4 4M2 18h3q2 0 4.4-3M14.5 9Q17 6 19 6h3m-4-4 4 4-4 4"/></svg>ランダム
+          </label>
         </div>
       </fieldset>
       <fieldset>
         <legend>解答中のヒント</legend>
         <div class="picker">
-          <label><input type="radio" name="hint" value="full" checked>図＋数値</label>
-          <label><input type="radio" name="hint" value="circle">図のみ</label>
-          <label><input type="radio" name="hint" value="none">なし</label>
+          <label><input type="radio" name="hint" value="full" checked>
+            <svg class="ico" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 20 19 4v16ZM13 20v-5h6m5-9 2-2v8m-2 0h4"/></svg>図＋数値
+          </label>
+          <label><input type="radio" name="hint" value="circle"><svg class="ico" aria-hidden="true"><use href="#i-circle"/></svg>図のみ</label>
+          <label><input type="radio" name="hint" value="none">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10 5q7-1 12 7l-2 3m-3 2q-8 6-15-5 1-3 4-5m4 3a3 3 0 0 0 4 4"/></svg>なし
+          </label>
         </div>
       </fieldset>
-      <div class="goal">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1q0 5 5 5m9-6h4v1q0 5-5 5m-4 2v6m-5 0h10"/></svg>
-        30秒以内に全問正解で S ランク
-      </div>
+      <div class="goal"><svg class="ico" aria-hidden="true"><use href="#i-cup"/></svg><span>30秒以内に全問正解で <b>S ランク</b></span></div>
+      <button class="primary" id="start"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>10問に挑戦<kbd>Enter</kbd></button>
       <div id="bestBefore" aria-live="polite" hidden></div>
-      <button class="primary" id="start">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3.5v17l14-8.5z"/></svg>
-        10問に挑戦
-      </button>
+      <button id="study"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>時間を計らずに練習する</button>
     </section>
-    <section id="play" hidden>
+    <section id="play" aria-label="タイムアタック" hidden>
       <div class="play-head">
         <div class="row status">
           <span id="step"></span>
-          <span id="clock">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m5.8 2.2L20 6m-8 8 3-4"/></svg>
+          <span id="clock" role="timer">
+            <svg class="ico" aria-hidden="true"><use href="#i-watch"/></svg>
             <span id="elapsed"></span>
           </span>
           <span id="points"></span>
         </div>
-        <div id="segments" aria-hidden="true"></div>
+        <ol id="segments" aria-label="解答状況"></ol>
         <h2 id="formula" tabindex="-1"></h2>
       </div>
       <div class="play-body">
-        <div class="row controls-head">
-          <p class="shortcut">数字キー・テンキーの 1〜4 で解答</p>
-          <output id="reward" aria-live="polite"></output>
+        <div id="answerArea">
+          <div class="row controls-head">
+            <p class="shortcut">値を選ぼう<span>　数字キー 1〜4</span></p>
+            <output id="reward" aria-live="polite"></output>
+          </div>
+          <div id="choices"></div>
         </div>
-        <div id="choices"></div>
-        <div id="feedback" aria-live="polite"></div>
-        <button class="primary" id="next" hidden><span id="nextText">次の問題へ</span><kbd>Enter</kbd> →</button>
+        <div id="correction" hidden>
+          <div class="row correction-head"><strong id="verdict"></strong><span id="timeNote"></span></div>
+          <div id="feedback" aria-live="polite"></div>
+          <button class="primary" id="next"><span id="nextText">次の問題へ</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><kbd>Enter</kbd></button>
+        </div>
       </div>
     </section>
     <figure id="panel">
-      <figcaption class="dial-head"><strong id="panelTitle">ヒントの見本</strong><span id="angle"></span></figcaption>
-      <p id="previewNotice" hidden><strong>ヒントなしで挑戦</strong><span>間違えたときに図と解説が表示されます。</span></p>
+      <figcaption class="dial-head">
+        <div><strong id="panelTitle">円を回して練習</strong><span id="dialHint">光る点を動かしてみよう</span></div>
+        <div id="angle"></div>
+      </figcaption>
+      <div id="dialArea">
+        <button id="angleBack" aria-label="前の角度"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
       <svg id="circle" class="dial" viewBox="-165 -165 330 330" role="img">
         <defs>
           <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="127" y1="0" x2="-127" y2="-60">
-            <stop stop-color="#8c79fb"/><stop offset=".55" stop-color="#74c8ff"/><stop offset="1" stop-color="#72eddb"/>
+            <stop stop-color="#a794ff"/><stop offset=".55" stop-color="#7ed9ff"/><stop offset="1" stop-color="#55f5d9"/>
           </linearGradient>
-          <radialGradient id="face"><stop stop-color="#243c58"/><stop offset="1" stop-color="#17243b"/></radialGradient>
+          <radialGradient id="face"><stop stop-color="#253e60"/><stop offset="1" stop-color="#10213c"/></radialGradient>
           <radialGradient id="light"><stop stop-color="#ffe2a3" stop-opacity=".7"/><stop offset="1" stop-color="#ffbd50" stop-opacity="0"/></radialGradient>
           <pattern id="grid" width="31.75" height="31.75" patternUnits="userSpaceOnUse">
             <path d="M31.75 0H0V31.75" fill="none" stroke="#7999bc" stroke-opacity=".29" stroke-width=".8"/>
@@ -604,9 +1020,10 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
             <path d="M0 0L10 5L0 10Z" fill="var(--gold)"/>
           </marker>
         </defs>
-        <circle r="147" fill="none" stroke="#46567f" stroke-opacity=".55" stroke-width=".8"/>
+        <circle r="148" fill="#0e1a30" fill-opacity=".6" stroke="#617dad" stroke-opacity=".55" stroke-width=".8"/>
         <circle r="127" fill="url(#face)" stroke="#7b95b3" stroke-width="1.3"/>
         <circle r="127" fill="url(#grid)"/>
+        <path id="outerTrail" stroke="url(#sweep)" opacity=".76" stroke-width="1.6" fill="none"/>
         <g id="scale"></g>
         <path d="M-150 0H150M0 -150V150" stroke="#97aec7" stroke-width="1.2"/>
         <path d="M0 0H150" stroke="#c2d1e3" stroke-width="1.6"/>
@@ -615,12 +1032,22 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
         <g id="shapes"></g>
         <g id="labels"></g>
         <g id="handle">
-          <circle r="21" fill="url(#light)"/>
-          <circle r="8.2" fill="#172036" stroke="#ffca72" stroke-width="1.7"/>
+          <circle r="25" fill="url(#light)"/>
+          <circle r="9" fill="#172036" stroke="#ffca72" stroke-width="1.7"/>
           <circle r="4.5" fill="#fff1c7"/>
         </g>
       </svg>
-      <div id="guide">
+        <button id="angleForward" aria-label="次の角度"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <div id="warmup">
+        <div id="functions" role="group" aria-label="練習する関数">
+          <button data-fn="sin" aria-pressed="true"><math><mi>sin</mi></math></button>
+          <button data-fn="cos" aria-pressed="false"><math><mi>cos</mi></math></button>
+          <button data-fn="tan" aria-pressed="false"><math><mi>tan</mi></math></button>
+        </div>
+        <div id="example" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <div id="guide" hidden>
         <div class="rule" id="rule"></div>
         <div id="clues"></div>
       </div>
@@ -704,32 +1131,68 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
       <div class="receipt">
         <dl id="stats">
           <div><dt>正解</dt><dd id="correctCount"></dd></div>
-          <div><dt>解答時間</dt><dd id="finishTime"></dd></div>
+          <div><dt id="totalLabel">解答時間</dt><dd id="finishTime"></dd></div>
           <div><dt>最高連続正解</dt><dd id="maxCombo"></dd></div>
         </dl>
-        <p id="roundConditions"></p>
         <p id="target"></p>
-        <div class="result-head"><strong>各問の結果</strong><span id="reviewHint">問題を選んで解説を見る</span></div>
+        <div class="result-head row"><h3>各問の結果</h3><span>選ぶと解説を表示</span></div>
         <ol id="track"></ol>
         <div id="breakdown"></div>
+        <button id="focusReview"></button>
         <div class="result-actions">
-          <button class="primary" id="again">もう一度10問に挑戦</button>
+          <button class="primary" id="again"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>もう一度10問に挑戦</button>
           <button id="retry">間違えた問題に再挑戦</button>
+          <button id="original" hidden>元の結果へ</button>
           <button id="reset">設定に戻る</button>
         </div>
+        <p id="roundConditions"></p>
       </div>
     </section>
   </div>
 </main>
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <div class="row">
+    <h2 id="rulesTitle">遊び方</h2>
+    <button class="close" aria-label="閉じる" autofocus><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <p>全10問。4つの答えから選びます。正解するとすぐ次の問題へ。間違えたら時計が止まるので、図と式を確かめてから進もう。</p>
+  <p>「数Ⅰの復習」は円の上半分、「数Ⅱ」は円を1周する範囲です。「ランダム」では度数法と弧度法が5問ずつ登場します。ヒントは解答中だけの設定です。</p>
+  <p>「時間を計らずに練習する」では、正解した問題も1問ずつ解説を読めます。得点とランクは付きません。</p>
+  <h3>図の読み方</h3>
+  <p><i class="ref-mark" aria-hidden="true"></i>基準角は、半径と <math><mi>x</mi></math> 軸がつくる小さい方の角です。この角から、<b class="base">横</b>、<b class="height">縦</b>、<b class="radius">斜辺</b>の順に辺の比を考えます。左向きは横に、下向きは縦にマイナスを付けます。斜辺はいつも正です。</p>
+  <p>軸の上では、半径1の円で終点の座標を読みます。<math><mi>cos</mi></math> は横、<math><mi>sin</mi></math> は縦、<math><mi>tan</mi></math> は縦を横で割った値です。横が0のとき、<math><mi>tan</mi></math> は定義されません。</p>
+  <h3>ランクと得点</h3>
+  <dl class="rank-list">
+    <div><dt>S</dt><dd>全問正解<br>30秒以内</dd></div>
+    <div><dt>A</dt><dd>8問以上<br>Sを除く</dd></div>
+    <div><dt>B</dt><dd>6〜7問<br>正解</dd></div>
+    <div><dt>C</dt><dd>0〜5問<br>正解</dd></div>
+  </dl>
+  <p>正解は最大120点。1秒ごとに6点ずつ減り、10秒以降は60点です。誤答は−100点。30秒を過ぎても最後まで解けます。</p>
+  <p>最高得点と全問正解の最速タイムは、このブラウザーに設定ごとに保存します。間違えた問題は時間を計らずに解き直せます。復習は記録の対象外です。</p>
+  <h3>キーボード操作</h3>
+  <p>1〜4 で解答、Enter で開始・次の問題へ。Esc で中断、左右の矢印で円の角度や解説の問題を変えられます。</p>
+  <form method="dialog"><button class="primary">閉じる</button></form>
+</dialog>
+<dialog id="pauseMenu" aria-labelledby="pauseTitle">
+  <h2 id="pauseTitle">一時停止中</h2>
+  <p id="pauseInfo"></p>
+  <button class="primary" id="resume" autofocus><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>続ける</button>
+  <button id="leave">この回をやめて設定に戻る</button>
+</dialog>
 <dialog id="review" aria-labelledby="reviewTitle">
   <div class="row">
-    <h2 id="reviewTitle"></h2>
-    <button id="close" aria-label="閉じる">✕</button>
+    <h2 id="reviewTitle" tabindex="-1"></h2>
+    <button class="close" id="close" aria-label="閉じる"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
-  <div id="reviewAnswers"></div>
-  <div id="reviewDiagram"></div>
-  <div id="reviewWhy"></div>
-  <a id="reviewLesson" target="_blank" rel="noopener">この角を円で確かめる ↗</a>
+  <div id="reviewContent" tabindex="0" role="region" aria-label="図と解き方">
+    <div id="reviewDiagram"><div id="equivalent"></div></div>
+    <div>
+      <div id="reviewAnswers"></div>
+      <div id="reviewWhy" aria-live="polite"></div>
+      <a id="reviewLesson" target="_blank" rel="noopener">この角を単位円で確かめる ↗</a>
+    </div>
+  </div>
   <form method="dialog" class="row">
     <button type="button" id="prevReview">← 前の問</button>
     <button autofocus>結果に戻る</button>
@@ -738,11 +1201,12 @@ main[data-view=play] .layout:has(#panel[hidden]) #play { justify-content: center
 </dialog>
 <footer>
   <a href="https://github.com/yosu64/math-visual">© 2026 shibasaki / Math Visual</a>
-  <span>更新日 <time datetime="2026-12-18">2026年12月18日</time></span>
+  <span>更新日 <time datetime="2026-12-19">2026年12月19日</time></span>
 </footer>
 <script>
-const $ = id => document.getElementById(id);
+// Pure round rules. The timer and the diagram both use the same exact value table.
 const angles = [0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360];
+const upperAngles = angles.filter(a=>a<=180);
 const radians = ['0','π/6','π/4','π/3','π/2','2π/3','3π/4','5π/6','π','7π/6','5π/4','4π/3','3π/2','5π/3','7π/4','11π/6','2π'];
 const funcs = ['sin','cos','tan'];
 function reference(a){return Math.min(a%180,180-a%180)}
@@ -758,36 +1222,148 @@ const base = {
   tan: ['0','1/√3','1','√3','定義されない']
 };
 function value(fn,a){
-  const half = a%180, ref = Math.min(half,180-half);
+  const half = a%180, ref = reference(a);
   const magnitude = base[fn][[0,30,45,60,90].indexOf(ref)];
   const negative = fn==='sin' ? a>180 : fn==='cos' ? a>90 && a<270 : half>90;
   return negative && magnitude!=='0' && magnitude!=='定義されない' ? '−'+magnitude : magnitude;
 }
-function tokens(expression){
-  return String(expression).match(/√[23]|[0-9]+|sin|cos|tan|[A-Za-z]|[^ ]/g).map(t=>{
-    if(t.startsWith('√'))return '<msqrt><mn>'+t.slice(1)+'</mn></msqrt>';
-    if(/^\d/.test(t))return '<mn>'+t+'</mn>';
-    if(/^(sin|cos|tan)$/.test(t))return '<mi mathvariant="normal">'+t+'</mi>';
-    if(/^[A-Za-zπ]$/.test(t))return '<mi>'+t+'</mi>';
-    return '<mo>'+t+'</mo>';
-  }).join('');
+function rationalized(v) {
+  const match=/^(−?)1\/√([23])$/.exec(v);
+  return match ? match[1]+'√'+match[2]+'/'+match[2] : null;
 }
-const wrapMath=content=>'<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'+content+'</mrow></math>';
-const expr=text=>wrapMath(tokens(text));
-const frac=(n,d)=>'<mfrac><mrow>'+tokens(n)+'</mrow><mrow>'+tokens(d)+'</mrow></mfrac>';
-function math(s){
-  if(s==='定義されない')return s;
-  if(!s.includes('/'))return expr(s);
-  const negative=s.startsWith('−');
-  const [n,d]=(negative?s.slice(1):s).split('/');
-  return wrapMath((negative?tokens('−'):'')+frac(n,d));
-}
-function refLabel(q){const r=reference(q.a);return q.label.endsWith('°')?r+'°':radians[angles.indexOf(r)]}
 function shuffle(items){
   const copy=[...items];
   for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
   return copy;
 }
+
+const DEG = 'deg', RAD = 'rad';
+const otherUnit = unit => unit===DEG ? RAD : DEG;
+const labelFor = (a,unit) => unit===DEG ? a+'°' : radians[angles.indexOf(a)];
+const question = (fn,a,unit) => ({fn,a,unit,label:labelFor(a,unit)});
+const refLabel = q => labelFor(reference(q.a),q.unit);
+// Japanese readouts put the denominator first. A slash alone loses that order.
+function spoken(s) {
+  const atom=str=>str.replace('√','ルート').replace('π','パイ').replace('°','度');
+  const [n,d]=s.replace('−','').split('/');
+  return (s.startsWith('−')?'マイナス ':'')+(d?atom(d)+'分の':'')+atom(n);
+}
+const readQuestion = q => ({sin:'サイン',cos:'コサイン',tan:'タンジェント'})[q.fn]+' '+spoken(q.label);
+const opposite = v => v==='0' || v==='定義されない' ? v : v.startsWith('−') ? v.slice(1) : '−'+v;
+const hundredths = ms => Math.ceil(ms/10);
+const seconds = ms => (hundredths(ms)/100).toFixed(2);
+const timePoints = ms => Math.max(60,120-6*Math.floor(ms/1000));
+function rankFor(correct,ms) {
+  return correct===10 && ms<=30000 ? 'S' : correct>=8 ? 'A' : correct>=6 ? 'B' : 'C';
+}
+function roundTime(previousMs,duration) {
+  // Rounding the cumulative clock keeps displayed splits additive at the 30 s boundary.
+  const totalMs=Math.round((previousMs+duration)*1000)/1000;
+  return {totalMs, splitMs:10*(hundredths(totalMs)-hundredths(previousMs))};
+}
+
+function makeDeck(mode,half=false) {
+  // Three different axes, one per function. 0° and 360° share the same ray.
+  const axes=half ? shuffle([0,90,180]) : shuffle([Math.random()<.5 ? 0 : 360,90,180,270]).slice(0,3);
+  const items=shuffle(funcs).map((fn,i)=>({fn,a:axes[i]}));
+  // Cycle through the selected quadrants and all three standard triangles.
+  const refs=shuffle([30,45,60]);
+  const quadrants=shuffle(half ? [0,1] : [0,1,2,3]);
+  // Keep a given function from drawing the same reference angle all three times.
+  const first=shuffle(funcs);
+  const shift=Math.random()<.5 ? 1 : 2;
+  const second=first.slice(shift).concat(first.slice(0,shift));
+  const order=[...first,...second], last=shuffle(funcs)[0];
+  if (!half) order.push(last);
+  order.forEach((fn,i)=>{
+    const k=quadrants[i%quadrants.length], ref=refs[i%3];
+    const a=k*90+(k%2===0 ? ref : 90-ref);
+    items.push({fn,a});
+  });
+  const units=mode==='mix' ? shuffle([DEG,RAD,DEG,RAD,DEG,RAD,DEG,RAD,DEG,RAD]) : Array(10).fill(mode);
+  const questions=shuffle(items);
+  if (half) {
+    // Nine angles. The first six contain at least three triangles and at most two per function.
+    const earlier=questions.slice(0,6).filter(q=>q.a%90 && q.fn!==last);
+    questions.push({fn:last,a:shuffle(earlier)[0].a});
+  }
+  return questions.map(({fn,a},i)=>question(fn,a,units[i]));
+}
+
+function optionsFor(q) {
+  if (q.a%90===0) {
+    const fourth=q.fn==='tan' ? '定義されない' : shuffle(['1/2','1/√2','√3/2'])[0];
+    return shuffle(['−1','0','1',fourth]);
+  }
+  // Two magnitudes with both signs. A lone opposite-sign pair would give away the magnitude.
+  const correct=value(q.fn,q.a);
+  const alternatives=base[q.fn].slice(1,4).filter(v=>v!==correct.replace('−',''));
+  const other=shuffle(alternatives)[0];
+  return shuffle([correct,opposite(correct),other,opposite(other)]);
+}
+
+function mistake(q,selected) {
+  const answer=value(q.fn,q.a);
+  if (answer===selected) return '';
+  if (q.a%90===0) return 'axis';
+  if (selected===opposite(answer)) return 'sign';
+  if (q.fn!=='tan' && selected===value(q.fn==='sin'?'cos':'sin',q.a)) return 'coordinate';
+  if (q.fn==='tan' && reference(q.a)!==45) {
+    const reciprocal=value('tan',90-reference(q.a));
+    if (selected===(answer.startsWith('−')?opposite(reciprocal):reciprocal)) return 'reciprocal';
+  }
+  return 'ratio';
+}
+
+function tokens(expression){
+  return String(expression).match(/√[23]|[0-9]+|sin|cos|tan|[A-Za-z]|[^ ]/g).map(t=>{
+    if(t.startsWith('√'))return '<msqrt><mn>'+t.slice(1)+'</mn></msqrt>';
+    if(/^\d/.test(t))return '<mn>'+t+'</mn>';
+    if(/^(sin|cos|tan)$/.test(t))return '<mi mathvariant="normal">'+t+'</mi>';
+    if(/^[A-Za-zπθ]$/.test(t))return '<mi>'+t+'</mi>';
+    return '<mo>'+t+'</mo>';
+  }).join('');
+}
+const wrapMath=content=>'<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow>'+content+'</mrow></math>';
+const expr=text=>wrapMath(tokens(text));
+// Extend the rule slightly past the ink, especially for 1/2 and negative fractions.
+const fractionRow=ml=>'<mrow><mspace width=".095em"/>'+ml+'<mspace width=".095em"/></mrow>';
+const fraction=(n,d)=>'<mfrac>'+fractionRow(n)+fractionRow(d)+'</mfrac>';
+const frac=(n,d)=>fraction(tokens(n),tokens(d));
+function operand(s){
+  if(!s.includes('/'))return tokens(s);
+  const negative=s.startsWith('−');
+  const [n,d]=(negative?s.slice(1):s).split('/');
+  return (negative?tokens('−'):'')+frac(n,d);
+}
+function math(s) {
+  return s==='定義されない' ? '<span class="undefined">'+s+'</span>' : wrapMath(operand(s));
+}
+function trig(fn,angle) {
+  return tokens(fn)+'<mspace width=".17em"/>'+operand(angle);
+}
+function formula(q,ask=false) {
+  return wrapMath(trig(q.fn,q.label)+(ask?'<mo>=</mo><mo class="unknown">?</mo>':''));
+}
+function solvedFormula(q) {
+  const answer=value(q.fn,q.a);
+  if (answer==='定義されない') return formula(q)+'<span class="undefined">は定義されない</span>';
+  return wrapMath(trig(q.fn,q.label)+tokens('=')+'<mrow class="answer-value">'+operand(answer)+'</mrow>');
+}
+const $ = id => document.getElementById(id);
+const icon = name => '<svg class="ico" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+const mode = () => document.querySelector('[name=mode]:checked').value;
+const hint = () => document.querySelector('[name=hint]:checked').value;
+const halfCircle = () => document.querySelector('[name=range]:checked').value==='180';
+const dialAngles = () => halfCircle() ? upperAngles : angles;
+function rangeLabel() {
+  return halfCircle() ? '数Ⅰの復習（'+$('halfRange').textContent+'）' : '数Ⅱ（'+$('fullRange').textContent+'）';
+}
+function guideUrl(unit,angle) {
+  return 'trig-circle-guide.html?unit='+unit+(halfCircle()?'&range=180':'')+(angle==null?'':'&angle='+angle);
+}
+const units = {deg:'度数法', rad:'弧度法', mix:'ランダム（度数法・弧度法）'};
+const hints = {full:'図＋数値', circle:'図のみ', none:'ヒントなし'};
 const point = (degrees, radius = 127) => {
   const t = degrees * Math.PI / 180;
   return [radius * Math.cos(t), -radius * Math.sin(t)];
@@ -805,33 +1381,53 @@ $('scale').innerHTML = Array.from({length:72}, (_,i) => {
   const major = i % 3 === 0;
   return '<path transform="rotate('+i*5+')" d="M0 -135v-'+(major?8:4)+'" stroke="'+(major?'#a9b9db':'#5a6d90')+'" stroke-width="'+(major?1.4:1)+'"/>';
 }).join('');
-const upperAngles = angles.filter(a => a <= 180);
-const halfCircle = () => document.querySelector('[name=range]:checked').value === '180';
-function rangeLabel() {
-  return halfCircle() ? '数Ⅰの復習（'+$('halfRange').textContent+'）' : '数Ⅱ（'+$('fullRange').textContent+'）';
-}
 function updateRange() {
-  const rad = mode()==='rad';
-  $('halfRange').textContent = rad ? '0〜π' : '0°〜180°';
-  $('fullRange').textContent = rad ? '0〜2π' : '0°〜360°';
-  $('subject').textContent = halfCircle() ? '数学Ⅰの復習　／　三角比' : '数学Ⅱ　／　三角関数';
-  const stops = halfCircle() ? upperAngles : angles.slice(0,-1);
-  $('nodes').innerHTML = stops.map(a => {
-    const [x,y] = point(a);
+  const unit=mode()===RAD ? RAD : DEG;
+  const interval=end=>expr(labelFor(0,unit))+'〜'+expr(labelFor(end,unit));
+  $('halfRange').innerHTML=interval(180);
+  $('fullRange').innerHTML=interval(360);
+  $('subject').textContent=halfCircle() ? '数学Ⅰの復習　／　三角比' : '数学Ⅱ　／　三角関数';
+  const stops=dialAngles();
+  circle.setAttribute('aria-valuemax',stops.at(-1));
+  $('nodes').innerHTML=stops.filter(a=>a!==360).map(a=>{
+    const [x,y]=point(a);
     return '<circle class="node" cx="'+x+'" cy="'+y+'" r="3.3"/>';
   }).join('');
+  if (!previewTouched || previewIndex>=stops.length) previewIndex=angles.indexOf(halfCircle()?150:60);
 }
 
 const ratios = { sin: [1,2], cos: [0,2], tan: [1,0] };
 const colors = ['base','height','radius'];
-const names = ['底辺','高さ','斜辺'];
+const names = ['横','縦','斜辺'];
 const coordinate = ['x','y'];
-function rule(fn, axis) {
-  const [num, den] = ratios[fn];
-  const term = i => '<mtext class="'+colors[i]+'">'+names[i]+'</mtext>';
-  let ratio = '<mfrac>'+term(num)+term(den)+'</mfrac>';
-  if (axis) ratio = fn === 'tan' ? frac('y','x') : tokens(coordinate[num]);
-  return wrapMath(tokens(fn+'=')+ratio);
+const refMark='<i class="ref-mark" aria-hidden="true"></i>';
+const colorPart=(i,body)=>'<mrow class="'+colors[i]+'">'+body+'</mrow>';
+function ratioML(fn,axis) {
+  const [num,den]=ratios[fn];
+  const term=i=>colorPart(i,axis?tokens(coordinate[i]):'<mtext>'+names[i]+'</mtext>');
+  if (axis && fn!=='tan') return term(num);
+  return fraction(term(num),term(den));
+}
+function rule(fn,axis) {
+  return wrapMath(trig(fn,'θ')+tokens('=')+ratioML(fn,axis));
+}
+function solution(q) {
+  const {fn,a,label}=q;
+  const [num,den]=ratios[fn], answer=value(fn,a);
+  const lhs=trig(fn,label);
+  // On the y-axis a quotient with denominator zero is never a valid equality.
+  if (answer==='定義されない') return wrapMath(lhs)+'<span class="undefined">は定義されない</span>';
+  const axis=a%90===0;
+  let steps=lhs+tokens('=')+ratioML(fn,axis)+tokens('=');
+  if (axis && fn!=='tan') {
+    steps+=colorPart(num,tokens(answer));
+  } else {
+    const parts=axis ? [value('cos',a),value('sin',a)] : sides(a);
+    const n=parts[num], d=parts[den];
+    steps+=fraction(colorPart(num,tokens(n)),colorPart(den,tokens(d)));
+    if (n+'/'+d!==answer || n.startsWith('−')) steps+=tokens('=')+operand(answer);
+  }
+  return wrapMath(steps);
 }
 
 function draw(q, numbers) {
@@ -839,20 +1435,22 @@ function draw(q, numbers) {
   const [x,y] = point(a);
   const sx = Math.sign(x), sy = Math.sign(y);
   const axis = a % 90 === 0;
-  let shapes = '', labels = '', clues = '', description = label;
+  let shapes = '', labels = '', clues = '', description = spoken(label);
   if (a > 0) {
     shapes = '<path d="'+arc(a,38)+'" fill="none" stroke="var(--gold)" stroke-width="2.1" marker-end="url(#tip)"/>';
   }
   if (axis) {
     const onY = a % 180 !== 0;
-    const p = 'P('+value('cos',a)+','+value('sin',a)+')';
-    const axisName = (a===180 || a===270 ? '負' : '正')+'の '+(onY?'y':'x')+' 軸';
+    const px=value('cos',a), py=value('sin',a);
+    const p=wrapMath(tokens('P(')+colorPart(0,tokens(px))+tokens(',')+colorPart(1,tokens(py))+tokens(')'));
+    const direction=(a===180 || a===270 ? '負' : '正')+'の ';
+    const axisLetter=onY?'y':'x';
     if (numbers) {
-      labels = tag(onY?50:x*.64, onY?y*.58:-22, expr(p),'',96);
-      description += '、終点は'+p;
+      labels = tag(onY?53:x*.55, onY?y*.53:-25, p,'',104);
+      description += '、終点の座標は、横が'+spoken(px)+'、縦が'+spoken(py);
     }
-    clues = axisName+'<small>軸の上では、単位円の終点の座標を読む。</small>';
-    description += '、'+axisName;
+    clues = '<span>'+direction+expr(axisLetter)+'軸</span><small>'+(fn==='tan'?'横が0のときは割れません。':'半径1の円で、終点の座標を読もう。')+'</small>';
+    description += '、'+direction+axisLetter+' 軸';
   } else {
     const [w,h,r] = sides(a);
     shapes += '<path d="M0 0H'+x+'V'+y+'Z" fill="#6ce6da" fill-opacity=".12"/>'+
@@ -860,166 +1458,207 @@ function draw(q, numbers) {
       '<path d="M'+(x-sx*8)+' 0v'+(sy*8)+'h'+(sx*8)+'" fill="none" stroke="#aed1dc"/>'+
       '<path class="base" d="M0 0H'+x+'" stroke="currentColor" stroke-width="3.5"/>'+
       '<path class="height" d="M'+x+' 0V'+y+'" stroke="currentColor" stroke-width="3.5"/>';
-    clues = '基準角 '+math(refLabel(q));
-    description += '、第'+(Math.floor(a/90)+1)+'象限、基準角 '+refLabel(q);
+    description += '、第'+(Math.floor(a/90)+1)+'象限';
     if (numbers) {
+      clues = '<span><span>'+refMark+'基準角</span>'+math(refLabel(q))+'</span>';
+      description += '、基準角 '+spoken(refLabel(q));
       // Keep signs away from the ticks on the outer rim.
       const narrow = Math.abs(x)<70;
-      labels = tag(x*(narrow ? .82 : .65), -sy*16, expr(w), 'base')+
-        tag(narrow ? x+sx*23 : x-sx*20, y*.39, expr(h), 'height')+
-        tag(x*.63-sx*15, y*.63+sy*14, expr(r), 'radius');
+      labels = tag(x*(narrow ? .82 : .65), -sy*18, expr(w), 'base')+
+        tag(narrow ? x+sx*29 : x-sx*22, y*.39, expr(h), 'height')+
+        tag(x*.63-sx*17, y*.63+sy*16, expr(r), 'radius');
       const lengths = [w,h,r].map((v,i) => '<span class="'+colors[i]+'">'+math(v.replace('−',''))+'</span>');
-      clues += '　辺の比 '+lengths.join(' : ')+'<small>図の − は左向き・下向きを表す。</small>';
-      description += '、横の成分 '+w+'、縦の成分 '+h+'、斜辺の長さ '+r;
+      clues += '<span>辺の比 '+lengths.join(' : ')+'</span><small>左・下向きは負。</small>';
+      description += '、横の成分 '+spoken(w)+'、縦の成分 '+spoken(h)+'、斜辺 '+spoken(r)+' の比';
     } else {
-      clues += '<small>辺の比を思い出して、向きで符号を決めよう。</small>';
+      clues = '<span>'+refMark+'基準角に注目</span><small>辺の比を思い出して、向きで符号を決めよう。</small>';
     }
   }
+  $('outerTrail').setAttribute('d',a ? arc(a,148) : '');
   $('trail').setAttribute('d', a ? arc(a,127) : '');
   $('shapes').innerHTML = shapes+'<path class="radius" d="M0 0L'+x+' '+y+'" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><circle r="3.4" fill="#fff5da"/>';
-  $('labels').innerHTML = labels+'<text class="axis" x="156" y="9">x</text><text class="axis" x="-12" y="-151">y</text>';
+  $('labels').innerHTML = labels+'<text class="axis" x="157" y="7">𝑥</text><text class="axis" x="-12" y="-151">𝑦</text>';
   $('handle').setAttribute('transform','translate('+x+' '+y+')');
   $('circle').setAttribute('aria-label',description);
-  $('angle').innerHTML = math(label);
+  $('angle').innerHTML = wrapMath(tokens('θ=')+operand(label));
   $('rule').innerHTML = rule(fn,axis);
   $('clues').innerHTML = clues;
+  circle.dataset.fn=axis?'':fn;
 }
 
-function explanation(q, selected) {
-  const {a,fn,label} = q;
-  const answer = value(fn,a);
-  const [num,den] = ratios[fn];
-  const axis = a % 90 === 0;
-  let why, work = '';
-  if (axis) {
-    const x = value('cos',a), y = value('sin',a);
-    why = '単位円の終点は '+expr('P('+x+','+y+')')+'。';
+
+function answerPair(q,selected,review=false) {
+  const answer=value(q.fn,q.a);
+  const wrong=selected===answer ? '' : '<div class="incorrect"><small>'+icon('close')+'選んだ答え</small>'+math(selected)+'</div>';
+  // Keep the four choices distinct. Show equivalent textbook forms only after the round.
+  const alternate=review && rationalized(answer);
+  const right=alternate ? wrapMath(operand(answer)+tokens('=')+operand(alternate)) : math(answer);
+  const card=alternate ? '<div class="same-value">' : '<div>';
+  return '<div class="answers">'+wrong+card+'<small>'+icon('check')+'正解</small>'+right+'</div></div>';
+}
+
+function referenceCalculation(q) {
+  const {a,unit}=q;
+  const arcML=angle=>operand(labelFor(angle,unit));
+  if (a<90) return arcML(a);
+  const [left,right]=a<180?[180,a]:a<270?[a,180]:[360,a];
+  return arcML(left)+tokens('−')+arcML(right)+tokens('=')+arcML(reference(a));
+}
+
+function explanation(q,selected,detailed=false) {
+  const {fn,a}=q;
+  const kind=mistake(q,selected);
+  let why, detail='';
+  if (a%90===0) {
+    const x=value('cos',a), y=value('sin',a);
+    why='単位円の終点は '+expr('P('+x+','+y+')')+'。';
     if (fn==='tan') {
-      why += x==='0' ? '分母の '+expr('x')+' が 0 なので、定義されません。' : '分子の '+expr('y')+' が 0 なので、値は 0 です。';
-      if (x!=='0') work = wrapMath(frac(y,x))+expr('=');
+      why+=x==='0' ? '<strong>横が0</strong>なので、縦を横で割れません。'
+                   : '縦が0なので、横で割っても0です。';
     } else {
-      why += expr(fn)+' は '+expr(coordinate[num])+' 座標を読みます。';
+      why+=expr(fn)+' は'+(fn==='cos'?'横の '+expr('x'):'縦の '+expr('y'))+' 座標を読みます。';
     }
+    if (detailed && (fn!=='tan' || x!=='0')) detail='<div class="reason"><span>座標の読み方</span>'+rule(fn,true)+'</div>';
   } else {
-    const components = sides(a);
-    const n = components[num], d = components[den];
-    const signOnly = selected!==answer && selected.replace('−','')===answer.replace('−','');
-    const horizontal = components[0].startsWith('−') ? '左' : '右';
-    const vertical = components[1].startsWith('−') ? '下' : '上';
-    const direction = fn==='sin' ? vertical+'向き' : fn==='cos' ? horizontal+'向き' : vertical+'向き・'+horizontal+'向き';
-    const sign = answer.startsWith('−')?'負':'正';
-    why = signOnly ? '<strong>大きさは正解。符号を確認しよう。</strong> ' : '基準角は '+math(refLabel(q))+'。';
-    why += '第'+(Math.floor(a/90)+1)+'象限では'+direction+'なので、'+expr(fn)+' は'+sign+'です。';
-    if (n+'/'+d!==answer) work = wrapMath(frac(n,d))+expr('=');
+    const [w,h]=sides(a);
+    const hSide=w.startsWith('−')?'左':'右', vSide=h.startsWith('−')?'下':'上';
+    const positive=!value(fn,a).startsWith('−');
+    const sign=positive?'正':'負';
+    const quadrant='第'+(Math.floor(a/90)+1)+'象限';
+    if (kind==='sign') why='<strong>大きさは正解。</strong> ';
+    else if (kind==='coordinate') why='<strong>横と縦に注意。</strong> ';
+    else if (kind==='reciprocal') why='<strong>縦を横で割ろう。</strong> ';
+    else why=quadrant+'。';
+    if (fn==='tan') {
+      why+='縦は'+vSide+'向き、横は'+hSide+'向き。'+(positive?'同じ符号なので商は正。':'符号が違うので商は負。');
+    } else {
+      why+=(fn==='sin'?'縦が'+vSide:'横が'+hSide)+'向きなので、'+expr(fn)+' は'+sign+'です。';
+    }
+    if (detailed) {
+      detail='<div class="reason"><span>'+refMark+'基準角</span>'+wrapMath(referenceCalculation(q))+'</div>';
+      const [x,y,r]=sides(a);
+      const terms=[x,y,r].map((v,i)=>'<span class="'+colors[i]+'">'+names[i]+' '+math(v)+'</span>');
+      detail+='<div class="reason"><span>向きと辺の比</span>'+terms.join('')+'</div>';
+    }
   }
-  const formula = expr(fn)+math(label);
-  const solution = answer==='定義されない' ? formula+' は定義されません' : formula+expr('=')+work+math(answer);
-  const prefix = selected===answer ? '' : '<b>正解</b>';
-  return why+'<div class="derivation">'+prefix+solution+'</div>';
+  return detail+'<div class="why">'+why+'</div><div class="derivation">'+solution(q)+'</div>';
 }
 
-const units = {deg:'度数法', rad:'弧度法（ラジアン）', mix:'ランダム（度数法・弧度法）'};
-const hints = {full:'ヒントあり（図＋数値）', circle:'ヒントあり（図のみ）', none:'ヒントなし'};
-const mode = () => document.querySelector('[name=mode]:checked').value;
-const hint = () => document.querySelector('[name=hint]:checked').value;
+// Untimed exploration. Snap to the same 17 angles that occur in the game.
+const circle=$('circle');
+let previewIndex=angles.indexOf(60), previewFn='sin', previewTouched=false;
+function interactiveDial(enabled) {
+  $('angleBack').hidden=$('angleForward').hidden=$('dialHint').hidden=$('warmup').hidden=!enabled;
+  $('guide').hidden=enabled;
+  circle.setAttribute('role',enabled?'slider':'img');
+  if (enabled) {
+    circle.setAttribute('tabindex','0');
+    circle.setAttribute('aria-valuemin','0');
+  } else {
+    for (const attr of ['tabindex','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext']) circle.removeAttribute(attr);
+  }
+}
+function previewAngle(index,fromInput=true) {
+  if (fromInput) previewTouched=true;
+  const count=dialAngles().length;
+  previewIndex=(index+count)%count;
+  const a=angles[previewIndex], unit=mode()===RAD?RAD:DEG;
+  const q=question(previewFn,a,unit);
+  const alternate=labelFor(a,otherUnit(unit));
+  draw(q,true);
+  $('angle').innerHTML=wrapMath(operand(q.label)+'<mrow class="alternate">'+tokens('=')+operand(alternate)+'</mrow>');
+  circle.setAttribute('aria-label','練習用の角度');
+  circle.setAttribute('aria-valuenow',a);
+  circle.setAttribute('aria-valuetext',spoken(q.label)+'、'+spoken(alternate));
+  const tip=a%90!==0?'横・縦・斜辺の比。左・下向きは負。':
+    value(q.fn,a)==='定義されない'?'横が0なので、縦を横で割れません。':'半径1の円で、横が '+expr('x')+' 座標、縦が '+expr('y')+' 座標。';
+  $('example').innerHTML='<div class="derivation">'+solution(q)+'</div><small>'+tip+'</small>';
+  $('learn').href=guideUrl(unit,previewTouched?a:null);
+}
+for (const button of $('functions').children) {
+  button.onclick=()=>{
+    previewFn=button.dataset.fn;
+    for (const item of $('functions').children) item.setAttribute('aria-pressed',String(item===button));
+    previewAngle(previewIndex);
+  };
+}
+function dragAngle(event) {
+  const box=circle.getBoundingClientRect();
+  const x=event.clientX-box.left-box.width/2, y=box.top+box.height/2-event.clientY;
+  if (Math.hypot(x,y)<box.width*.1) return;
+  const degrees=halfCircle() && y<0 ? (x<0?180:0) : (Math.atan2(y,x)*180/Math.PI+360)%360;
+  let nearest=dialAngles().reduce((choice,a)=>Math.abs(a-degrees)<Math.abs(choice-degrees)?a:choice);
+  // Keep the same end of the scale while dragging through the common 0° / 360° ray.
+  if (nearest===0 && angles[previewIndex]>=300) nearest=360;
+  if (nearest===360 && angles[previewIndex]<=60) nearest=0;
+  if (nearest!==angles[previewIndex]) previewAngle(angles.indexOf(nearest));
+}
+circle.addEventListener('pointerdown',event=>{
+  if ($('setup').hidden || !event.isPrimary || event.button!==0) return;
+  circle.setPointerCapture(event.pointerId);
+  dragAngle(event);
+});
+circle.addEventListener('pointermove',event=>{
+  if (!$('setup').hidden && circle.hasPointerCapture(event.pointerId)) dragAngle(event);
+});
+$('angleBack').onclick=()=>previewAngle(previewIndex-1);
+$('angleForward').onclick=()=>previewAngle(previewIndex+1);
+circle.addEventListener('keydown',event=>{
+  if ($('setup').hidden || event.isComposing || event.metaKey || event.altKey || event.ctrlKey) return;
+  const last=dialAngles().length-1;
+  const indices={ArrowLeft:previewIndex-1,ArrowRight:previewIndex+1,ArrowDown:previewIndex-1,
+    ArrowUp:previewIndex+1,Home:0,End:last};
+  if (!Object.hasOwn(indices,event.key)) return;
+  event.preventDefault();
+  previewAngle(Math.max(0,Math.min(last,indices[event.key])));
+});
+
 const recordKey = () => 'math-visual.trig.10.'+(halfCircle()?'180.':'')+mode()+'.'+hint();
-const hundredths = ms => Math.ceil(ms/10);
-const seconds = ms => (hundredths(ms)/100).toFixed(2);
 function readRecord() {
   try {
     const record = JSON.parse(localStorage.getItem(recordKey()));
-    if (Number.isInteger(record?.score) && (record.time===null || Number.isFinite(record.time))) return record;
+    if (Number.isInteger(record?.score) && record.score>=-1000 && record.score<=1200 &&
+        (record.time===null || (Number.isFinite(record.time) && record.time>=0))) return record;
   } catch { /* Private browsing may limit storage. */ }
   return null;
 }
 function recordText(record) {
   return record.score+' pt'+(record.time===null ? '' : ' ／ 全問正解 '+seconds(record.time)+' 秒');
 }
+
 function saveRecord(perfect) {
-  $('bestAfter').replaceChildren();
-  if (practice) return;
-  const old = readRecord();
-  const scoreUp = old && score>old.score;
-  const faster = perfect && old && old.time!==null && hundredths(totalMs)<hundredths(old.time);
-  const record = {
-    score: old ? Math.max(score,old.score) : score,
-    time: perfect ? Math.min(totalMs,old?.time ?? Infinity) : old?.time ?? null
+  const old=readRecord();
+  const scoreUp=old && score>old.score;
+  const faster=perfect && old && (old.time===null || hundredths(totalMs)<hundredths(old.time));
+  const record={
+    score:Math.max(score,old?.score ?? -Infinity),
+    time:perfect ? Math.min(totalMs,old?.time ?? Infinity) : old?.time ?? null
   };
   try {
     localStorage.setItem(recordKey(),JSON.stringify(record));
-    const badge = document.createElement('b');
-    badge.textContent = scoreUp && faster ? '得点・タイム更新！' : scoreUp ? '最高得点更新！' : faster ? '最速タイム更新！' : '同じ条件の自己ベスト';
-    $('bestAfter').append(badge, recordText(record));
-  } catch { /* The current results are still available. */ }
+    const badge=scoreUp && faster ? '得点・タイム更新！' : scoreUp ? '最高得点更新！' :
+      faster ? (old.time===null ? '初の全問正解！' : '最速タイム更新！') : '自己ベスト';
+    return {badge,record};
+  } catch { return null }
 }
 
-let deck=[], results=[], index=0, score=0, started=0, totalMs=0, locked=false;
-let streak=0, best=0, clockTimer, practice=false;
-function updateClock() {
-  const ms=totalMs+(locked?0:performance.now()-started);
-  $('elapsed').textContent=(ms/1000).toFixed(1)+' 秒';
+function updatePreview() {
+  updateRange();
+  previewAngle(previewIndex,false);
+  const record=readRecord();
+  $('bestBefore').hidden=!record;
+  $('bestBefore').textContent=record?'自己ベスト　'+recordText(record):'';
 }
-function setView(view) {
-  if (view!=='result') {
-    stopFanfare();
-    $('sparks').replaceChildren();
-  }
-  $('game').dataset.view=view;
-  for (const id of ['setup','play','result']) $(id).hidden=id!==view;
-  if ($('game').getBoundingClientRect().top<0) window.scrollTo(0,0);
+function setup() {
+  stopTimer();
+  originalRound=null;
+  setView('setup');
+  $('panel').hidden=false;
+  $('panelTitle').textContent='円を回して練習';
+  interactiveDial(true);
+  updatePreview();
 }
-function begin(items, isPractice=false) {
-  practice=isPractice;
-  deck=items;
-  results=[];
-  index=0;
-  score=0;
-  totalMs=0;
-  streak=0;
-  best=0;
-  $('reward').textContent='';
-  $('reward').className='';
-  $('formula').classList.remove('burst');
-  $('segments').replaceChildren(...items.map(()=>document.createElement('i')));
-  $('previewNotice').hidden=true;
-  $('circle').setAttribute('aria-hidden','false');
-  setView('play');
-  show();
-  clearInterval(clockTimer);
-  clockTimer=setInterval(()=>{ if (!locked) updateClock() },100);
-}
-const pools = Object.fromEntries(funcs.map(fn => [fn,[...new Set(angles.map(a=>value(fn,a)))]]));
-function show() {
-  const q=deck[index], answer=value(q.fn,q.a);
-  $('next').hidden=true;
-  $('feedback').replaceChildren();
-  $('step').textContent=(practice?'復習 ':'第 ')+(index+1)+' 問 / '+deck.length;
-  $('points').textContent=score+' pt';
-  $('segments').children[index].className='current';
-  $('formula').innerHTML=expr(q.fn)+math(q.label);
-  $('formula').setAttribute('aria-label',q.fn+' '+q.label);
-  $('panel').hidden=hint()==='none';
-  $('panelTitle').textContent='単位円';
-  if (!$('panel').hidden) draw(q,hint()==='full');
-  const opposite=answer.startsWith('−')?answer.slice(1):'−'+answer;
-  const pool=shuffle(pools[q.fn]);
-  if (pool.includes(opposite)) pool.unshift(opposite);
-  const choices=[...new Set([answer,...pool])].slice(0,4);
-  $('choices').replaceChildren(...shuffle(choices).map((v,i)=>{
-    const button=document.createElement('button');
-    const key=String(i+1);
-    button.innerHTML='<kbd>'+key+'</kbd>'+math(v);
-    button.setAttribute('aria-keyshortcuts',key);
-    button.dataset.value=v;
-    button.onclick=()=>respond(v);
-    return button;
-  }));
-  $('formula').focus({preventScroll:true});
-  if ($('step').getBoundingClientRect().top<0) $('game').scrollIntoView();
-  locked=false;
-  started=performance.now();
-  updateClock();
-}
+
 let audio=null;
 let fanfare=null;
 function stopFanfare() {
@@ -1027,6 +1666,7 @@ function stopFanfare() {
   fanfare.disconnect();
   fanfare=null;
 }
+
 $('sound').onclick=async()=>{
   if($('sound').getAttribute('aria-pressed')==='true'){
     stopFanfare();
@@ -1042,7 +1682,8 @@ $('sound').onclick=async()=>{
     $('soundText').textContent='効果音 ON';
     chime([523,784]);
   }catch{
-    $('soundText').textContent='効果音を利用できません';
+    $('soundText').textContent='効果音 なし';
+    $('sound').title='このブラウザーでは効果音を利用できません';
   }
 };
 function playNote(frequency,time,duration,output) {
@@ -1078,55 +1719,205 @@ function celebrate(gain) {
   const pitch=440*Math.pow(2,Math.min(streak-1,9)/12);
   chime(combo && streak%3===0 ? [pitch,pitch*1.25,pitch*1.5] : [pitch,pitch*1.5]);
   $('reward').className=combo?'combo':'';
-  $('reward').textContent=(streak===1?'✦ 正解！':'★ '+streak+'連続！')+' +'+gain;
+  $('reward').textContent=(streak===1?'正解！':'★ '+streak+'連続！')+' +'+gain;
   $('formula').classList.remove('burst');
   // Restart the short feedback animation without blocking the next answer.
   void $('reward').offsetWidth;
   $('reward').classList.add('pop');
   $('formula').classList.add('burst');
 }
-function respond(selected) {
-  if (locked) return;
+
+// Only the visible, unanswered part of each question counts toward the time.
+let deck=[], results=[], index=0, score=0, totalMs=0, streak=0, best=0;
+let practice=false, study=false, originalRound=null;
+let started=null, partialMs=0, clockTimer, locked=false;
+let lastAnswer=null;
+// A new screen can put a choice directly under the start, resume or next button.
+let previousTap=null;
+document.addEventListener('click',event=>{
+  if (!event.detail || !event.target.closest('#start,#study,#again,#retry,#resume,#choices button,#next')) return;
+  const {clientX:x,clientY:y}=event, now=performance.now();
+  if (previousTap && now-previousTap.time<260 && Math.hypot(x-previousTap.x,y-previousTap.y)<18) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+  previousTap={x,y,time:now};
+},true);
+function activeTime() {
+  return partialMs+(started===null?0:performance.now()-started);
+}
+function updateClock() {
+  const ms=totalMs+activeTime();
+  $('elapsed').textContent=(ms/1000).toFixed(1)+' 秒';
+}
+function startTimer() {
+  if (study) return;
+  started=performance.now();
+  updateClock();
+  clockTimer=setInterval(updateClock,100);
+}
+function stopTimer() {
+  partialMs=activeTime();
+  started=null;
+  clearInterval(clockTimer);
+}
+function setView(view) {
+  if (view!=='result') {
+    stopFanfare();
+    $('sparks').replaceChildren();
+  }
+  $('game').dataset.view=view;
+  for (const id of ['setup','play','result']) $(id).hidden=id!==view;
+  $('help').hidden=view==='play';
+  $('pause').hidden=view!=='play';
+  window.scrollTo(0,0);
+}
+function begin(items,isPractice=false,untimed=false) {
+  if (!items.length) return;
+  stopTimer();
+  practice=isPractice;
+  study=untimed;
+  $('play').setAttribute('aria-label',practice?'復習':study?'練習':'タイムアタック');
+  $('clock').hidden=study;
+  if (!practice) originalRound=null;
+  deck=items;
+  results=[];
+  index=score=totalMs=streak=best=0;
+  lastAnswer=null;
+  $('reward').textContent='';
+  $('reward').className='';
+  $('formula').classList.remove('burst');
+  $('segments').replaceChildren(...items.map((_,i)=>{
+    const marker=document.createElement('li');
+    marker.setAttribute('aria-label','第'+(i+1)+'問');
+    return marker;
+  }));
+  interactiveDial(false);
+  setView('play');
+  show();
+}
+
+function displayScore() {
+  $('points').textContent=study ? results.filter(r=>r.ok).length+'問正解' : score+' pt';
+}
+function show() {
+  const q=deck[index];
+  $('correction').hidden=true;
+  $('feedback').replaceChildren();
+  $('answerArea').hidden=false;
+  $('step').innerHTML=(practice?'復習 ':study?'練習 ':'第 ')+'<b>'+(index+1)+'</b> 問 <small>/ '+deck.length+'</small>';
+  displayScore();
+  const marker=$('segments').children[index];
+  marker.className='current';
+  marker.setAttribute('aria-current','step');
+  $('formula').innerHTML=formula(q,true);
+  $('formula').setAttribute('aria-label',$('step').textContent+'、'+readQuestion(q)+' の値は？');
+  $('panel').hidden=hint()==='none';
+  if (!$('panel').hidden) drawHint(q,hint()==='full');
+  $('choices').replaceChildren(...optionsFor(q).map((v,i)=>{
+    const button=document.createElement('button');
+    const key=String(i+1);
+    button.innerHTML='<kbd aria-hidden="true">'+key+'</kbd>'+math(v);
+    button.setAttribute('aria-keyshortcuts',key);
+    button.setAttribute('aria-label',key+'番、'+spoken(v));
+    button.dataset.value=v;
+    button.onclick=event=>{
+      // A double tap or a held key must not answer the next question underneath it.
+      const now=performance.now();
+      if (lastAnswer?.key===key && now-lastAnswer.time<(event.detail ? 230 : 120)) return;
+      if (deck[index]!==q) return;
+      respond(v,key);
+    };
+    return button;
+  }));
+  $('formula').focus({preventScroll:true});
+  if (window.scrollY>0) window.scrollTo(0,0);
+  if ($('choices').getBoundingClientRect().bottom>innerHeight) $('play').parentElement.scrollIntoView({block:'start'});
+  locked=false;
+  partialMs=0;
+  startTimer();
+}
+function respond(selected,key) {
+  if (locked || (!study && started===null) || $('play').hidden || $('pauseMenu').open) return;
+  stopTimer();
   locked=true;
-  // Discard floating-point noise at exact second and rank boundaries.
-  const duration=Math.round((performance.now()-started)*1000)/1000;
-  const previous=hundredths(totalMs);
-  totalMs=Math.round((totalMs+duration)*1000)/1000;
-  // Derive each split from the cumulative clock so displayed splits sum to the finish time.
-  const splitMs=10*(hundredths(totalMs)-previous);
+  lastAnswer={key,time:performance.now()};
+  const duration=Math.round(partialMs*1000)/1000;
+  partialMs=0;
+  const clock=roundTime(totalMs,duration);
+  totalMs=clock.totalMs;
   const q=deck[index], answer=value(q.fn,q.a);
-  const ok=selected===answer;
-  const gain=ok ? Math.max(60,120-6*Math.floor(duration/1000)) : -100;
+  const ok=selected===answer, gain=study?0:ok?timePoints(duration):-100;
   score+=gain;
-  results.push({q,selected,splitMs,ok});
-  $('segments').children[index].className=ok?'hit':'miss';
+  results.push({q,selected,splitMs:clock.splitMs,ok});
+  const marker=$('segments').children[index];
+  marker.className=ok?'hit':'miss';
+  marker.innerHTML=icon(ok?'check':'close');
+  marker.setAttribute('aria-label','第'+(index+1)+'問 '+(ok?'正解':'不正解'));
+  marker.removeAttribute('aria-current');
   if (ok) {
     streak++;
     best=Math.max(best,streak);
-    if (index+1<deck.length) celebrate(gain);
-    advance();
-    return;
+    if (!study) {
+      if (index+1<deck.length) celebrate(gain);
+      advance();
+      return;
+    }
+    chime([523,784]);
+  } else {
+    chime([330,247]);
+    streak=0;
   }
-  updateClock();
-  chime([330,247]);
-  streak=0;
-  $('points').textContent=score+' pt';
+  if (!study) updateClock();
+  displayScore();
   $('reward').textContent='';
   $('formula').classList.remove('burst');
-  for (const button of $('choices').children) {
-    button.disabled=true;
-    if (button.dataset.value===answer) button.className='right';
-    if (button.dataset.value===selected) button.className='wrong';
-  }
+  $('answerArea').hidden=true;
   $('panel').hidden=false;
-  $('panelTitle').textContent='答え合わせ';
-  draw(q,true);
-  $('feedback').innerHTML=explanation(q,selected);
+  drawHint(q,true);
+  $('correction').hidden=false;
+  $('verdict').className=ok?'success':'';
+  $('verdict').innerHTML=ok?'正解！':study?'答え合わせ':'答え合わせ <span>−100 pt</span>';
+  $('timeNote').textContent=study?'計測なし':'計測停止中';
+  $('formula').innerHTML=ok?solvedFormula(q):formula(q);
+  $('formula').setAttribute('aria-label',readQuestion(q)+'、正解は '+spoken(answer));
+  $('feedback').innerHTML=(ok?'':answerPair(q,selected))+explanation(q,selected,ok && q.a%90!==0);
   $('nextText').textContent=index+1===deck.length?'結果を見る':'次の問題へ';
-  $('next').hidden=false;
   $('next').focus({preventScroll:true});
   $('next').scrollIntoView({block:'nearest'});
 }
+function drawHint(q,numbers) {
+  $('panelTitle').textContent=q.a%90===0?'単位円の座標':'辺の比と向き';
+  draw(q,numbers);
+}
+
+function pause() {
+  if ($('play').hidden || $('pauseMenu').open) return;
+  stopTimer();
+  if (!study) updateClock();
+  $('pauseInfo').textContent=$('step').textContent+(study?'':'　'+$('elapsed').textContent);
+  $('pauseMenu').showModal();
+}
+function resume() {
+  if (!$('pauseMenu').open) return;
+  $('pauseMenu').close();
+  if (locked) $('next').focus({preventScroll:true});
+  else {
+    $('formula').focus({preventScroll:true});
+    startTimer();
+  }
+}
+$('pause').onclick=pause;
+$('pauseMenu').oncancel=event=>{event.preventDefault();resume()};
+$('resume').onclick=resume;
+$('leave').onclick=()=>{
+  $('pauseMenu').close();
+  setup();
+  $('start').focus({preventScroll:true});
+};
+document.addEventListener('visibilitychange',()=>{if (document.hidden) pause()});
+window.addEventListener('pagehide',pause);
 
 function firework(x,y,delay,color) {
   const bloom=document.createElement('div');
@@ -1168,55 +1959,94 @@ function celebrateResult(rank,perfect) {
 
 function advance() {
   index++;
-  if (index<deck.length) {
-    show();
-    return;
-  }
-  clearInterval(clockTimer);
-  $('panel').hidden=true;
+  if (index<deck.length) {show(); return}
   const correct=results.filter(r=>r.ok).length;
-  const rate=correct/deck.length;
-  const rank=correct===10 && totalMs<=30000 ? 'S' : rate>=.8 ? 'A' : rate>=.6 ? 'B' : 'C';
-  $('result').dataset.rank=rank;
-  setView('result');
-  $('rank').textContent=rank;
-  $('summary').textContent=rate===1 ? '全問正解！' : deck.length+'問完走！';
-  $('finalScore').innerHTML=score+' <small>pt</small>';
-  saveRecord(rate===1);
-  $('correctCount').innerHTML=correct+' <small>/ '+deck.length+' 問</small>';
-  $('finishTime').innerHTML=seconds(totalMs)+' <small>秒</small>';
-  $('maxCombo').innerHTML=best+' <small>問</small>';
-  $('roundConditions').textContent=(practice?'再挑戦 ／ ':'プレイ条件　')+rangeLabel()+' ／ '+units[mode()]+' ／ '+hints[hint()];
-  const extra=totalMs-30000;
-  let goal='Sランクは10問全問正解・解答時間30秒以内';
-  if (practice) goal='間違えた問題の復習です。自己ベストは通常の10問で記録します。';
-  else if (rank==='S') goal='Sランク達成！ 30秒以内に全問正解できました。';
-  else if (rate===1) goal='あと '+seconds(extra)+' 秒縮めると S ランク！';
-  $('target').textContent=goal;
-  $('retry').hidden=rate===1;
-  $('reviewHint').textContent=rate===1?'○ を選ぶと解説':'× を選んで復習しよう。○ も解説付き。';
-  const longest=Math.max(1,...results.map(r=>r.splitMs));
-  $('track').replaceChildren(...results.map(({ok,splitMs},i)=>{
+  const round={results,score,totalMs,best,correct,practice,study,record:practice||study?null:saveRecord(correct===deck.length)};
+  if (!practice) originalRound=round;
+  renderResult(round,true);
+}
+
+function showProgress(items) {
+  const longest=Math.max(1,...items.map(r=>r.splitMs));
+  $('track').replaceChildren(...items.map(({q,ok,splitMs},i)=>{
     const item=document.createElement('li');
     const button=document.createElement('button');
     if (!ok) button.className='miss';
-    button.innerHTML='<small>'+(i+1)+'</small>'+(ok?'○':'×')+'<small>'+seconds(splitMs)+'秒</small>';
+    const time=study?'':seconds(splitMs)+'秒';
+    button.innerHTML='<small>'+(i+1)+'</small>'+(ok?'○':'×')+'<small>'+(study?expr(q.fn):time)+'</small>';
     button.style.setProperty('--pace',(86*splitMs/longest)+'%');
-    if (rank==='S') button.style.setProperty('--delay',(440+i*75)+'ms');
-    button.setAttribute('aria-label','第'+(i+1)+'問 '+(ok?'正解':'不正解')+' '+seconds(splitMs)+'秒、解説を見る');
+    if ($('result').dataset.rank==='S') button.style.setProperty('--delay',(440+i*75)+'ms');
+    button.setAttribute('aria-label','第'+(i+1)+'問 '+readQuestion(q)+'、'+(ok?'正解':'不正解')+' '+time+'、解説を見る');
     button.onclick=()=>openReview(i);
     item.append(button);
     return item;
   }));
   $('breakdown').replaceChildren();
   for (const fn of funcs) {
-    const group=results.filter(r=>r.q.fn===fn);
+    const group=items.filter(r=>r.q.fn===fn);
     if (!group.length) continue;
     const stat=document.createElement('span');
-    stat.innerHTML=expr(fn)+'　'+group.filter(r=>r.ok).length+'/'+group.length;
+    stat.innerHTML=expr(fn)+' '+group.filter(r=>r.ok).length+' / '+group.length;
     $('breakdown').append(stat);
   }
-  celebrateResult(rank,rate===1);
+}
+function suggestReview(items) {
+  const mistakes=items.filter(r=>!r.ok);
+  const slowest=items.reduce((a,b)=>a.splitMs>=b.splitMs?a:b);
+  const pick=mistakes.length ? mistakes[0] : slowest;
+  const i=items.indexOf(pick);
+  const kind=mistake(pick.q,pick.selected);
+  const tip={
+    sign:'値の大きさは合っています。符号を確認しよう。',
+    axis:'軸の上では、終点の座標から考えよう。',
+    coordinate:'横と縦のどちらを使うか、確認しよう。',
+    reciprocal:'分子と分母の順を確認しよう。',
+    ratio:'基準角と辺の比を確認しよう。'
+  };
+  $('focusReview').innerHTML='<span>'+(kind?'第'+(i+1)+'問　'+tip[kind] :
+    items.length===1?'この問題の考え方を確認する':study?'第1問から解説を見る':'最も時間がかかった第'+(i+1)+'問を見直す')+'</span>'+icon('right');
+  $('focusReview').onclick=()=>openReview(i);
+}
+
+function renderResult(round,fresh) {
+  const {correct,score,totalMs,best,record}=round;
+  results=round.results;
+  practice=round.practice;
+  study=round.study;
+  const count=results.length, perfect=correct===count;
+  const rank=practice||study?'practice':rankFor(correct,totalMs);
+  $('panel').hidden=true;
+  $('result').dataset.rank=rank;
+  setView('result');
+  $('rank').innerHTML=rank==='practice'?icon('check'):rank;
+  $('summary').textContent=(practice?'復習 ':study?'練習 ':'')+(perfect?'全問正解！':count+'問完走！');
+  $('finalScore').innerHTML=study ? correct+' <small>/ '+count+' 問正解</small>' : score+' <small>pt</small>';
+  $('bestAfter').replaceChildren();
+  if (record) {
+    const badge=document.createElement('b');
+    badge.textContent=record.badge;
+    $('bestAfter').append(badge,recordText(record.record));
+  } else if (!practice && !study) $('bestAfter').textContent='このブラウザーでは記録を保存できません';
+  $('correctCount').innerHTML=correct+' <small>/ '+count+' 問</small>';
+  $('totalLabel').textContent=study?'正答率':'解答時間';
+  $('finishTime').innerHTML=study ? Math.round(100*correct/count)+' <small>%</small>' : seconds(totalMs)+' <small>秒</small>';
+  $('maxCombo').innerHTML=best+' <small>問</small>';
+  $('roundConditions').textContent=(practice?'復習　':study?'練習　':'')+rangeLabel()+' ／ '+units[mode()]+' ／ '+hints[hint()];
+  let goal=correct>=6?'あと'+(count-correct)+'問で全問正解。間違えた問題だけを復習できます。':
+    'まずは1問、図を見て確認しよう。時間を計らずに解き直せます。';
+  if (practice) goal=perfect?'復習クリア！ 元の結果から、ほかの問題も確認できます。':'もう一度、間違えた'+(count-correct)+'問を復習できます。';
+  else if (study && perfect) goal='全問正解！ 次はタイムアタックにも挑戦しよう。';
+  else if (rank==='S') goal='Sランク達成！ 30秒以内に全問正解できました。';
+  else if (perfect) goal='あと '+seconds(totalMs-30000)+' 秒縮めると S ランク！';
+  $('target').textContent=goal;
+  $('again').innerHTML=study?icon('play')+'タイムアタックに挑戦':icon('refresh')+'もう一度10問に挑戦';
+  $('retry').hidden=(practice||study) && perfect;
+  $('retry').textContent=perfect?'時間のかかった3問を復習':'間違えた'+(count-correct)+'問を解き直す';
+  $('original').hidden=!practice;
+  showProgress(results);
+  suggestReview(results);
+  $('sparks').replaceChildren();
+  if (fresh) celebrateResult(rank,perfect);
   $('summary').focus({preventScroll:true});
 }
 
@@ -1224,85 +2054,73 @@ let reviewIndex=0;
 function openReview(i) {
   if (!results[i]) return;
   reviewIndex=i;
-  const {q,selected,splitMs,ok}=results[i];
-  $('reviewTitle').innerHTML='<small>第'+(i+1)+'問</small>'+expr(q.fn)+math(q.label)+'<small>'+seconds(splitMs)+'秒</small>';
-  const correct='<span><small>正解</small>'+math(value(q.fn,q.a))+'</span>';
-  $('reviewAnswers').innerHTML=ok?correct:'<span class="incorrect"><small>選んだ答え</small>'+math(selected)+'</span>'+correct;
-  // The dialog and the game share the same SVG, including its gradient and marker IDs.
-  $('reviewDiagram').append($('circle'));
+  const {q,selected,splitMs}=results[i];
+  $('reviewTitle').innerHTML='<small>第'+(i+1)+'問</small>'+formula(q)+(study?'':'<small>'+seconds(splitMs)+'秒</small>');
+  $('reviewAnswers').innerHTML=answerPair(q,selected,true);
+  $('equivalent').before(circle);
+  $('equivalent').innerHTML=wrapMath(operand(q.label)+tokens('=')+operand(labelFor(q.a,otherUnit(q.unit))));
   draw(q,true);
-  $('reviewWhy').innerHTML=explanation(q,selected);
-  const unit=q.label.endsWith('°')?'deg':'rad';
-  $('reviewLesson').href=guideUrl(unit)+'&angle='+q.a;
+  $('reviewWhy').innerHTML=explanation(q,selected,true);
+  $('reviewLesson').href=guideUrl(q.unit,q.a);
   $('prevReview').disabled=i===0;
   $('nextReview').disabled=i===results.length-1;
   if (!$('review').open) $('review').showModal();
-  $('review').scrollTop=0;
+  $('reviewTitle').focus({preventScroll:true});
+  $('reviewContent').scrollTop=0;
 }
-$('close').onclick=()=>$('review').close();
-$('review').onclose=()=>$('guide').before($('circle'));
+$('review').onclose=()=>{if (!$('review').open) $('angleForward').before(circle)};
 $('prevReview').onclick=()=>openReview(reviewIndex-1);
 $('nextReview').onclick=()=>openReview(reviewIndex+1);
+$('help').onclick=()=>{$('rules').showModal();$('rules').scrollTop=0};
+for (const button of document.querySelectorAll('dialog .close')) {
+  button.onclick=()=>button.closest('dialog').close();
+}
 
-function guideUrl(unit) {
-  return 'trig-circle-guide.html?unit='+unit+(halfCircle()?'&range=180':'');
-}
-function updatePreview() {
-  const rad=mode()==='rad';
-  updateRange();
-  $('learn').href=guideUrl(rad?'rad':'deg');
-  $('previewNotice').hidden=hint()!=='none';
-  $('circle').setAttribute('aria-hidden',String(hint()==='none'));
-  $('panelTitle').textContent='ヒントの見本';
-  const a = halfCircle() ? 150 : 60;
-  draw({a,fn:'sin',label:rad?radians[angles.indexOf(a)]:a+'°'},hint()==='full');
-  const record=readRecord();
-  $('bestBefore').hidden=!record;
-  $('bestBefore').textContent=record?'同じ条件の自己ベスト　'+recordText(record):'';
-}
-function setup() {
-  setView('setup');
-  $('panel').hidden=false;
-  updatePreview();
-}
-$('start').onclick=()=>{
-  const selectedMode=mode();
-  const order=[...shuffle(funcs),...shuffle(funcs),...shuffle(funcs),shuffle(funcs)[0]];
-  const questions = shuffle(halfCircle() ? upperAngles : angles).slice(0,10);
-  if (halfCircle()) {
-    // Nine distinct angles. Revisit an early one with a different function.
-    const candidates = questions.slice(0,6).filter((a,i) => order[i]!==order[9]);
-    questions.push(shuffle(candidates)[0]);
-  }
-  begin(questions.map((a,i)=>{
-    const deg=selectedMode==='deg' || (selectedMode==='mix' && Math.random()<.5);
-    return {a,fn:order[i],label:deg?a+'°':radians[angles.indexOf(a)]};
-  }));
-};
+$('start').onclick=()=>begin(makeDeck(mode(),halfCircle()));
+$('study').onclick=()=>begin(makeDeck(mode(),halfCircle()),false,true);
 $('again').onclick=()=>$('start').click();
-$('next').onclick=()=>{ if (locked && !$('play').hidden) advance() };
-$('retry').onclick=()=>begin(shuffle(results.filter(r=>!r.ok).map(r=>r.q)),true);
+$('next').onclick=()=>{ if (locked && !$('play').hidden && !$('pauseMenu').open) advance() };
+$('retry').onclick=()=>{
+  const missed=results.filter(r=>!r.ok);
+  const queue=missed.length ? missed : [...results].sort((a,b)=>b.splitMs-a.splitMs).slice(0,3);
+  begin(shuffle(queue.map(r=>r.q)),true,missed.length>0);
+};
+$('original').onclick=()=>renderResult(originalRound,false);
 $('reset').onclick=()=>{setup();$('start').focus({preventScroll:true})};
 $('setup').addEventListener('change',updatePreview);
 document.addEventListener('keydown',event=>{
-  if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
   if ($('review').open) {
     if (event.key==='ArrowRight') openReview(reviewIndex+1);
     if (event.key==='ArrowLeft') openReview(reviewIndex-1);
     return;
   }
-  if ($('play').hidden) return;
-  if (locked && event.key==='Enter' && !$('next').hidden && event.target!==$('sound')) {
+  if ($('rules').open || $('pauseMenu').open) return;
+  if (event.key==='Enter' && event.repeat) {event.preventDefault();return}
+  if (!$('setup').hidden && event.key==='Enter' && !event.target.closest('a,button,[role=slider]')) {
     event.preventDefault();
-    if (!event.repeat) $('next').click();
+    $('start').click();
     return;
   }
-  if (locked || event.repeat || !/^[1-4]$/.test(event.key)) return;
+  if ($('play').hidden) return;
+  if (event.key==='Escape' && !event.repeat) {
+    event.preventDefault();
+    pause();
+    return;
+  }
+  if (locked && event.key==='Enter' && !event.target.closest('header')) {
+    event.preventDefault();
+    $('next').click();
+    return;
+  }
+  const digit=/^Numpad[1-4]$/.test(event.code)?event.code.slice(-1):event.key;
+  if (locked || event.repeat || !/^[1-4]$/.test(digit)) return;
   event.preventDefault();
-  $('choices').children[Number(event.key)-1].click();
+  $('choices').children[Number(digit)-1].click();
 });
-const params = new URLSearchParams(location.search);
-if (params.get('unit')==='rad') document.querySelector('[name=mode][value=rad]').checked=true;
+const params=new URLSearchParams(location.search);
+const initialUnit=params.get('unit');
+if (Object.hasOwn(units,initialUnit)) document.querySelector('[name=mode][value='+initialUnit+']').checked=true;
 if (params.get('range')==='180') document.querySelector('[name=range][value="180"]').checked=true;
 setup();
 </script>

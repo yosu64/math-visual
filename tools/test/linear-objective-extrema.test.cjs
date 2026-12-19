@@ -102,7 +102,7 @@ test('page 95 is linked in correct math II textbook order without the removed Pi
   assert.match(org, /:PATH: \.\/math-ii\/linear-objective-extrema\.html\n:TEXTBOOK: 深進数学II\n:PAGE: 95/);
   const section=index.split('<h2>数II</h2>')[1].split('<h2>数B</h2>')[0];
   const pages=[...section.matchAll(/深進数学II p\.(\d+)/g)].map(m=>Number(m[1]));
-  assert.deepEqual(pages,[9,10,88,89,91,92,95,106]);
+  assert.deepEqual(pages,[9,10,88,89,91,92,95,102,106,106]);
 });
 
 test('P.95 retains one catalog card and prominently links the optional interactive view', () => {
